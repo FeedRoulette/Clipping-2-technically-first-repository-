@@ -64,3 +64,11 @@ for spec_path in sys.argv[1:]:
     rep3 = [w.word.strip() for w in ws if w.start < 5 and any(re.sub(r"\D", "", w.word) and re.sub(r"\D", "", w.word) == re.sub(r"\D", "", v.word) and v is not w for v in ws if v.start < 5)]
     print(f"   OPENING: first words {' '.join(first)!r}{'  WEAK OPENER (connector/filler) - start on the claim' if weak else ''}"
           f"{'  SELF-CORRECTION in first 5s: ' + str(rep3) if rep3 else ''}")
+    fj = str(spec["out"]) + ".faces.json"
+    if os.path.exists(fj):
+        fl = json.load(open(fj))
+        bad = len(fl["caption_on_face"]) + len(fl["hook_on_face"])
+        print(f"   FACE NEVER COVERED: {'yes' if not bad else 'NO'}  (caption on face {len(fl['caption_on_face'])} frames, "
+              f"title on face {len(fl['hook_on_face'])} frames; speaker visible {fl['face_frames']}/{fl['frames']} frames)")
+    else:
+        print("   FACE NEVER COVERED: unknown (no .faces.json - render with current renderer)")

@@ -92,6 +92,31 @@ def shadowed(im, blur=10, off=(8, 12), strength=0.6):
 _fdet = None
 
 
+def off_face(cx, cy, w, h, fbs, lo, hi):
+    """nudge an overlay centre vertically until its box clears every face (stays within lo..hi)"""
+    for fx0, fy0, fx1, fy1 in fbs:
+        if fx1 > cx - w / 2 and fx0 < cx + w / 2 and cy + h / 2 > fy0 and cy - h / 2 < fy1:
+            below, above = fy1 + h / 2 + 10, fy0 - h / 2 - 10
+            cy = below if below + h / 2 < hi else (above if above - h / 2 > lo else cy)
+    return cy
+
+
+def face_boxes(img):
+    """speaker faces in a 1080x1920 frame as (x0, y0, x1, y1), padded to include forehead and chin"""
+    global _fdet
+    if _fdet is None:
+        _fdet = cv2.FaceDetectorYN.create(str(M.ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (270, 480), 0.6, 0.3, 50)
+    _fdet.setInputSize((270, 480))
+    d = _fdet.detect(cv2.resize(img, (270, 480)))[1]
+    out = []
+    for f in (d if d is not None else []):
+        x, y, w, h = [float(v) * 4 for v in f[:4]]
+        if w * h < 120 * 120:                      # tiny background face: ignore
+            continue
+        out.append((x - 0.10 * w, y - 0.22 * h, x + 1.10 * w, y + 1.12 * h))
+    return out
+
+
 def render_hook(lines, emoji=None, max_size=112):
     """each line gets its own (largest fitting) size so the block uses the full width."""
     imgs = []
@@ -401,6 +426,9 @@ def main(spec_path):
                 if run_start > 0 and (fi - run_start) <= 3:            # 1-3 frame sliver of another angle (longer = real cut, never freeze)
                     _hold_frames.update(range(run_start, fi))
                 run_start = fi
+    _need_drop, _cap_target, _cap_ci = float(HOOK_DROP), None, -1
+    hook_bottom = HOOK_TOP_Y + hook.height
+    face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": []}
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
@@ -437,11 +465,15 @@ def main(spec_path):
             img = M.compose(fr, shot, z if shot["mode"] != "split" else 1.0 + pz)
         # while the hook is up (at the top), the shot sits lower over a blurred extension of itself,
         # so the hook never covers the face; then it glides up to full frame
+        fb0 = face_boxes(img)                            # faces in the base shot (before hook drop / overlays)
+        if fb0 and t < hook_end:
+            need = max(float(HOOK_DROP), min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))
+            _need_drop += (need - _need_drop) * (0.25 if need > _need_drop else 0.04)   # move fast to uncover, drift back slowly
         hk_k = 1.0
         if t < hook_end + 0.45:
             hk_k = 0.0 if t < hook_end else min(1.0, (t - hook_end) / 0.45)
             hk_k = hk_k * hk_k * (3 - 2 * hk_k)
-            drop = int(HOOK_DROP * (1 - hk_k))
+            drop = int(_need_drop * (1 - hk_k))
             if spec.get("edit") == "v3" and t >= hook_end:
                 full_img = img.copy()
                 drop = HOOK_DROP if t < hook_end + 0.3 else 0
@@ -502,6 +534,12 @@ def main(spec_path):
                 rot = -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
                 paste(img, scale_img(c, s, rot), OW / 2, 560 + 10 * math.sin((t - t0) * 3))
 
+        fbs = face_boxes(img)
+        face_log["frames"] += 1
+        if fbs:
+            face_log["face_frames"] += 1
+            if t < hook_end and min(b[1] for b in fbs) < hook_bottom - 5:
+                face_log["hook_on_face"].append(round(t, 2))
         # captions (exactly one chunk at a time)
         ci = bisect.bisect_right(starts, t) - 1
         if ci >= 0:
@@ -518,7 +556,24 @@ def main(spec_path):
                 cy = CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y
                 if shot["mode"] != "split":
                     cy += int(HOOK_DROP * (0.6 if logo else 0.75) * (1 - hk_k))
+                # NEVER on a face: per caption chunk, move it below the chin (or above the head) if it would cover one
+                h2 = im.height / 2 + 12
+                cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
+                if ci != _cap_ci:
+                    _cap_ci, _cap_target = ci, float(cy)
+                    for fx0, fy0, fx1, fy1 in fbs:
+                        if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
+                            below, above = fy1 + h2 + 10, fy0 - h2 - 10
+                            if below + h2 < OH - 90:
+                                _cap_target = below
+                            elif above - h2 > hook_bottom + 10:
+                                _cap_target = above
+                            else:
+                                _cap_target = OH - 90 - h2
+                cy = _cap_target
                 paste(img, scale_img(im, max(0.3, s), rot), OW / 2, cy)
+                if any(fx1 > cx0 and fx0 < cx1 and cy + h2 - 12 > fy0 and cy - h2 + 12 < fy1 for fx0, fy0, fx1, fy1 in fbs):
+                    face_log["caption_on_face"].append(round(t, 2))
 
         # emoji stickers
         for pt, em in pops:
@@ -527,13 +582,15 @@ def main(spec_path):
                 s = ease_back(u, 2.2) * (1 - max(0, (t - pt - 1.2) / 0.2))
                 rot = 12 * math.sin((t - pt) * 9) * math.exp(-(t - pt) * 1.5)
                 cy = (CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y) - 250 - 30 * min(1, (t - pt))
+                cy = off_face(OW / 2 + 260, cy, em.width, em.height, fbs, hook_bottom + 10, OH - 90)
                 paste(img, scale_img(em, max(0.05, s), rot), OW / 2 + 260, cy)
         # punch stamps
         for pt, st in punches:
             if st is not None and pt <= t < pt + 1.1:
                 s = 1.6 - 0.6 * ease_back((t - pt) / 0.18, 1.2)
                 a = 1 - max(0, (t - pt - 0.9) / 0.2)
-                paste(img, fade(scale_img(st, s, 6), a), OW / 2, 1240 if logo else 1290)
+                paste(img, fade(scale_img(st, s, 6), a), OW / 2,
+                      off_face(OW / 2, 1240 if logo else 1290, st.width, st.height, fbs, hook_bottom + 10, OH - 90))
         # hook: drop in with bounce, pop out
         if t < hook_end + 0.2:
             if t < hook_end:
@@ -574,6 +631,8 @@ def main(spec_path):
                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out])
         Path(tmp_out).replace(spec["out"])
+    json.dump(face_log, open(str(spec["out"]) + ".faces.json", "w"))
+    print(f"   face visible {face_log['face_frames']}/{face_log['frames']} frames | caption on face: {len(face_log['caption_on_face'])} | hook on face: {len(face_log['hook_on_face'])}", flush=True)
     print("done", spec["out"], round(i / FPS / sp, 1), "s", flush=True)
 
 

@@ -1,4 +1,4 @@
-# Retention Plan (awaiting approval)
+# Retention Plan (APPROVED Nov 30)
 
 ## 1. What the analytics showed
 Two posted clips: "We burned $10M" and "3 hours a week with his wife".
@@ -50,7 +50,12 @@ Two posted clips: "We burned $10M" and "3 hours a week with his wife".
 7. Where possible, the last line flows back into the first line (loop).
 8. Length 15–35s. 45s maximum, and only for a story that earns it.
 ### C. Edit and render
-9. Hook on screen the whole clip. The speaker's face is always visible and captions sit below the chin.
+9. The title (hook) stays on screen the WHOLE clip. The speaker is always the focus, and NOTHING ever covers the face for the entire clip: not the title, captions, emoji stickers or stamps. This is enforced by the renderer, not by hand:
+   - Every frame it detects the speaker's face.
+   - It pushes the shot down so the face sits fully below the title.
+   - It moves each caption below the chin (or above the head if there's no room).
+   - It nudges stickers and stamps off the face.
+   - It logs any frame where something overlaps a face. Verify shows "FACE NEVER COVERED: yes/NO", and a clip with NO is not sent.
 10. LOTS of B-roll stays: it's a core part of the style and is not being cut.
     - B-roll on every concrete noun or number (money, phones, offices, football...), roughly every 3–5s.
     - B-roll is one of the main tools for the "visual change every 2–4s" rule, alongside speaker switches, reaction cutaways and zooms on same-camera cuts.
@@ -70,7 +75,7 @@ Two posted clips: "We burned $10M" and "3 hours a week with his wife".
 
 ## 5. What I need from you (optional, helps a lot)
 - The retention graph and "viewed vs swiped away" number for your best-performing clip, so I can copy what worked.
-- Your call on persistent hook vs. hook that shrinks to a small title after 4s. I recommend persistent, since both drops happened when it vanished.
+- DECIDED: persistent title for the whole clip, with the speaker always the focus.
 
 ## 6. Already-sent clips made with the old renderer (hook vanishes at 3.6s)
 - 14v4 (Higgsfield): I will not touch it, as you instructed.

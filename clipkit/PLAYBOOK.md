@@ -200,3 +200,9 @@ Story rules (from the same two clips + research):
 Targets: viewed-vs-swiped >= 70-80%; past 3s >= 80%; completion >= 60% for <30s clips; no cliff of 30%+ anywhere.
 Research sources: opus.pro (ideal shorts length/retention), scalereach.ai (good vs bad retention graphs),
 quickreel.io (hook length data), writepanda.ai (Diary of a CEO clip breakdown), kometmedia.com (podcast clips).
+
+## Face is sacred (user rule, Nov 30)
+Title on screen the whole clip; speaker is always the focus; title/captions/stickers/stamps NEVER cover the face.
+Renderer enforces it (YuNet face boxes per frame): adaptive hook drop keeps the face below the title, captions move
+below the chin per chunk, stickers/stamps nudged off faces, overlaps logged to <out>.faces.json.
+verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.
