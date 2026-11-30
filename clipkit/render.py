@@ -631,9 +631,12 @@ def main(spec_path):
             if t0 <= t < t1 and bfr:
                 c = card(bfr[min(len(bfr) - 1, int((t - t0) * bfps))])
                 u_in, u_out = (t - t0) / 0.28, (t1 - t) / 0.2
-                s = ease_back(u_in) if u_in < 1 else (max(0.0, u_out) if u_out < 1 else 1.0)
+                s = ease_back(u_in) if u_in < 1 else (0.9 + 0.1 * max(0.0, u_out) if u_out < 1 else 1.0)   # exit: slight shrink + FADE (no tiny box left on the face)
                 rot = 0.0 if CALM else -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
-                paste(img, scale_img(c, s, rot), OW / 2, max(560, hook_bottom + np.asarray(c).shape[0] / 2 + 25) + (0 if CALM else 10 * math.sin((t - t0) * 3)))   # below the title
+                ci = scale_img(c, s, rot)
+                if ci is not None and u_in >= 1 and u_out < 1:
+                    ci = ci.copy(); ci.putalpha(ci.getchannel("A").point(lambda v, k=max(0.0, u_out): int(v * k)))
+                paste(img, ci, OW / 2, max(560, hook_bottom + np.asarray(c).shape[0] / 2 + 25) + (0 if CALM else 10 * math.sin((t - t0) * 3)))   # below the title
 
         fbs = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)      # faces inside stock footage are not the speaker
