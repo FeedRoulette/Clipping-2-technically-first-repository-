@@ -239,3 +239,7 @@ a ~350 ms whoosh on a blurred whip transition at the start, and a name label tha
 Renderer (sfx_style "ref", default): Mixkit 2568 "cool interface click tone" on keyword words (min 0.6 s apart),
 1125 "typewriter soft click" x8 while the name tag types in (0.45-1.0 s), 1489 whoosh + 0.16 s blur-in on frame 1.
 Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
+
+## Split screens: speaker on top
+- In two-shot (split) layouts the big top panel must be the person TALKING. If the renderer puts the listener on top,
+  set `"split_top": "left"|"right"` in the spec (side of the speaker in the source frame). Check the contact sheet every time.

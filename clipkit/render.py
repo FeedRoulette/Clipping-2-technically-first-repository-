@@ -499,6 +499,11 @@ def main(spec_path):
             si2, shot2 = M.shot_at(plan, ts + 0.12)      # use the camera that actually fills this piece (no 2-frame wrong framing)
             if si2 != si:
                 si, shot = si2, shot2
+        if shot.get("mode") == "split" and spec.get("split_top") in ("left", "right"):   # the SPEAKER goes in the big top panel
+            _a, _b = sorted([(shot["x1"], shot["y1"]), (shot["x2"], shot["y2"])])
+            if spec["split_top"] == "right":
+                _a, _b = _b, _a
+            shot = dict(shot, x1=_a[0], y1=_a[1], x2=_b[0], y2=_b[1])
         if (si, piece) != prev_key:
             if prev_key is not None and prev_key[0] == si and t - key_start < 0.25:
                 pass                                     # 2nd change within 0.25 s: never toggle the zoom twice (stutter)
