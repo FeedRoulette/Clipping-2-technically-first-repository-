@@ -43,6 +43,10 @@ for spec_path in sys.argv[1:]:
             run = 0
     print(f"   fps {ofps:.2f}  duplicate frames (judder): {dups}")
     print(f"   FREEZES (>=0.2s): {fz or 'none'}")
+    if spec.get("edl"):                  # b-roll share (rule: <= 25% of the clip; podcast footage >= 75%)
+        tot = sum(b_ - a_ for a_, b_ in spec["edl"])
+        br = sum(max(0.0, min(b_, x["to"]) - max(a_, x["from"])) for x in spec.get("broll", []) for a_, b_ in spec["edl"])
+        print(f"   B-ROLL SHARE: {100 * br / tot:.0f}% {'OK' if br / tot <= 0.25 else 'TOO MUCH (max 25%)'}   length {tot:.1f}s {'OK' if tot >= 10 else 'TOO SHORT (min 10s)'}")
     # JITTER: picture switches per second + stutters (two picture jumps within 4 frames), face/caption band only
     pj = np.abs(np.diff(f2[:, 74:132, 12:116], axis=0)).mean((1, 2))
     big = [k for k in range(len(pj)) if pj[k] > 12]

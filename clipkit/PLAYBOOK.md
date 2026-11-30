@@ -225,3 +225,9 @@ verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.
 4. Non-standard fps from 1.03x speed (24.72 / 30.9) -> uneven playback on phones. Fix: no speed-up, exact source fps.
 5. Per-frame face tracking re-framing the shot -> wobble. Fix: framing locked per shot.
 Measure every clip: picture switches per second (target <= 1.5 incl. b-roll) and zero double-jumps at cuts.
+
+## New rules (Nov 30, multi-podcast folder)
+- Clips at least 10 s long.
+- B-roll <= 25% of clip length (source footage >= 75%). verify prints the b-roll share.
+- Goal: 1% like rate (10 likes / 1000 views). Likes come from: a moment people agree/disagree with strongly, emotion, a
+  satisfying payoff, a relatable or quotable line. Pick moments that make people FEEL something or want to send it.
