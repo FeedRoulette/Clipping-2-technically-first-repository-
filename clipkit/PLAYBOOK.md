@@ -214,3 +214,14 @@ verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.
 - Big close-ups pull back slightly using more of the real frame width (no blurred side bars).
 - Same-camera jump cuts keep the 1.12x punch-in (framing is sized on the unzoomed face).
 - Output must be a standard frame rate: no 1.03x speed-up (24 -> 24.72 fps and 30 -> 30.9 fps judder on phones). Tighten pauses instead.
+
+## JITTER ROOT CAUSES (measured, Nov 30) - all fixed in the renderer
+1. Cuts landing 1-5 frames from the podcast's OWN camera switches -> a sliver of the other camera, then a jump (double-jump at
+   nearly every cut). Fix: renderer snaps each cut edge onto the nearby camera switch when that only trims/extends silence.
+2. Shot analysis lagging 1-2 frames at a piece start -> zoom toggled twice in 2 frames. Fix: look-ahead camera at piece
+   start + never toggle the jump zoom twice within 0.25 s.
+3. Effects adding motion: opening shake, impact shakes, slow zoom creep, caption pop/tilt flips/word bounce, wobbling
+   b-roll cards. Fix: CALM = True (steady captions: highlight colour change only).
+4. Non-standard fps from 1.03x speed (24.72 / 30.9) -> uneven playback on phones. Fix: no speed-up, exact source fps.
+5. Per-frame face tracking re-framing the shot -> wobble. Fix: framing locked per shot.
+Measure every clip: picture switches per second (target <= 1.5 incl. b-roll) and zero double-jumps at cuts.

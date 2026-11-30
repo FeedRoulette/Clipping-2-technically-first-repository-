@@ -17,6 +17,7 @@ SFX = ASSETS / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
+CALM = True              # no shakes, no zoom creep, no caption bounce/tilt, no wobbling cards (user: 'too jittery')
 CAP_GOAL = 1300          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
@@ -338,15 +339,27 @@ def main(spec_path):
     for a_, b_, *_ in sorted(spec["segments"]):                     # only scan the pieces we use
         plan += M.analyze(a_ - 0.3, b_ + 0.4)
     plan.sort(key=lambda p: p["t0"])
-    # never open on a 1-3 frame sliver of another camera (it also shows on every loop): start on the new shot
-    first_word = min((w["s"] for w in (kept_v2 or words)), default=edl[0][1])
-    for p_ in plan:
-        if edl[0][0] < p_["t0"] <= edl[0][0] + 0.3 and p_["t0"] < first_word - 0.02:
-            n_ = round((edl[0][1] - p_["t0"]) * FPS)
-            edl[0] = [edl[0][1] - n_ / FPS, edl[0][1]]
-            mp = M.Map(edl)
-            print("  start moved to camera cut", round(edl[0][0], 3), flush=True)
-            break
+    # SNAP CUTS TO CAMERA SWITCHES: the podcast's own editors switch cameras on the same pauses we cut on, so a piece that
+    # starts/ends a few frames away from their camera switch shows a 1-5 frame sliver of the other camera = stutter.
+    # Move the piece edge onto the camera switch whenever that only trims/extends silence (never a word).
+    cam_cuts = sorted(p_["t0"] for p_ in plan)
+    def _quiet(x0, x1):
+        return not any(w["e"] > x0 + 0.01 and w["s"] < x1 - 0.01 for w in words)
+    moved = 0
+    for k_, (a_, b_) in enumerate(edl):
+        for c_ in cam_cuts:
+            if a_ < c_ <= a_ + 0.22 and _quiet(a_, c_):            # sliver at the start: trim it
+                a_ = c_; moved += 1; break
+            if a_ - 0.22 <= c_ < a_ and _quiet(c_, a_):            # switch just before: start on it
+                a_ = c_; moved += 1; break
+        for c_ in reversed(cam_cuts):
+            if b_ - 0.22 <= c_ < b_ and _quiet(c_, b_):            # sliver at the end: trim it
+                b_ = c_; moved += 1; break
+            if b_ < c_ <= b_ + 0.22 and _quiet(b_, c_):            # switch just after: run to it
+                b_ = c_; moved += 1; break
+        edl[k_] = [a_, a_ + max(1, round((b_ - a_) * FPS)) / FPS]
+    mp = M.Map(edl)
+    print(f"  cut edges snapped to camera switches: {moved}", flush=True)
     cutp = wd / "cut.mp4"
     M.cut(edl, cutp)
 
@@ -380,7 +393,7 @@ def main(spec_path):
     hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"))
     hook_end = spec.get("hook_seconds", 9999.0)   # hook stays up the WHOLE clip: removing it at 3.6s caused the 4s retention cliff
     pops = [(mp.out(p["at"]), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
-    punches = [(0.0, None)] + [(mp.out(p["at"]), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
+    punches = ([] if CALM else [(0.0, None)]) + [(mp.out(p["at"]), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
                for p in spec.get("punch", [])]
 
     brolls = []
@@ -440,6 +453,7 @@ def main(spec_path):
                             "-movflags", "+faststart", spec["out"]], stdin=subprocess.PIPE)
     i = 0
     prev_key, base_z, key_start, jumps = None, 1.0, 0.0, 0
+    _cur_piece, _piece_t = None, 0.0
     _last = None
     _hold_frames, _held = set(), None
     if spec.get("edit") == "v3":
@@ -468,8 +482,16 @@ def main(spec_path):
         fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
         ts, piece = mp.src(t)
         si, shot = M.shot_at(plan, ts)
+        if piece != _cur_piece:                          # new piece of the edit: note when it started
+            _cur_piece, _piece_t = piece, t
+        if t - _piece_t < 0.12:                          # first frames of a piece: shot analysis lags a frame or two -
+            si2, shot2 = M.shot_at(plan, ts + 0.12)      # use the camera that actually fills this piece (no 2-frame wrong framing)
+            if si2 != si:
+                si, shot = si2, shot2
         if (si, piece) != prev_key:
-            if prev_key is not None and prev_key[0] == si:
+            if prev_key is not None and prev_key[0] == si and t - key_start < 0.25:
+                pass                                     # 2nd change within 0.25 s: never toggle the zoom twice (stutter)
+            elif prev_key is not None and prev_key[0] == si:
                 jumps += 1
                 if spec.get("jump_zoom"):                  # alternate punch-in on same-camera cuts: hides the head jump
                     base_z = float(spec["jump_zoom"]) if jumps % 2 else 1.0
@@ -484,8 +506,8 @@ def main(spec_path):
             if pt <= t < pt + 0.45:
                 k = 1 - (t - pt) / 0.45
                 pz = max(pz, 0.08 * k)
-                shake = (int(14 * k * math.sin(t * 90)), int(10 * k * math.cos(t * 77)))
-        z = base_z + min(0.03, (t - key_start) * 0.006) + pz
+                shake = (0, 0) if CALM else (int(14 * k * math.sin(t * 90)), int(10 * k * math.cos(t * 77)))
+        z = base_z + (0.0 if CALM else min(0.03, (t - key_start) * 0.006)) + (0.0 if CALM else pz)   # CALM: rock-steady frame
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
         if hf and shot["mode"] == "split" and t < hook_end + 0.3:
             Hs = fr.shape[0]
@@ -592,8 +614,8 @@ def main(spec_path):
                 c = card(bfr[min(len(bfr) - 1, int((t - t0) * bfps))])
                 u_in, u_out = (t - t0) / 0.28, (t1 - t) / 0.2
                 s = ease_back(u_in) if u_in < 1 else (max(0.0, u_out) if u_out < 1 else 1.0)
-                rot = -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
-                paste(img, scale_img(c, s, rot), OW / 2, max(560, hook_bottom + np.asarray(c).shape[0] / 2 + 25) + 10 * math.sin((t - t0) * 3))   # below the title
+                rot = 0.0 if CALM else -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
+                paste(img, scale_img(c, s, rot), OW / 2, max(560, hook_bottom + np.asarray(c).shape[0] / 2 + 25) + (0 if CALM else 10 * math.sin((t - t0) * 3)))   # below the title
 
         fbs = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)      # faces inside stock footage are not the speaker
@@ -612,11 +634,11 @@ def main(spec_path):
             if t < end:
                 active = max([j for j, w in enumerate(chk) if w["s"] <= t + 0.02] or [0])
                 since = t - chk[active]["s"]
-                bounce = 1.0 + 0.22 * max(0.0, 1 - since / 0.13) if since >= 0 else 1.0
+                bounce = 1.0 if CALM else (1.0 + 0.22 * max(0.0, 1 - since / 0.13) if since >= 0 else 1.0)
                 im = render_caption(ci, [M.cap_text(w["w"]) for w in chk], active, keywords,
                                     round(bounce * 20) / 20)
-                s = 0.72 + 0.28 * ease_back((t - chk[0]["s"]) / 0.1, 2.0)
-                rot = (-3 if ci % 2 else 3) * (1 - min(1, (t - chk[0]["s"]) / 0.2)) + (-1.5 if ci % 2 else 1.5)
+                s = (0.94 + 0.06 * min(1.0, (t - chk[0]["s"]) / 0.08)) if CALM else 0.72 + 0.28 * ease_back((t - chk[0]["s"]) / 0.1, 2.0)
+                rot = 0.0 if CALM else (-3 if ci % 2 else 3) * (1 - min(1, (t - chk[0]["s"]) / 0.2)) + (-1.5 if ci % 2 else 1.5)
                 cy = CAP_Y_SPLIT if shot["mode"] == "split" else (_lay_cap_y or CAP_Y)
                 # NEVER on a face: per caption chunk, move it below the chin (or above the head) if it would cover one
                 _r0, _r1 = opaque_rows(im)
