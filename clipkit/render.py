@@ -303,6 +303,8 @@ def main(spec_path):
         edl, kept_v2 = M.build_edl(words, spec["segments"]), None
     if spec.get("edl"):                                 # hand-checked cut list (auditioned with audition.py)
         edl = [[a, a + max(1, round((b - a) * FPS)) / FPS] for a, b in spec["edl"]]
+        # captions = exactly the words heard inside the hand-picked pieces (aligner midpoint), nothing cut, nothing missing
+        kept_v2 = [w for w in words if any(a <= (w["s"] + w["e"]) / 2 < b for a, b in edl)]
     mp = M.Map(edl)
     print(name, "pieces", len(edl), "duration", round(mp.total, 1), flush=True)
     if mp.total > spec.get("max_len", 31):
@@ -428,6 +430,8 @@ def main(spec_path):
                 run_start = fi
     _need_drop, _cap_target, _cap_ci = float(HOOK_DROP), None, -1
     hook_bottom = HOOK_TOP_Y + hook.height
+    cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
+    _first = True
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": []}
     while True:
         buf = dec.stdout.read(W * H * 3)
@@ -468,7 +472,8 @@ def main(spec_path):
         fb0 = face_boxes(img)                            # faces in the base shot (before hook drop / overlays)
         if fb0 and t < hook_end:
             need = max(float(HOOK_DROP), min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))
-            _need_drop += (need - _need_drop) * (0.25 if need > _need_drop else 0.04)   # move fast to uncover, drift back slowly
+            _need_drop = need if _first else _need_drop + (need - _need_drop) * (0.25 if need > _need_drop else 0.04)
+        _first = False   # move fast to uncover, drift back slowly
         hk_k = 1.0
         if t < hook_end + 0.45:
             hk_k = 0.0 if t < hook_end else min(1.0, (t - hook_end) / 0.45)
@@ -532,11 +537,12 @@ def main(spec_path):
                 u_in, u_out = (t - t0) / 0.28, (t1 - t) / 0.2
                 s = ease_back(u_in) if u_in < 1 else (max(0.0, u_out) if u_out < 1 else 1.0)
                 rot = -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
-                paste(img, scale_img(c, s, rot), OW / 2, 560 + 10 * math.sin((t - t0) * 3))
+                paste(img, scale_img(c, s, rot), OW / 2, max(560, hook_bottom + np.asarray(c).shape[0] / 2 + 25) + 10 * math.sin((t - t0) * 3))   # below the title
 
         fbs = face_boxes(img)
+        _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)      # faces inside stock footage are not the speaker
         face_log["frames"] += 1
-        if fbs:
+        if fbs and not _br_on:
             face_log["face_frames"] += 1
             if t < hook_end and min(b[1] for b in fbs) < hook_bottom - 5:
                 face_log["hook_on_face"].append(round(t, 2))
@@ -564,12 +570,12 @@ def main(spec_path):
                     for fx0, fy0, fx1, fy1 in fbs:
                         if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
                             below, above = fy1 + h2 + 10, fy0 - h2 - 10
-                            if below + h2 < OH - 90:
+                            if below + h2 < cap_hi:
                                 _cap_target = below
                             elif above - h2 > hook_bottom + 10:
                                 _cap_target = above
                             else:
-                                _cap_target = OH - 90 - h2
+                                _cap_target = cap_hi - h2
                 cy = _cap_target
                 paste(img, scale_img(im, max(0.3, s), rot), OW / 2, cy)
                 if any(fx1 > cx0 and fx0 < cx1 and cy + h2 - 12 > fy0 and cy - h2 + 12 < fy1 for fx0, fy0, fx1, fy1 in fbs):

@@ -9,6 +9,8 @@ for spec_path in sys.argv[1:]:
     spec = json.load(open(spec_path))
     words = json.load(open(spec["words"]))
     _, kept = edl2.build3(words, spec["segments"], 30, spec.get("drop_at", []), env=M._energy(), log=lambda x: None, trust_aligner=spec.get("trust_aligner", False))
+    if spec.get("edl"):                  # hand-picked cut list: expect exactly the words inside it
+        kept = [w for w in words if any(x <= (w["s"] + w["e"]) / 2 < y for x, y in spec["edl"])]
     want = norm(" ".join(w["w"] for w in kept))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["out"], "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], capture_output=True).stdout
     a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
@@ -57,7 +59,8 @@ for spec_path in sys.argv[1:]:
                          "-f", "rawvideo", "-"], capture_output=True).stdout
     hk = np.frombuffer(hk, np.uint8).reshape(-1, 40, 216).astype(np.float32)
     ref = hk[min(2, len(hk) - 1)]
-    gone = [round(k / 2, 1) for k in range(2, len(hk)) if np.abs(hk[k] - ref).mean() > 30]
+    on = ref > 140                       # the hook's bright boxes/text only (background behind it may change: b-roll)
+    gone = [round(k / 2, 1) for k in range(2, len(hk)) if on.any() and np.abs(hk[k][on] - ref[on]).mean() > 40]
     print(f"   HOOK ON SCREEN WHOLE CLIP: {'yes' if not gone else 'NO - missing at ' + str(gone[:8])}")
     first = [re.sub(r"[^a-z']", "", w.word.lower()) for w in ws[:3]]
     weak = first and first[0] in ("but", "so", "and", "because", "like", "yeah", "well", "um", "uh", "okay", "now", "then")
