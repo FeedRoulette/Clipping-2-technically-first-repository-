@@ -43,6 +43,13 @@ for spec_path in sys.argv[1:]:
             run = 0
     print(f"   fps {ofps:.2f}  duplicate frames (judder): {dups}")
     print(f"   FREEZES (>=0.2s): {fz or 'none'}")
+    # JITTER: picture switches per second + stutters (two picture jumps within 4 frames), face/caption band only
+    pj = np.abs(np.diff(f2[:, 74:132, 12:116], axis=0)).mean((1, 2))
+    big = [k for k in range(len(pj)) if pj[k] > 12]
+    ev = [k for i_, k in enumerate(big) if i_ == 0 or k - big[i_ - 1] > 4]
+    stut = [round(big[i_] / ofps, 2) for i_ in range(len(big) - 1) if 1 <= big[i_ + 1] - big[i_] <= 4]
+    print(f"   JITTER: {len(ev) / (len(f2) / ofps):.2f} picture switches/s (target <= 1.5); stutter points: {stut[:12] or 'none'}"
+          f"{'  (b-roll motion can trigger these - check strips)' if stut else ''}")
     # dead air: any stretch with no words (silence OR a dragged "uhhh") the viewer has to sit through
     dur = len(a) / 16000
     gaps = []
