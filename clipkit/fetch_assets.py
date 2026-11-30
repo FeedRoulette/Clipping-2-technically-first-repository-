@@ -8,7 +8,8 @@ A = Path(__file__).resolve().parent / "assets"
 UA = {"User-Agent": "Mozilla/5.0"}
 MUSIC = {122: "Slow Rain (moody beat)", 349: "Basketball Training (energetic)", 587: "Discover (uplifting)",
          595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)"}
-SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)"}
+SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)",
+       2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)"}
 STOCK = {  # id: what it shows
     46991: "bitcoin stack", 38731: "golden bitcoins", 47799: "bitcoin circuit", 45704: "bitcoin + cash + chart",
     18305: "banknotes falling", 18249: "$100 bills rotating", 47005: "pile of cash", 9520: "dollars falling",
@@ -18,7 +19,9 @@ STOCK = {  # id: what it shows
     42553: "QB training passes", 42557: "players practicing", 42558: "team play", 42560: "player blocked",
     42545: "night football training", 42546: "agility ladder", 40969: "boxer knocked down", 40276: "boxer heavy bag",
     52088: "battle ropes", 52094: "barbell lift", 609: "runner on track", 48166: "classroom", 40531: "salad",
-    47948: "lightning", 46656: "running in a field"}
+    47948: "lightning", 46656: "running in a field",
+    15923: "graduation", 4330: "city skyline night", 30016: "office", 47798: "crypto chart", 46820: "coins",
+    46632: "hacker green code", 49265: "voting", 49058: "crypto coin + chart"}
 
 
 def get(url, out):

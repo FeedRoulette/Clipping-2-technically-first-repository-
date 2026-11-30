@@ -3,14 +3,18 @@
 Everything needed to make the same clips again in a brand-new chat: the code, fonts, 3D emoji, face-detection
 model, your style rules, and a playbook that tells Claude exactly how to work. 100% free.
 
-## How to use it in a new chat
-1. Upload `clipkit.zip` (or point Claude at this folder in your GitHub repo).
+## How to use it in a new chat (pick up exactly where you left off)
+1. Upload `clipkit.zip` in the new chat (or give Claude this GitHub repo).
 2. Paste this message:
 
-> Unzip clipkit.zip, read clipkit/PLAYBOOK.md and clipkit/STYLE.md, run clipkit/setup.sh, then make clips from
-> this episode: <your Google Drive link>. Follow the playbook and my style rules exactly.
+> Unzip clipkit.zip. Read ALL of clipkit/PLAYBOOK.md, clipkit/STYLE.md and clipkit/RETENTION_PLAN.md before doing
+> anything - they are my rules and every lesson learned. Run clipkit/setup.sh. Then clip this podcast: <Google Drive
+> link>. Requirements (if any): <Notion link>. Quality over quantity, 0 clips is fine if nothing is good. Follow the
+> playbook exactly: strongest line first, persistent title, captions under the chin, never cover the face, lots of
+> B-roll (never over the hook), no jitter (render at source fps, CALM on), no cut words, no fillers, no dead air,
+> reference-style sound design. Run verify.py on every clip and fix anything it flags before sending me the MP4s.
 
-3. Claude will download the episode, transcribe it, pick the best moments, render them and send you the MP4s.
+3. Claude downloads the episode, transcribes it, picks the best moments, renders, verifies and sends the MP4s.
 
 ## What's inside
 - `PLAYBOOK.md` – step-by-step workflow and every lesson learned (read by Claude)

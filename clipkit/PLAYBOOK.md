@@ -243,3 +243,20 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 ## Split screens: speaker on top
 - In two-shot (split) layouts the big top panel must be the person TALKING. If the renderer puts the listener on top,
   set `"split_top": "left"|"right"` in the spec (side of the speaker in the source frame). Check the contact sheet every time.
+
+## Client requirements (Notion) - read them first
+- If the user gives a Notion link, read it through Notion's public API (WebFetch only returns the JS shell):
+  `curl -s -X POST https://www.notion.so/api/v3/loadCachedPageChunkV2 -H 'content-type: application/json'
+   -d '{"page":{"id":"<page uuid with dashes>"},"limit":100,"cursor":{"stack":[]},"verticalColumns":false}'`
+  then print recordMap.block[*].value.value.properties.title in content order.
+- Requirements override style defaults. Titles/hooks must only use approved language; avoid clips whose spoken words
+  break a red-light rule (captions are verbatim - "do not change the meaning" - so pick other moments instead).
+- iTrustCapital "CEO PODCAST" campaign (Nov 30): IG / X / YT Shorts, U.S. finance + crypto audience. Approved: "automated
+  crypto trading (strategies)", "AI-formulated crypto trading strategies", removes emotion, predefined market signals,
+  moves to cash in drawdowns, no third-party bots, "the new era of crypto investing". RED: quantitative, AI trading /
+  AI strategies / AI-powered / AI product, guaranteed results, make money / get rich, price predictions, advice/timing,
+  retire early, IRS compliant, calling iTrustCapital an exchange or trading platform, 401K/IRA claims, diversification
+  advice, attacks on competitors/banks/regulators, insurance claims, celebrity likeness, bank logos, unlicensed music,
+  over-promising lifestyle imagery, standalone "automatically buy and sell crypto". Hook in 1-3 s; vary hooks/angles per
+  clip; must not feel like a traditional ad. The user also asked for a short "bing" sound on the first frame.
+- The crypto folder (Canton/Coinbase etc.) with the light-blue + white hook was DROPPED by the user - don't reuse.
