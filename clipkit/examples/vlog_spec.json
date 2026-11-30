@@ -1,0 +1,18 @@
+{
+  "name": "skatepark",
+  "src": "work/src.mp4",
+  "words": "work/m1.words.json",
+  "edit": "raw",
+  "segments": [[1824.0, 1846.5]],
+  "trim_dead": 1.0,
+  "hook_lines": [["FIRST TIME SKATING", "white"], ["IT DID NOT GO WELL", "red"]],
+  "hook_emoji": "skull",
+  "keywords": ["BRO", "INSANE", "GOD"],
+  "punch": [{"at": 1831.0, "text": "BAM", "fx": true}],
+  "replay": [{"from": 1830.4, "to": 1832.4, "speed": 0.5, "zoom": 1.15, "audio": "deep"}],
+  "emoji_pops": [{"at": 1833.8, "emoji": "scream"}],
+  "framing": "auto",
+  "framing_at": [{"from": 1830.0, "to": 1833.0, "mode": "fit"}],
+  "work_dir": "work",
+  "out": "out/1_skatepark.mp4"
+}

@@ -1,36 +1,33 @@
-# Clip style guide (the user's rules — follow on every clip)
+# Clip style guide — vlog crazy moments (follow on every clip)
 
 ## Picking moments
-- Punchy, useful moments: self-improvement tips, founder lessons, wild true stories. Not slow life-story setup.
-- One continuous thought per clip, in the order it was said. Never stitch unrelated numbers/stats together.
-- Open on the strongest thing: a big number, a big moment, a bold line. No build-up, no fluff.
-- Length 15–35 s.
+- Something has to HAPPEN on screen: falls, crashes, scares, pranks, near-misses, wild reactions, chaos.
+- It must make sense to a stranger with zero context. The title can supply one line of context.
+- Short build-up -> the moment -> the reaction. One moment per clip.
+- Length 12–35 s (45 s only if the story earns it). Quality over quantity: 0 clips if nothing is good.
 
-## Hook (on-screen text)
-- At the TOP, just below the app's top bar (top edge ~255 px of 1920) — never in the middle, never higher.
-- Must never cover the face: during the hook the shot sits lower over a blurred scenery backdrop, then glides up.
-- Big words that make strangers stop: "CEO", "$3.4B", "$100M", numbers, stakes. People don't know who the guest is —
-  tell them why he matters ("$3.4B CEO REVEALS…").
-- Big, colourful boxes (white / yellow / red), 3D emoji, readable from frame 1.
+## Hook (on-screen title)
+- At the TOP (~255 px down), on screen the WHOLE clip, never covering a face.
+- 2 short lines (<= ~20 characters each) that state the stakes without giving away the ending:
+  "FIRST TIME SKATING" / "IT DID NOT GO WELL 💀".
+- Big boxes (white / yellow / red), 3D emoji.
 
 ## Captions
-- Big, near the centre of the screen, 1–2 words at a time, active word in a coloured box with a bounce.
-- Key words yellow. Swear words starred. Captions = exactly what is audible; proofread names.
-- Never two captions on screen at once.
+- 1–2 words at a time, big, under the face (or under the video in fit layout), never on a face.
+- Exactly what is said; swear words starred. Key words yellow. Shouted words can be ALL the emphasis.
+- No speech = no captions (don't invent any).
+
+## The moment
+- Punch (white flash + boom, `fx` zoom/shake) on the exact impact frame.
+- Slow-motion instant replay (0.5x, deep audio, REPLAY badge) right after it, then the reaction.
+- Emoji pop on the reaction.
 
 ## Editing
-- Never clip a word: cut only in real audio pauses (energy-based), keep breathing room.
-- First frame: impact sound + zoom punch. Music starts on its energetic part.
-- Minimal zoom (sharpness matters). Music audible but under the voice (~-21 LUFS bed).
+- Keep the moment as it happened: raw sound, no word-level trimming inside it.
+- Cut dead stretches (quiet AND nothing moving). Never cut silent action.
+- Native frame rate, no speed-up, no jitter (same rules as the podcast kit).
+- Original sound first; music only under talky build-up, if at all.
 
-## B-roll
-- Plenty: mix full-screen cutaways and pop-in cards, each on the exact word it illustrates.
-- Never overlapping the hook.
-
-## Brand theme (per podcast)
-- Match the podcast's brand colours for hook + captions (e.g. Higgsfield/20VC: lime #D1FE17, black, white).
-- If the user supplies a logo, it must be on every frame for the whole clip: noticeable (~620 px wide),
-  never covering a face, the captions or the hook.
-
-## Hard rule
-- Quality over quantity: 0 clips if nothing is good, 50 if 50 are good. Never pad a batch.
+## Framing
+- The action must be on screen at the moment it happens. If a 9:16 crop loses it, use the full-width fit layout.
+- Follow the person smoothly (track), never wobble.

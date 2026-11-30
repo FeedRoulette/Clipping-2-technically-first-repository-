@@ -309,8 +309,10 @@ def build_raw(words, segments, fps, env=None, trim_dead=0.0, motion=None, log=pr
             continue
         pieces = [[a, b]]
         if trim_dead and env is not None:
-            ref = float(np.percentile(env[int(a * 100):int(b * 100)], 75))
-            q = ref - 25
+            seg_env = env[int(a * 100):int(b * 100)]
+            noise, loud = float(np.percentile(seg_env, 10)), float(np.percentile(seg_env, 95))
+            # quiet = near the clip's own noise floor (room tone / wind / hiss never reaches true silence)
+            q = max(noise + 6, min(loud - 20, noise + 0.4 * (loud - noise))) if loud - noise > 12 else noise - 1
             seg_motion = motion(a, b) if motion else None
             pieces, cur, i = [], a, int(a * 100)
             while i < int(b * 100):
@@ -319,17 +321,23 @@ def build_raw(words, segments, fps, env=None, trim_dead=0.0, motion=None, log=pr
                     while k < int(b * 100) and env[k] < q:
                         k += 1
                     x0, x1 = i / 100, k / 100
-                    if x1 - x0 > trim_dead and x0 - cur > 0.1 and b - x1 > 0.1 and not inside_word((x0 + x1) / 2):
+                    if x1 - x0 > trim_dead and not inside_word((x0 + x1) / 2):
                         mv = motion(x0, x1) if motion else 0.0
                         if seg_motion is None or mv <= seg_motion:
-                            pieces.append([cur, x0 + 0.15]); cur = x1 - 0.15
+                            lead, tail = x0 - cur <= 0.1, b - x1 <= 0.1      # dead opening / dead ending: drop it whole
+                            if not lead:
+                                pieces.append([cur, x0 + 0.15])
+                            cur = x1 - 0.15 if not tail else b
+                            if tail:
+                                pieces[-1][1] = min(b, x0 + 0.15) if pieces else b
                             log(f"  trimmed dead stretch {x0:.2f}-{x1:.2f} (motion {mv:.1f} vs clip {seg_motion or 0:.1f})")
                         else:
                             log(f"  kept silent ACTION {x0:.2f}-{x1:.2f} (motion {mv:.1f} > clip {seg_motion:.1f})")
                     i = k
                 else:
                     i += 1
-            pieces.append([cur, b])
+            if b - cur > 0.1:
+                pieces.append([cur, b])
         edl += pieces
     for p_ in edl:
         p_[1] = p_[0] + max(1, round((p_[1] - p_[0]) * fps)) / fps

@@ -1,27 +1,28 @@
-# ClipKit — your podcast-to-viral-clips kit
+# ClipKit — vlog crazy moments -> viral vertical clips
 
-Everything needed to make the same clips again in a brand-new chat: the code, fonts, 3D emoji, face-detection
-model, your style rules, and a playbook that tells Claude exactly how to work. 100% free.
+Started as a podcast clipping kit, now set up for **vlogs**: finding and cutting the crazy moments (falls, crashes,
+scares, pranks, people losing it) into 9:16 clips with a title, captions, an impact punch, a slow-motion instant
+replay and the reaction. 100% free. The podcast workflow still works (`PLAYBOOK_PODCAST.md`).
 
-## How to use it in a new chat (pick up exactly where you left off)
-1. Upload `clipkit.zip` in the new chat (or give Claude this GitHub repo).
+## How to use it in a new chat
+1. Give Claude this GitHub repo (or upload the zip).
 2. Paste this message:
 
-> Unzip clipkit.zip. Read ALL of clipkit/PLAYBOOK.md, clipkit/STYLE.md and clipkit/RETENTION_PLAN.md before doing
-> anything - they are my rules and every lesson learned. Run clipkit/setup.sh. Then clip this podcast: <Google Drive
-> link>. Requirements (if any): <Notion link>. Quality over quantity, 0 clips is fine if nothing is good. Follow the
-> playbook exactly: strongest line first, persistent title, captions under the chin, never cover the face, lots of
-> B-roll (never over the hook), no jitter (render at source fps, CALM on), no cut words, no fillers, no dead air,
-> reference-style sound design. Run verify.py on every clip and fix anything it flags before sending me the MP4s.
-
-3. Claude downloads the episode, transcribes it, picks the best moments, renders, verifies and sends the MP4s.
+> Read ALL of clipkit/PLAYBOOK.md, clipkit/STYLE.md and clipkit/RETENTION_PLAN.md before doing anything. Run
+> clipkit/setup.sh. Then clip the craziest moments from this vlog: <Google Drive link>. Quality over quantity, 0 clips
+> is fine. Run find_moments.py AND read the transcript, look at every contact sheet, open inside the action,
+> punch + slow-mo replay on the moment, end on the reaction, title on screen the whole clip, never cover a face,
+> the action must be in frame. Run verify.py on every clip and fix anything it flags before sending me the MP4s.
 
 ## What's inside
-- `PLAYBOOK.md` – step-by-step workflow and every lesson learned (read by Claude)
-- `STYLE.md` – your rules: hooks at the top, big words like "CEO", one story per clip, 15–35 s, etc.
-- `render.py`, `editor.py` – the clip maker (captions, hook, B-roll, emoji, sound effects, music, framing)
-- `transcribe.py`, `check.py` – transcription and the pre-render quality check
-- `fetch_assets.py` – downloads the free Mixkit music / sound effects / stock footage (their licence doesn't allow
-  shipping the raw files in a zip, so they're re-downloaded automatically)
-- `assets/` – fonts (SIL Open Font License), Microsoft Fluent 3D emoji (MIT), YuNet face model (MIT)
-- `examples/example_spec.json` – a real clip spec
+- `PLAYBOOK.md` / `STYLE.md` – the vlog workflow and rules (read by Claude)
+- `PLAYBOOK_PODCAST.md` / `STYLE_PODCAST.md` / `RETENTION_PLAN.md` – the original podcast playbook and every lesson learned
+- `find_moments.py` – scans sound + picture + transcript for crazy moments, ranks them, makes contact sheets
+- `peek.py` – timestamped frame grid around one moment (find the exact impact frame)
+- `render.py`, `editor.py`, `edl2.py` – the clip maker: raw vlog cuts, replays, tracking / fit framing, captions,
+  title, emoji, punches, sound design
+- `transcribe.py` (`--lang auto` for non-English), `align.py`, `check2.py`, `verify.py`, `audition.py`, `fillercheck.py`
+- `fetch_assets.py` – downloads the free Mixkit music / sound effects / stock footage (their licence forbids
+  shipping the raw files, so they're re-downloaded)
+- `assets/` – fonts (SIL OFL), Microsoft Fluent 3D emoji (MIT), YuNet face model (MIT), FSRCNN upscaler
+- `examples/vlog_spec.json` (vlog) and `examples/example_spec.json` (podcast)

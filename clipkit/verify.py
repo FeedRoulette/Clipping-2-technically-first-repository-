@@ -74,7 +74,8 @@ for spec_path in sys.argv[1:]:
         # vlog: silence is fine while something HAPPENS. Dead = quiet audio AND a calm picture for 1.5 s+
         n10 = int(dur * 10)
         lv = np.array([20 * np.log10(np.sqrt((a[k * 1600:(k + 1) * 1600] ** 2).mean()) + 1e-9) for k in range(n10)])
-        quiet = lv < np.percentile(lv, 75) - 20 if len(lv) else lv
+        nz, ld = (np.percentile(lv, 10), np.percentile(lv, 95)) if len(lv) else (0, 0)
+        quiet = lv < max(nz + 6, min(ld - 20, nz + 0.4 * (ld - nz))) if ld - nz > 12 else lv < nz - 1
         fm = np.concatenate([[0.0], d2])                    # per output frame picture change
         mv = np.array([fm[int(k / 10 * ofps):int((k + 1) / 10 * ofps) + 1].mean() if int(k / 10 * ofps) < len(fm) else 0 for k in range(n10)])
         calm = mv < max(1.0, np.median(mv) * 0.5)
@@ -94,7 +95,8 @@ for spec_path in sys.argv[1:]:
     hk = np.frombuffer(hk, np.uint8).reshape(-1, 40, 216).astype(np.float32)
     ref = hk[min(2, len(hk) - 1)]
     on = ref > 140                       # the hook's bright boxes/text only (background behind it may change: b-roll)
-    gone = [round(k / 2, 1) for k in range(2, len(hk)) if on.any() and np.abs(hk[k][on] - ref[on]).mean() > 40]
+    loop_from = len(hk) / 2 - float(spec.get("loop", 0.45)) - 0.25      # the loop dissolve into frame 1 is not a missing hook
+    gone = [round(k / 2, 1) for k in range(2, len(hk)) if k / 2 < loop_from and on.any() and np.abs(hk[k][on] - ref[on]).mean() > 40]
     if spec.get("hook_lines"):
         print(f"   HOOK ON SCREEN WHOLE CLIP: {'yes' if not gone else 'NO - missing at ' + str(gone[:8])}")
     else:
