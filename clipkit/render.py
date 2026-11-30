@@ -428,6 +428,8 @@ def main(spec_path):
         if logo:                                         # name tag types itself in: typewriter ticks
             sfx += [(TAG_T0 + k * TAG_DUR / 8 - 0.107, "1125", 0.32) for k in range(8)]
         sfx.append((-0.30, "1489", 0.30))                # whoosh into the first frame (pairs with the blur-in)
+    if spec.get("start_bing"):                           # bright "bing" on frame 1: grabs the ear before the first word
+        sfx.append((0.0, str(spec["start_bing"]), float(spec.get("start_bing_vol", 0.45))))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
                           "-f", "f32le", "-"], capture_output=True).stdout
     ma = np.frombuffer(raw, np.float32)
