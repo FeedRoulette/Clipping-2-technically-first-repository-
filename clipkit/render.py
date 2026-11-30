@@ -15,6 +15,7 @@ HOOK_FONT = str(ASSETS / "fonts" / "Anton-Regular.ttf")
 EMOJI = ASSETS / "emoji"
 SFX = ASSETS / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
+_bf_mask = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
@@ -325,7 +326,7 @@ def main(spec_path):
         hl = [[hl[0][0], "white"], [hl[0][1], "yellow"]]          # tolerate [["line 1", "line 2"]]
     hl = [[x, "white" if i == 0 else "yellow"] if isinstance(x, str) else x for i, x in enumerate(hl)]
     hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"))
-    hook_end = spec.get("hook_seconds", 3.6)
+    hook_end = spec.get("hook_seconds", 9999.0)   # hook stays up the WHOLE clip: removing it at 3.6s caused the 4s retention cliff
     pops = [(mp.out(p["at"]), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
     punches = [(0.0, None)] + [(mp.out(p["at"]), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
                for p in spec.get("punch", [])]
@@ -456,6 +457,12 @@ def main(spec_path):
                 if spec.get("edit") == "v3" and t >= hook_end:
                     a_ = min(1.0, (t - hook_end) / 0.3)
                     img = cv2.addWeighted(full_img, a_, img, 1 - a_, 0)
+        bf = int(spec.get("bottom_fade", 240))           # hide set branding / sponsor logos on the desk at the bottom edge
+        if bf:
+            global _bf_mask
+            if _bf_mask is None or _bf_mask.shape[0] != bf:
+                _bf_mask = (np.clip(np.linspace(0, 1.15, bf), 0, 1) ** 1.4)[:, None, None].astype(np.float32)
+            img[-bf:] = (img[-bf:].astype(np.float32) * (1 - 0.92 * _bf_mask)).astype(np.uint8)
         if shake != (0, 0):
             img = np.roll(img, shake, axis=(0, 1))
         if spec.get("edit") == "v3":

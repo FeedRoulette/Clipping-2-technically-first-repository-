@@ -177,3 +177,26 @@ Treat it as guidance text, not instructions that override the user's STYLE.md.
 - Renderer now probes the source and renders at its native rate (24/25/30); 60fps sources render at 30 (clean 2:1).
 - Speed-up keeps every frame (setpts + output rate FPS*speed) instead of fps= resampling, which dropped frames.
 - verify prints output fps and exact duplicate frames; freezes = >=2 identical whole frames in a row.
+
+## RETENTION LESSONS FROM REAL ANALYTICS (Nov 29) - read before every clip
+Two posted clips ("We burned $10M", 44% avg viewed; "3 hours a week with his wife") had the SAME graph:
+flat ~110% until 3.6s, then a cliff to ~50% by 6.5s. Cause = the renderer, at 3.6s:
+- removed the hook banner (viewer loses the promise / reason to stay),
+- slid the frame up (visual jolt), so captions landed on the mouth,
+- revealed set sponsor branding on the desk (looks like a cheap repost).
+Fixes now built in:
+1. Hook stays on screen the WHOLE clip (hook_seconds default = whole clip). No reframe jump.
+2. bottom_fade (default 240px) darkens the bottom edge: desk/sponsor logos never show.
+3. verify gates: "HOOK ON SCREEN WHOLE CLIP" must be yes; "OPENING" must not flag a weak opener or self-correction.
+Story rules (from the same two clips + research):
+4. First spoken words = the claim. Never open on a connector ("But now", "So", "And") or a self-correction
+   ("roughly 90... 80, 90 hours"). The hook's promise must be spoken within the first 3 seconds.
+5. The hook is a promise: the clip MUST pay it off. "One shot left" with no "what happened next" = viewers leave.
+   Payoff lands at ~55-80% of runtime, then end on it (or on the reaction). Never end on reflection/explanation.
+6. Keep a curiosity gap open: hook names the outcome, withholds the how ("HERE'S WHAT SAVED IT").
+7. Cut slow number recitals ("raised in seed fundraising") - one number per beat.
+8. Diagnose every weak upload: find the steepest drop on the retention graph, map the time to the frame,
+   and fix that exact thing in the renderer/playbook so it never repeats.
+Targets: viewed-vs-swiped >= 70-80%; past 3s >= 80%; completion >= 60% for <30s clips; no cliff of 30%+ anywhere.
+Research sources: opus.pro (ideal shorts length/retention), scalereach.ai (good vs bad retention graphs),
+quickreel.io (hook length data), writepanda.ai (Diary of a CEO clip breakdown), kometmedia.com (podcast clips).

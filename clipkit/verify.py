@@ -52,3 +52,15 @@ for spec_path in sys.argv[1:]:
     fill = [(round(w.start, 1), w.word.strip()) for w in ws if re.sub(r"[^a-z]", "", w.word.lower()) in ("um", "uh", "uhm", "umm", "ah", "er", "hmm")]
     print(f"   DEAD AIR (>0.6s): {[(round(x,1), round(y,1)) for x, y in gaps] or 'none'}   fillers heard: {fill or 'none'}")
     fillercheck.check(spec['out'], m=m)   # verbatim pass: catches the ums/uhs/'you know'/repeats normal Whisper hides
+    # RETENTION GATES (learned from analytics: both weak clips fell off a cliff at 3.6s, the moment the hook vanished)
+    hk = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["out"], "-vf", "fps=2,crop=1080:200:0:240,scale=216:40,format=gray",
+                         "-f", "rawvideo", "-"], capture_output=True).stdout
+    hk = np.frombuffer(hk, np.uint8).reshape(-1, 40, 216).astype(np.float32)
+    ref = hk[min(2, len(hk) - 1)]
+    gone = [round(k / 2, 1) for k in range(2, len(hk)) if np.abs(hk[k] - ref).mean() > 30]
+    print(f"   HOOK ON SCREEN WHOLE CLIP: {'yes' if not gone else 'NO - missing at ' + str(gone[:8])}")
+    first = [re.sub(r"[^a-z']", "", w.word.lower()) for w in ws[:3]]
+    weak = first and first[0] in ("but", "so", "and", "because", "like", "yeah", "well", "um", "uh", "okay", "now", "then")
+    rep3 = [w.word.strip() for w in ws if w.start < 5 and any(re.sub(r"\D", "", w.word) and re.sub(r"\D", "", w.word) == re.sub(r"\D", "", v.word) and v is not w for v in ws if v.start < 5)]
+    print(f"   OPENING: first words {' '.join(first)!r}{'  WEAK OPENER (connector/filler) - start on the claim' if weak else ''}"
+          f"{'  SELF-CORRECTION in first 5s: ' + str(rep3) if rep3 else ''}")
