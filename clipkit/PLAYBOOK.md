@@ -260,3 +260,12 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   over-promising lifestyle imagery, standalone "automatically buy and sell crypto". Hook in 1-3 s; vary hooks/angles per
   clip; must not feel like a traditional ad. The user also asked for a short "bing" sound on the first frame.
 - The crypto folder (Canton/Coinbase etc.) with the light-blue + white hook was DROPPED by the user - don't reuse.
+
+## Delivery + defaults (user, Nov 30)
+- NO name/brand tag (lower-third "COMPANY / NAME") unless the client requirements explicitly ask for one.
+- Deliver clips as ONE batch per podcast/campaign (a single message with all the files, numbered 01_, 02_ ...),
+  never one-by-one spread through the chat. Keep each campaign's batch separate.
+- Slightly more B-roll and animation than before helps (aim ~5 b-roll moments + 2 emoji pops per 25 s clip),
+  but engaging moments matter most.
+- Card b-roll must FADE out (a shrinking card leaves a tiny box on the face for 1-2 frames).
+- If the source cuts to the LISTENER while the speaker talks, drop that part or cover it with b-roll.
