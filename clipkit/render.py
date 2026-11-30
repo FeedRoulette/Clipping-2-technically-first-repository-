@@ -101,6 +101,13 @@ def off_face(cx, cy, w, h, fbs, lo, hi):
     return cy
 
 
+def opaque_rows(rgba):
+    """first/last row with visible pixels (alpha > 24) of an RGBA overlay: transparent bounce/shadow margin is not text"""
+    a = np.asarray(rgba)[..., 3] > 24
+    r = np.where(a.any(1))[0]
+    return (int(r[0]), int(r[-1])) if len(r) else (0, a.shape[0] - 1)
+
+
 def face_boxes(img):
     """speaker faces in a 1080x1920 frame as (x0, y0, x1, y1), padded to include forehead and chin"""
     global _fdet
@@ -113,7 +120,7 @@ def face_boxes(img):
         x, y, w, h = [float(v) * 4 for v in f[:4]]
         if w * h < 120 * 120:                      # tiny background face: ignore
             continue
-        out.append((x - 0.10 * w, y - 0.22 * h, x + 1.10 * w, y + 1.05 * h))
+        out.append((x - 0.10 * w, y - 0.08 * h, x + 1.10 * w, y + 1.05 * h))
     return out
 
 
@@ -429,7 +436,7 @@ def main(spec_path):
                     _hold_frames.update(range(run_start, fi))
                 run_start = fi
     _need_drop, _cap_target, _cap_ci = float(HOOK_DROP), None, -1
-    hook_bottom = HOOK_TOP_Y + hook.height
+    hook_bottom = HOOK_TOP_Y + opaque_rows(hook)[1]          # bottom of the visible title box
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": []}
@@ -563,7 +570,8 @@ def main(spec_path):
                 if shot["mode"] != "split":
                     cy += int(HOOK_DROP * (0.6 if logo else 0.75) * (1 - hk_k))
                 # NEVER on a face: per caption chunk, move it below the chin (or above the head) if it would cover one
-                h2 = im.height / 2 + 12
+                _r0, _r1 = opaque_rows(im)
+                h2 = max(im.height / 2 - _r0, _r1 - im.height / 2) * max(1.0, s) + 10   # visible text only
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 if ci != _cap_ci:
                     _cap_ci, _cap_target = ci, float(cy)
