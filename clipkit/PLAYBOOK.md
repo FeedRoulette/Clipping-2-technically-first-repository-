@@ -226,7 +226,8 @@ verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.
 5. Per-frame face tracking re-framing the shot -> wobble. Fix: framing locked per shot.
 Measure every clip: picture switches per second (target <= 1.5 incl. b-roll) and zero double-jumps at cuts.
 
-## New rules (Nov 30, multi-podcast folder)
+## Folder-specific rules (Nov 30 crypto/fintech folder ONLY: Canton, Ratio, Hashed, Coinbase, Chunda McCain)
+(User: these apply to THIS folder only, not future podcasts unless the user says so.)
 - Clips at least 10 s long.
 - B-roll <= 25% of clip length (source footage >= 75%). verify prints the b-roll share.
 - Goal: 1% like rate (10 likes / 1000 views). Likes come from: a moment people agree/disagree with strongly, emotion, a
