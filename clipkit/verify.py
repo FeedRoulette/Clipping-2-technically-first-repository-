@@ -71,6 +71,14 @@ for spec_path in sys.argv[1:]:
     if os.path.exists(fj):
         fl = json.load(open(fj))
         bad = len(fl["caption_on_face"]) + len(fl["hook_on_face"])
+        nf, runs, cur = fl.get("speaker_shot_no_face", []), [], []
+        for t_ in nf:                                      # 1-3 frame runs with no speaker = a wrong crop flashing at a camera cut
+            if cur and t_ - cur[-1] > 0.06:
+                runs.append(cur); cur = []
+            cur.append(t_)
+        if cur: runs.append(cur)
+        flashes = [r[0] for r in runs if len(r) <= 3]
+        print(f"   FLASH FRAMES (speaker missing 1-3 frames): {flashes or 'none'}")
         print(f"   FACE NEVER COVERED: {'yes' if not bad else 'NO'}  (caption on face {len(fl['caption_on_face'])} frames, "
               f"title on face {len(fl['hook_on_face'])} frames; speaker visible {fl['face_frames']}/{fl['frames']} frames)")
     else:

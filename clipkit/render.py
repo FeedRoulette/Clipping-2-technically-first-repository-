@@ -274,6 +274,7 @@ def main(spec_path):
                          "-of", "csv=p=0", M.SRC], capture_output=True, text=True).stdout.strip().split("/")
     _sf = float(_r[0]) / float(_r[1]) if len(_r) == 2 and float(_r[1]) else 30.0
     FPS = M.FPS = int(round(_sf)) if 23 <= _sf <= 31 else 30
+    M.AN_FPS = FPS                                       # shot analysis on the source's own frames: cut times exact (no 1-frame wrong crop)
     if spec.get("sr"):                                   # AI super-resolution for low-res (720p) sources
         _orig_warp = getattr(M, "_orig_warp", M.warp)
         M._orig_warp = _orig_warp
@@ -439,7 +440,7 @@ def main(spec_path):
     hook_bottom = HOOK_TOP_Y + opaque_rows(hook)[1]          # bottom of the visible title box
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
-    face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": []}
+    face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
@@ -549,6 +550,8 @@ def main(spec_path):
         fbs = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)      # faces inside stock footage are not the speaker
         face_log["frames"] += 1
+        if not _br_on and not fb0:
+            face_log["speaker_shot_no_face"].append(round(t, 3))
         if fbs and not _br_on:
             face_log["face_frames"] += 1
             if t < hook_end and min(b[1] for b in fbs) < hook_bottom - 5:
@@ -588,7 +591,9 @@ def main(spec_path):
                                 _cap_target = cap_hi - h2
                 cy = _cap_target
                 paste(img, scale_img(im, max(0.3, s), rot), OW / 2, cy)
-                if any(fx1 > cx0 and fx0 < cx1 and cy + h2 - 12 > fy0 and cy - h2 + 12 < fy1 for fx0, fy0, fx1, fy1 in fbs):
+                # log = text intruding into the real face (brows to chin, the detector box without safety padding)
+                if any(fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1 and cy + h2 - 10 > fy0 + (fy1 - fy0) * 0.08 / 1.13
+                       and cy - h2 + 10 < fy0 + (fy1 - fy0) * 1.08 / 1.13 for fx0, fy0, fx1, fy1 in fbs):
                     face_log["caption_on_face"].append(round(t, 2))
 
         # emoji stickers
