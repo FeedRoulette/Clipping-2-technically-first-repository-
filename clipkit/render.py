@@ -573,7 +573,9 @@ def main(spec_path):
                 _r0, _r1 = opaque_rows(im)
                 h2 = max(im.height / 2 - _r0, _r1 - im.height / 2) * max(1.0, s) + 10   # visible text only
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
-                if ci != _cap_ci:
+                _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
+                                                        for fx0, fy0, fx1, fy1 in fbs)
+                if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
                     for fx0, fy0, fx1, fy1 in fbs:
                         if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
