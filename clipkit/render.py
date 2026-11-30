@@ -113,7 +113,7 @@ def face_boxes(img):
         x, y, w, h = [float(v) * 4 for v in f[:4]]
         if w * h < 120 * 120:                      # tiny background face: ignore
             continue
-        out.append((x - 0.10 * w, y - 0.22 * h, x + 1.10 * w, y + 1.12 * h))
+        out.append((x - 0.10 * w, y - 0.22 * h, x + 1.10 * w, y + 1.05 * h))
     return out
 
 
@@ -471,7 +471,7 @@ def main(spec_path):
         # so the hook never covers the face; then it glides up to full frame
         fb0 = face_boxes(img)                            # faces in the base shot (before hook drop / overlays)
         if fb0 and t < hook_end:
-            need = max(float(HOOK_DROP), min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))
+            need = max(60.0, min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))   # only as far down as the title needs
             _need_drop = need if _first else _need_drop + (need - _need_drop) * (0.25 if need > _need_drop else 0.04)
         _first = False   # move fast to uncover, drift back slowly
         hk_k = 1.0
