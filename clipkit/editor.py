@@ -213,6 +213,7 @@ AN_FPS = 30
 
 def analyze(a, b):
     det = cv2.FaceDetectorYN.create(str(ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (960, 540), 0.75, 0.3, 50)
+    det_small = cv2.FaceDetectorYN.create(str(ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (320, 180), 0.6, 0.3, 50)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a:.2f}", "-to", f"{b:.2f}", "-i", SRC,
                           "-vf", f"fps={AN_FPS},scale=960:540", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                          stdout=subprocess.PIPE)
@@ -229,6 +230,10 @@ def analyze(a, b):
         _, faces = det.detect(fr)
         fl = [{"cx": (f[0] + f[2] / 2) / 960, "cy": (f[1] + f[3] / 2) / 540, "h": f[3] / 540}
               for f in (faces if faces is not None else []) if f[2] * f[3] > 960 * 540 * 0.0015]
+        if not fl:                                   # extreme close-up (face fills the frame): YuNet only sees it small
+            _, faces = det_small.detect(cv2.resize(fr, (320, 180)))
+            fl = [{"cx": (f[0] + f[2] / 2) / 320, "cy": (f[1] + f[3] / 2) / 180, "h": f[3] / 180}
+                  for f in (faces if faces is not None else []) if f[3] > 180 * 0.35]
         g = cv2.resize(cv2.cvtColor(fr, cv2.COLOR_BGR2GRAY), (96, 54)).astype(np.float32)
         mx = None                                     # where the action is (no face): centroid of moving pixels
         if pg is not None and not cutf:

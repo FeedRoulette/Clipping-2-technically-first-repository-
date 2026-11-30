@@ -1,0 +1,95 @@
+{
+ "name": "passed",
+ "src": "src.mp4",
+ "words": "a.words.json",
+ "edit": "raw",
+ "segments": [
+  [
+   625.35,
+   628.6
+  ],
+  [
+   649.6,
+   651.6
+  ],
+  [
+   653.15,
+   655.2
+  ],
+  [
+   663.45,
+   672.2
+  ],
+  [
+   683.8,
+   685.75
+  ]
+ ],
+ "hook_lines": [
+  [
+   "SHE PASSED THE TEST",
+   "white"
+  ],
+  [
+   "IT DIDN'T MATTER",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "HUMAN",
+  "FINE",
+  "ELIMINATED",
+  "THREE",
+  "ROBOT",
+  "ACTIVE",
+  "ACCIDENT"
+ ],
+ "punch": [
+  {
+   "at": 625.45,
+   "fx": true
+  },
+  {
+   "at": 626.96,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  }
+ ],
+ "replay": [
+  {
+   "from": 625.9,
+   "to": 627.7,
+   "speed": 0.5,
+   "zoom": 1.12,
+   "at": 628.6
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 653.3,
+   "emoji": "flushed"
+  },
+  {
+   "at": 670.5,
+   "emoji": "eyes"
+  }
+ ],
+ "work_dir": ".",
+ "out": "out/2_she_passed_the_test.mp4",
+ "framing": "track",
+ "framing_at": [
+  {
+   "from": 661.1,
+   "to": 667.8,
+   "mode": "fit"
+  }
+ ],
+ "pullback": false,
+ "max_drop": 330
+}

@@ -1,0 +1,86 @@
+{
+ "name": "twist",
+ "src": "src.mp4",
+ "words": "d.words.json",
+ "edit": "raw",
+ "segments": [
+  [
+   1726.38,
+   1730.05
+  ],
+  [
+   1740.62,
+   1743.0
+  ],
+  [
+   1746.4,
+   1748.45
+  ],
+  [
+   1768.2,
+   1771.6
+  ],
+  [
+   1814.3,
+   1821.0
+  ],
+  [
+   1824.25,
+   1825.15
+  ],
+  [
+   1828.75,
+   1830.6
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE FOUND THE ROBOT",
+   "white"
+  ],
+  [
+   "...OR DID HE?",
+   "red"
+  ]
+ ],
+ "hook_emoji": "exploding",
+ "keywords": [
+  "PERSON",
+  "HUSK",
+  "FINAL",
+  "HUMAN",
+  "ELIMINATED",
+  "WHAT"
+ ],
+ "punch": [
+  {
+   "at": 1726.42,
+   "fx": true
+  },
+  {
+   "at": 1768.85,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1819.3,
+   "emoji": "skull"
+  },
+  {
+   "at": 1829.0,
+   "emoji": "exploding"
+  }
+ ],
+ "work_dir": ".",
+ "out": "out/1_he_found_the_robot.mp4",
+ "pullback": false,
+ "framing": "track",
+ "max_drop": 330
+}

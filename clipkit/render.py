@@ -280,6 +280,7 @@ def compose_wide(fr, x, top, zoom=1.0):
     cw = W / max(1.0, zoom)
     vh = int(round(OW * H / cw))
     vh = min(vh, OH - top - 260)                       # always leave room for captions below
+    top = max(top, int((top + OH - 300) / 2 - vh / 2))  # centred in the space between title and captions
     ch = vh * cw / OW
     bg = M.cover(cv2.resize(fr, (W // 8, H // 8)), OW // 8, OH // 8)
     bg = cv2.resize(cv2.GaussianBlur(bg, (0, 0), 6), (OW, OH))
@@ -656,6 +657,8 @@ def main(spec_path):
             if lk not in _layout:
                 fh_ = max(b[3] - b[1] for b in fb0)
                 f_ = max(0.72, min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # sized on the UNzoomed face: jump-cut punch-ins stay visible
+                if not spec.get("pullback", True):              # cinematic close-ups: stay full-bleed, no shrunken picture
+                    f_ = 1.0
                 if f_ < 0.995:                                  # re-frame wider once, then measure again
                     img = compose_fit(fr, shot, z * f_)
                     fb0 = face_boxes(img) or fb0
@@ -668,9 +671,16 @@ def main(spec_path):
                 if L_[3] >= 6 and hook is not None:
                     L_[1], L_[3] = max(-400.0, min(760.0, hook_bottom + 20 - top_)), 0
             _cur_lay = _layout[lk]
+        if lk not in _layout and shot["mode"] not in ("split", "fit") and not _br_on:
+            _cur_lay = None                              # no face found in THIS shot: never reuse the last shot's framing
+            _need_drop = 0.0 if hook is None or RAW else float(HOOK_DROP)
         if _cur_lay is not None:
             _need_drop = _cur_lay[1]
             _lay_cap_y = min(cap_hi - 110, max(CAP_GOAL - 60, _cur_lay[2] + _cur_lay[1] + 118))
+        if not spec.get("reframe", True):                # cinematic: never slide the picture, the title sits over the top
+            _need_drop = 0.0
+        elif spec.get("max_drop") is not None:           # cinematic close-ups: slide down only a little, never lift
+            _need_drop = float(min(max(_need_drop, 0.0), float(spec["max_drop"])))
         if _fit_bottom is not None:                      # fit layout: nothing to drop, captions under the video
             _need_drop, _lay_cap_y = 0.0, min(cap_hi - 110, _fit_bottom + 150)
         _first = False

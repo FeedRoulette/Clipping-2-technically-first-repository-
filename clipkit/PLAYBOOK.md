@@ -111,3 +111,15 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   mostly talking. Never add music over a moment whose sound IS the payoff.
 - The `trim_dead` motion test compares a quiet stretch to the clip's own average motion. Look at the grid around
   every trim: a silent sneak-up or slow tension shot can be cut if the camera was very still.
+
+## Scripted films / cinematic content (learned on "Kill The Robot To Survive", Nov 30)
+- find_moments: on an edited film MOTION and CUTS fire on every second (it's all cuts). Trust LOUD / SCREAM /
+  SUDDEN peaks and the transcript; a scripted twist is usually a quiet line ("Congratulations, the final human...").
+- Best clip shape: the strongest LINE or the gun-in-your-face frame on frame 1, the shot (punch "fx" + BANG) by
+  ~2 s, slow-mo replay of the muzzle flash, the announcement/consequence, end on the reaction ("WHAT?!").
+- Find the exact shot frame by brightness jump (muzzle flash = one bright frame), not by the audio (score masks it).
+- Spec for cinematic close-ups: `"framing": "track", "pullback": false, "max_drop": 330`. Pull-back shrank dark
+  close-ups into black bars; unlimited drop shoved faces off-screen; no drop put the title over the eyes.
+  `framing_at` fit ONLY on the exact wide shot (CCTV etc.), found with camera-cut times - never on face shots.
+- verify "FACE NEVER COVERED: NO" is expected on full-bleed close-ups (title over hair, caption at the chin).
+  Check the grid: eyes and mouth must be clear on the first 2 s.

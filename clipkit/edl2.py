@@ -294,11 +294,17 @@ def build_raw(words, segments, fps, env=None, trim_dead=0.0, motion=None, log=pr
         return any(w["s"] + 0.01 < t < w["e"] - 0.01 for w in allw)
 
     def snap(t):
+        """quietest point near t inside the SAME gap between words: never pulls in or drops a word"""
         if env is None:
             return t
+        lo = max([w["e"] for w in allw if w["e"] <= t + 0.005] + [t - 0.2])
+        hi = min([w["s"] for w in allw if w["s"] >= t - 0.005] + [t + 0.2])
+        lo, hi = max(lo, t - 0.2), min(hi, t + 0.2)
+        if inside_word(t) or hi <= lo:
+            return t
         best, lv = t, None
-        for k in range(int((t - 0.2) * 100), int((t + 0.2) * 100) + 1):
-            if 0 <= k < len(env) and not inside_word(k / 100) and (lv is None or env[k] < lv):
+        for k in range(int(round(lo * 100)), int(round(hi * 100)) + 1):
+            if 0 <= k < len(env) and (lv is None or env[k] < lv):
                 best, lv = k / 100, env[k]
         return best
 
