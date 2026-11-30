@@ -290,6 +290,37 @@ def compose_wide(fr, x, top, zoom=1.0):
     return out, top + vh
 
 
+_peaks = {}
+
+
+def sfx_peak(sid, reverse=False):
+    """time (s) of a sound effect's loudest moment (after reversing, if asked) - used to land a hit on a frame"""
+    k = (sid, reverse)
+    if k not in _peaks:
+        a = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(SFX / f"{sid}.mp3"), "-ac", "1", "-ar", "8000",
+                                          "-f", "s16le", "-"], capture_output=True).stdout, np.int16).astype(np.float32)
+        if reverse:
+            a = a[::-1]
+        e = np.sqrt(np.convolve(a ** 2, np.ones(400) / 400, "same"))
+        _peaks[k] = float(np.argmax(e) / 8000) if len(e) else 0.0
+    return _peaks[k]
+
+
+def glitch_fx(img, k, seed):
+    """digital glitch: RGB split + displaced horizontal slices + scanline noise. k = strength 0..1"""
+    rng = np.random.default_rng(seed)
+    out = img.copy()
+    sh = int(6 + 26 * k)
+    out[..., 2] = np.roll(img[..., 2], sh, axis=1)            # red right
+    out[..., 0] = np.roll(img[..., 0], -sh, axis=1)           # blue left
+    for _ in range(int(3 + 9 * k)):
+        y0 = int(rng.integers(0, OH - 40)); h = int(rng.integers(12, int(40 + 160 * k)))
+        out[y0:y0 + h] = np.roll(out[y0:y0 + h], int(rng.integers(-1, 2) * rng.integers(20, int(40 + 140 * k))), axis=1)
+    if k > 0.4:
+        out[::4] = (out[::4] * 0.7).astype(np.uint8)
+    return out
+
+
 def badge(text, dot=True):
     f = font(HOOK_FONT, 62)
     t0, t1 = f.getbbox("HGQ")[1], f.getbbox("HGQ")[3]
@@ -385,7 +416,11 @@ def main(spec_path):
     def _quiet(x0, x1):
         return not any(w["e"] > x0 + 0.01 and w["s"] < x1 - 0.01 for w in words)
     moved = 0
+    exact_t = [x[0] for x in spec["segments"] if len(x) > 2 and x[2] == "exact"] + \
+              [x[1] for x in spec["segments"] if len(x) > 2 and x[2] == "exact"]
     for k_, (a_, b_) in enumerate(edl):
+        if any(abs(a_ - x) < 0.02 or abs(b_ - x) < 0.02 for x in exact_t):
+            continue                                               # hand-placed frame-exact edge: leave it alone
         for c_ in cam_cuts:
             if a_ < c_ <= a_ + 0.22 and _quiet(a_, c_):            # sliver at the start: trim it
                 a_ = c_; moved += 1; break
@@ -492,7 +527,16 @@ def main(spec_path):
     for k_, f_ in enumerate(fx):                         # rewind whoosh into every replay
         if f_:
             sfx.append((mp.off[k_] - 0.25, "1489", 0.5))
-    voice = (f"[0:a]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+    # CUSTOM SOUND DESIGN: {"at": source time (or "at_out": output time), "id": "788", "vol": 0.8,
+    #   "align": "start"|"peak" (peak = the sound's loudest moment lands exactly on "at"),
+    #   "reverse": true (backwards impact = riser into the hit), "dur": seconds (trim + fade out)}
+    for c_ in spec.get("sfx", []):
+        t_ = float(c_["at_out"]) if "at_out" in c_ else mp.out(float(c_["at"]))
+        rev = bool(c_.get("reverse"))
+        if c_.get("align", "start") == "peak":
+            t_ -= sfx_peak(str(c_["id"]), rev)
+        sfx.append((t_, str(c_["id"]), float(c_.get("vol", 0.6)), {"reverse": rev, "dur": c_.get("dur")}))
+    voice = (f"[0:a]{'adeclick,' if spec.get('declick', RAW) else ''}highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
              f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo")
     if spec.get("music"):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
@@ -509,13 +553,18 @@ def main(spec_path):
         labs, base = ["[v]", "[md]"], 2
     else:                                                # vlogs: the original sound IS the moment - no music bed
         inputs, fc, labs, base = ["-i", str(cutp)], [voice + "[v]"], ["[v]"], 1
-    for k, (t, sid, vol) in enumerate(sfx):
+    for k, (t, sid, vol, *o_) in enumerate(sfx):
+        o_ = o_[0] if o_ else {}
         inputs += ["-i", str(SFX / f"{sid}.mp3")]
         ms = max(0, int(t * 1000))
-        trim = f"atrim=start={-t:.3f},asetpts=PTS-STARTPTS," if t < 0 else ""
+        trim = "areverse," if o_.get("reverse") else ""
+        trim += f"atrim=start={-t:.3f},asetpts=PTS-STARTPTS," if t < 0 else ""
+        if o_.get("dur"):
+            d_ = float(o_["dur"]) - max(0.0, -t)
+            trim += f"atrim=0:{d_:.3f},afade=t=out:st={max(0.0, d_ - 0.4):.3f}:d=0.4,"
         fc.append(f"[{k + base}:a]{trim}aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{k}]")
         labs.append(f"[s{k}]")
-    fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.89[out]")
+    fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.79:attack=1:level=false[out]")   # headroom: AAC overshoots
     mix = wd / "mix.m4a"
     M.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[out]",
            "-t", f"{tot:.3f}", "-c:a", "aac", "-b:a", "192k", mix])
@@ -568,6 +617,9 @@ def main(spec_path):
         if RAW and not shot_.get("has_face", True):
             return "fit"                                 # no person on screen (POV / action): show the whole frame
         return "track" if RAW else "crop"
+    pushes = [(mp.out(float(p_["from"])), mp.out(float(p_["to"])), float(p_.get("amount", 0.12))) for p_ in spec.get("push", [])]
+    glitches = [(mp.out(float(g_["at"])), mp.out(float(g_["at"])) + float(g_.get("dur", 0.3)), float(g_.get("strength", 1.0)))
+                for g_ in spec.get("glitch", [])]
     rbadge = [badge(f.get("label", "REPLAY"), dot=d_) if f else None for f in fx for d_ in (True, False)]
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
@@ -627,6 +679,10 @@ def main(spec_path):
         z = base_z + (0.0 if CALM else min(0.03, (t - key_start) * 0.006)) + pz   # CALM: steady unless a punch has "fx"
         if rp:                                           # replay: punched in, slow push
             z *= rp["zoom"] + 0.04 * min(1.0, (t - mp.off[piece]) / 3.0)
+        for pu_ in pushes:                               # slow dramatic push-in on a line
+            if pu_[0] <= t < pu_[1] + 0.2:
+                u_ = min(1.0, (t - pu_[0]) / max(0.1, pu_[1] - pu_[0]))
+                z *= 1 + pu_[2] * (u_ * u_ * (3 - 2 * u_))
         _fit_bottom = None
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
         if fm == "fit" and not portrait:
@@ -845,6 +901,9 @@ def main(spec_path):
                 a_ = [0.6, 0.3, 0.1][min(2, int(round(k)))]
                 img = cv2.addWeighted(_last, a_, img, 1 - a_, 0)
             _last = img.copy() if t >= key_start + 2 / FPS or _last is None else _last
+        for g0, g1, gk in glitches:                      # digital glitch hits
+            if g0 <= t < g1:
+                img = np.ascontiguousarray(glitch_fx(img, gk * (1 - 0.6 * (t - g0) / max(0.05, g1 - g0)), i))
         if i == 0:
             _first_out = img.copy()
         LOOP = float(spec.get("loop", 0.45))                 # seamless loop: last frames dissolve into frame 1

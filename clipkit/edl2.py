@@ -310,7 +310,8 @@ def build_raw(words, segments, fps, env=None, trim_dead=0.0, motion=None, log=pr
 
     edl = []
     for seg in segments:
-        a, b = snap(max(0.0, seg[0])), snap(seg[1])
+        exact = len(seg) > 2 and seg[2] == "exact"       # "exact": the edge stays on this frame (e.g. right after a camera cut)
+        a, b = (max(0.0, seg[0]), seg[1]) if exact else (snap(max(0.0, seg[0])), snap(seg[1]))
         if b - a < 0.2:
             continue
         pieces = [[a, b]]

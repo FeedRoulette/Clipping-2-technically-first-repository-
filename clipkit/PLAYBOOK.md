@@ -123,3 +123,20 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   `framing_at` fit ONLY on the exact wide shot (CCTV etc.), found with camera-cut times - never on face shots.
 - verify "FACE NEVER COVERED: NO" is expected on full-bleed close-ups (title over hair, caption at the chin).
   Check the grid: eyes and mouth must be clear on the first 2 s.
+
+## Sound design + big moments (spec fields, Nov 30)
+- `"sfx": [{"at": src_t | "at_out": out_t, "id": "788", "vol": 0.8, "align": "peak", "reverse": true, "dur": 3}]`
+  `align: peak` lands the sound's loudest moment on the frame; `reverse` on an impact = a riser INTO the hit.
+  Drama pack (fetch_assets.py): 2908 trailer impact (frame 1), 788 big impact (shot / reveal), 788 reversed (riser),
+  565 horror drum, 494 slow heartbeat (tension bed, use dur), 679 glitch suspense hit, 2951/1022 glitch, 1093 rewind,
+  772 quick zoom impact. Mixkit's "784 reverse impact" is NOT a riser (hits at 0.15 s).
+- `"glitch": [{"at": t, "dur": 0.3, "strength": 1}]` RGB split + slice tear (robot / reveal beats, frame 1 at 0.7).
+  verify will report "HOOK missing" exactly at glitch frames - expected.
+- `"push": [{"from": a, "to": b, "amount": 0.15}]` slow dramatic push-in during a reveal line.
+- Recipe that worked: frame 1 = glitch + trailer impact + punch; heartbeat under the plea; reversed impact rising
+  into the shot; big impact + drum + BANG punch on the shot frame; glitch hit + push-in on the announcement; impact
+  + glitch on the final word; quick zoom impact on the reaction.
+- Segment edge `[a, b, "exact"]`: no snapping (frame 1 right after a camera cut - a 3-frame sliver of the previous
+  shot on frame 1 kills the hook).
+- Master: limiter at 0.79 with 1 ms attack (auto-level OFF - it was pushing everything to 0 dBFS) and `adeclick`
+  (YouTube rips have single-sample pops that spike after compression). Check: stereo sample max < 1.0.

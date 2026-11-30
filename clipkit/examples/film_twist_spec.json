@@ -66,6 +66,14 @@
     40,
     40
    ]
+  },
+  {
+   "at": 1820.6,
+   "fx": true
+  },
+  {
+   "at": 1829.0,
+   "fx": true
   }
  ],
  "emoji_pops": [
@@ -82,5 +90,91 @@
  "out": "out/1_he_found_the_robot.mp4",
  "pullback": false,
  "framing": "track",
- "max_drop": 330
+ "max_drop": 330,
+ "glitch": [
+  {
+   "at": 1726.38,
+   "dur": 0.22,
+   "strength": 0.7
+  },
+  {
+   "at": 1814.5,
+   "dur": 0.35
+  },
+  {
+   "at": 1820.55,
+   "dur": 0.3
+  }
+ ],
+ "push": [
+  {
+   "from": 1814.4,
+   "to": 1820.5,
+   "amount": 0.16
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1726.42,
+   "id": "2908",
+   "vol": 0.5,
+   "align": "peak"
+  },
+  {
+   "at": 1740.62,
+   "id": "494",
+   "vol": 0.55,
+   "dur": 4.6
+  },
+  {
+   "at": 1768.85,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 1768.85,
+   "id": "788",
+   "vol": 0.9,
+   "align": "peak"
+  },
+  {
+   "at": 1768.85,
+   "id": "565",
+   "vol": 0.6,
+   "align": "peak"
+  },
+  {
+   "at": 1814.5,
+   "id": "679",
+   "vol": 0.55,
+   "align": "peak",
+   "dur": 3.0
+  },
+  {
+   "at": 1814.5,
+   "id": "2951",
+   "vol": 0.5
+  },
+  {
+   "at": 1820.55,
+   "id": "788",
+   "vol": 0.8,
+   "align": "peak",
+   "dur": 3.0
+  },
+  {
+   "at": 1820.55,
+   "id": "1022",
+   "vol": 0.5,
+   "align": "peak"
+  },
+  {
+   "at": 1829.0,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ]
 }

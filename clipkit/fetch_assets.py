@@ -9,7 +9,13 @@ UA = {"User-Agent": "Mozilla/5.0"}
 MUSIC = {122: "Slow Rain (moody beat)", 349: "Basketball Training (energetic)", 587: "Discover (uplifting)",
          595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)"}
 SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)",
-       2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)"}
+       2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)",
+       # drama / film pack (custom "sfx" in a spec)
+       2908: "movie trailer epic impact (frame-1 hook hit)", 788: "big cinematic impact (gunshot / reveal bass hit)",
+       784: "reverse cinematic impact (riser INTO a hit - align end)", 565: "hard horror hit drum",
+       494: "slow heartbeat (tension bed)", 559: "horror deep drum heartbeat", 679: "glitchy cinematic suspense hit",
+       2951: "digital glitch break", 1022: "cinematic sci-fi glitch", 1093: "glitch sci-fi rewind transition",
+       1492: "cinematic whoosh fast transition", 772: "quick zoom impact", 2630: "terror sweep of darkness"}
 STOCK = {  # id: what it shows
     46991: "bitcoin stack", 38731: "golden bitcoins", 47799: "bitcoin circuit", 45704: "bitcoin + cash + chart",
     18305: "banknotes falling", 18249: "$100 bills rotating", 47005: "pile of cash", 9520: "dollars falling",
