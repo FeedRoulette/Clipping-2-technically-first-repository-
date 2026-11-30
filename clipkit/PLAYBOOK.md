@@ -232,3 +232,10 @@ Measure every clip: picture switches per second (target <= 1.5 incl. b-roll) and
 - B-roll <= 25% of clip length (source footage >= 75%). verify prints the b-roll share.
 - Goal: 1% like rate (10 likes / 1000 views). Likes come from: a moment people agree/disagree with strongly, emotion, a
   satisfying payoff, a relatable or quotable line. Pick moments that make people FEEL something or want to send it.
+
+## Sound design like the user's reference clips (Nov 30)
+Measured from the user's reference recording: short bright ticks (30-100 ms, ~3-5 kHz) when key words land,
+a ~350 ms whoosh on a blurred whip transition at the start, and a name label that types itself in.
+Renderer (sfx_style "ref", default): Mixkit 2568 "cool interface click tone" on keyword words (min 0.6 s apart),
+1125 "typewriter soft click" x8 while the name tag types in (0.45-1.0 s), 1489 whoosh + 0.16 s blur-in on frame 1.
+Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).

@@ -18,6 +18,7 @@ OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
 CALM = True              # no shakes, no zoom creep, no caption bounce/tilt, no wobbling cards (user: 'too jittery')
+TAG_T0, TAG_DUR = 0.45, 0.55   # name tag typewriter reveal
 CAP_GOAL = 1300          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
@@ -417,6 +418,16 @@ def main(spec_path):
     sfx = [(t, "2358", 0.30) for t, _ in pops] + [(b[0] - 0.55, "1489", 0.45 if b[4] == "card" else 0.3) for k, b in enumerate(brolls)
            if k == 0 or b[0] - brolls[k - 1][1] > 0.6] + \
           [(t - 0.5, "1143", 0.9 if t == 0 else 0.75) for t, _ in punches]
+    if spec.get("sfx_style", "ref") == "ref":          # reference-style sound design (user's examples)
+        _kw = {k.upper() for k in spec.get("keywords", [])}
+        last = -9.0
+        for chk in chunks:                               # bright tick (32 ms, ~4 kHz) when a KEY word lands
+            for w in chk:
+                if re.sub(r"[^A-Z0-9$%']", "", w["w"].upper()) in _kw and w["s"] - last >= 0.6 and w["s"] > 0.4:
+                    sfx.append((w["s"] - 0.01, "2568", 0.42)); last = w["s"]
+        if logo:                                         # name tag types itself in: typewriter ticks
+            sfx += [(TAG_T0 + k * TAG_DUR / 8 - 0.107, "1125", 0.32) for k in range(8)]
+        sfx.append((-0.30, "1489", 0.30))                # whoosh into the first frame (pairs with the blur-in)
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
                           "-f", "f32le", "-"], capture_output=True).stdout
     ma = np.frombuffer(raw, np.float32)
@@ -689,8 +700,14 @@ def main(spec_path):
             if hk is not None:
                 cy_h = HOOK_CY if HOOK_CY else HOOK_TOP_Y + hook.height / 2
                 paste(img, hk, OW / 2, cy_h + yoff)
-        if logo:                                      # brand logo: every frame, always on top
-            paste(img, logo[0], OW / 2, logo[1])
+        if logo and t >= TAG_T0:                      # brand/name tag: types itself in, then stays on top every frame
+            if t < TAG_T0 + TAG_DUR:
+                la = np.asarray(logo[0]).copy()
+                cut_ = int(la.shape[1] * (t - TAG_T0) / TAG_DUR)
+                la[:, cut_:, 3] = 0
+                paste(img, Image.fromarray(la), OW / 2, logo[1])
+            else:
+                paste(img, logo[0], OW / 2, logo[1])
         # v3: soften same-camera jump cuts with a 3-frame blend from the last frame before the cut
         if spec.get("edit") == "v3":
             if prev_key is not None and jumps and not spec.get("jump_zoom") and key_start <= t < key_start + 3 / FPS and _last is not None:
@@ -705,6 +722,12 @@ def main(spec_path):
             a_ = min(1.0, (t - (tot - LOOP)) / LOOP)
             a_ = a_ * a_ * (3 - 2 * a_)
             img = cv2.addWeighted(_first_out, a_, img, 1 - a_, 0)
+        if spec.get("sfx_style", "ref") == "ref" and t < 0.16:     # whip blur-in on the opening (with the whoosh)
+            k_ = 1 - t / 0.16
+            zz = 1 + 0.08 * k_
+            big = cv2.resize(img, (int(OW * zz), int(OH * zz)))
+            y_, x_ = (big.shape[0] - OH) // 2, (big.shape[1] - OW) // 2
+            img = cv2.GaussianBlur(big[y_:y_ + OH, x_:x_ + OW], (0, 0), 1 + 14 * k_)
         enc.stdin.write(img.tobytes())
         i += 1
     dec.wait()
