@@ -440,6 +440,7 @@ def main(spec_path):
     hook_bottom = HOOK_TOP_Y + opaque_rows(hook)[1]          # bottom of the visible title box
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
+    _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     while True:
         buf = dec.stdout.read(W * H * 3)
@@ -478,6 +479,28 @@ def main(spec_path):
         # while the hook is up (at the top), the shot sits lower over a blurred extension of itself,
         # so the hook never covers the face; then it glides up to full frame
         fb0 = face_boxes(img)                            # faces in the base shot (before hook drop / overlays)
+        _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)
+        if not _br_on and shot["mode"] != "split":
+            if not fb0 and _prev_base is not None and _nf_run < 3:   # speaker vanishes for 1-3 frames (bad frame at a camera cut): hold
+                img, fb0, _nf_run = _prev_base.copy(), _prev_fb0, _nf_run + 1
+            elif fb0:
+                _nf_run = 0
+                _prev_base, _prev_fb0 = img.copy(), fb0
+        # oversized close-up: pull back just enough that title + face + caption + logo all fit (blurred fill at the edges)
+        ftarget = 1.0
+        if fb0 and shot["mode"] != "split" and not _br_on:
+            fh_ = max(b[3] - b[1] for b in fb0)
+            ftarget = max(0.72, min(1.0, (cap_hi - hook_bottom - 25 - 230) / fh_))
+        _fit = ftarget if (_first or abs(ftarget - _fit) > 0.08) else _fit + (ftarget - _fit) * 0.05
+        if _fit < 0.995:
+            sw_, sh_ = int(OW * _fit), int(OH * _fit)
+            small_ = cv2.resize(img, (sw_, sh_), interpolation=cv2.INTER_AREA)
+            bg_ = cv2.resize(cv2.GaussianBlur(cv2.resize(img, (OW // 10, OH // 10)), (0, 0), 2.5), (OW, OH))
+            bg_ = (bg_ * 0.55).astype(np.uint8)
+            x0_ = (OW - sw_) // 2
+            bg_[:sh_, x0_:x0_ + sw_] = small_
+            img = bg_
+            fb0 = [(x0_ + b[0] * _fit, b[1] * _fit, x0_ + b[2] * _fit, b[3] * _fit) for b in fb0]
         if fb0 and t < hook_end:
             need = max(60.0, min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))   # only as far down as the title needs
             _need_drop = need if _first else _need_drop + (need - _need_drop) * (0.25 if need > _need_drop else 0.04)
