@@ -17,6 +17,7 @@ SFX = ASSETS / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
+CAP_GOAL = 1300          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
 HOOK_TOP_Y = 255          # just below TikTok/Shorts top bar
@@ -99,6 +100,22 @@ def off_face(cx, cy, w, h, fbs, lo, hi):
             below, above = fy1 + h / 2 + 10, fy0 - h / 2 - 10
             cy = below if below + h / 2 < hi else (above if above - h / 2 > lo else cy)
     return cy
+
+
+def compose_fit(fr, shot, zf):
+    if zf >= 1.0 or shot["mode"] == "split":
+        return M.compose(fr, shot, max(zf, 1.0) if shot["mode"] != "split" else zf)
+    H, W = fr.shape[:2]
+    cw = min(W, H * OW / OH / zf)
+    sh = int(round(OH * (cw * OH / OW) / H)) if cw < W else int(round(OW * H / W))
+    sh = min(OH, int(round(OH * zf)))
+    cx = min(max(shot["x"] * W, cw / 2), W - cw / 2)
+    small = M.warp(fr, cx, H / 2, cw, H, OW, sh)
+    bg = cv2.resize(cv2.GaussianBlur(cv2.resize(small, (OW // 12, sh // 12)), (0, 0), 2.0), (OW, OH))
+    out = (bg * 0.5).astype(np.uint8)
+    y0 = (OH - sh) // 3
+    out[y0:y0 + sh] = small
+    return out
 
 
 def opaque_rows(rgba):
@@ -441,6 +458,7 @@ def main(spec_path):
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
     _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
+    _layout, _cur_lay, _lay_cap_y = {}, None, None
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     while True:
         buf = dec.stdout.read(W * H * 3)
@@ -475,10 +493,12 @@ def main(spec_path):
             ch_p = min(Hs * 0.62, shot["fh"] * Hs * 3.2)
             img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
         else:
-            img = M.compose(fr, shot, z if shot["mode"] != "split" else 1.0 + pz)
-        # while the hook is up (at the top), the shot sits lower over a blurred extension of itself,
-        # so the hook never covers the face; then it glides up to full frame
-        fb0 = face_boxes(img)                            # faces in the base shot (before hook drop / overlays)
+            lk = (si, piece, shot["mode"])
+            img = compose_fit(fr, shot, (z * _layout[lk][0]) if (lk in _layout and shot["mode"] != "split") else (z if shot["mode"] != "split" else 1.0 + pz))
+        # LAYOUT LOCKED PER SHOT (no per-frame re-framing = no wobble): pull back a little if needed so the face sits
+        # just under the title and the caption fits right under the chin, nearer the centre
+        lk = (si, piece, shot["mode"])
+        fb0 = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)
         if not _br_on and shot["mode"] != "split":
             if not fb0 and _prev_base is not None and _nf_run < 3:   # speaker vanishes for 1-3 frames (bad frame at a camera cut): hold
@@ -486,25 +506,26 @@ def main(spec_path):
             elif fb0:
                 _nf_run = 0
                 _prev_base, _prev_fb0 = img.copy(), fb0
-        # oversized close-up: pull back just enough that title + face + caption + logo all fit (blurred fill at the edges)
-        ftarget = 1.0
-        if fb0 and shot["mode"] != "split" and not _br_on:
-            fh_ = max(b[3] - b[1] for b in fb0)
-            ftarget = max(0.72, min(1.0, (cap_hi - hook_bottom - 25 - 230) / fh_))
-        _fit = ftarget if (_first or abs(ftarget - _fit) > 0.08) else _fit + (ftarget - _fit) * 0.05
-        if _fit < 0.995:
-            sw_, sh_ = int(OW * _fit), int(OH * _fit)
-            small_ = cv2.resize(img, (sw_, sh_), interpolation=cv2.INTER_AREA)
-            bg_ = cv2.resize(cv2.GaussianBlur(cv2.resize(img, (OW // 10, OH // 10)), (0, 0), 2.5), (OW, OH))
-            bg_ = (bg_ * 0.55).astype(np.uint8)
-            x0_ = (OW - sw_) // 2
-            bg_[:sh_, x0_:x0_ + sw_] = small_
-            img = bg_
-            fb0 = [(x0_ + b[0] * _fit, b[1] * _fit, x0_ + b[2] * _fit, b[3] * _fit) for b in fb0]
-        if fb0 and t < hook_end:
-            need = max(60.0, min(760.0, hook_bottom + 25 - min(b[1] for b in fb0)))   # only as far down as the title needs
-            _need_drop = need if _first else _need_drop + (need - _need_drop) * (0.25 if need > _need_drop else 0.04)
-        _first = False   # move fast to uncover, drift back slowly
+        if shot["mode"] != "split" and not _br_on and fb0:
+            top_ = min(b[1] for b in fb0)
+            if lk not in _layout:
+                fh_ = max(b[3] - b[1] for b in fb0)
+                f_ = max(0.72, min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # sized on the UNzoomed face: jump-cut punch-ins stay visible
+                if f_ < 0.995:                                  # re-frame wider once, then measure again
+                    img = compose_fit(fr, shot, z * f_)
+                    fb0 = face_boxes(img) or fb0
+                    top_ = min(b[1] for b in fb0)
+                _layout[lk] = [f_, max(-400.0, min(760.0, hook_bottom + 20 - top_)), max(b[3] for b in fb0), 0]
+            else:                                               # safety: only if he leans under the title for 6+ frames
+                L_ = _layout[lk]
+                L_[3] = L_[3] + 1 if top_ + L_[1] < hook_bottom - 40 else 0
+                if L_[3] >= 6:
+                    L_[1], L_[3] = max(-400.0, min(760.0, hook_bottom + 20 - top_)), 0
+            _cur_lay = _layout[lk]
+        if _cur_lay is not None:
+            _need_drop = _cur_lay[1]
+            _lay_cap_y = min(cap_hi - 110, max(CAP_GOAL - 60, _cur_lay[2] + _cur_lay[1] + 118))
+        _first = False
         hk_k = 1.0
         if t < hook_end + 0.45:
             hk_k = 0.0 if t < hook_end else min(1.0, (t - hook_end) / 0.45)
@@ -513,6 +534,10 @@ def main(spec_path):
             if spec.get("edit") == "v3" and t >= hook_end:
                 full_img = img.copy()
                 drop = HOOK_DROP if t < hook_end + 0.3 else 0
+            if drop < 0:                                                # face sits low: lift the shot up (bottom is under the logo)
+                u_ = -drop
+                low = cv2.resize(cv2.GaussianBlur(cv2.resize(img[-OH // 6:], (OW // 16, 16)), (0, 0), 2.0), (OW, u_))
+                img = np.vstack([img[u_:], (low * 0.5).astype(np.uint8)])
             if drop > 0:
                 strip = img[:OH // 9]                                   # scenery above the head only
                 small = cv2.resize(strip, (OW // 16, 12), interpolation=cv2.INTER_AREA)
@@ -525,7 +550,7 @@ def main(spec_path):
                 if spec.get("edit") == "v3" and t >= hook_end:
                     a_ = min(1.0, (t - hook_end) / 0.3)
                     img = cv2.addWeighted(full_img, a_, img, 1 - a_, 0)
-        bf = int(spec.get("bottom_fade", 240))           # hide set branding / sponsor logos on the desk at the bottom edge
+        bf = int(spec.get("bottom_fade", 420))           # hide set branding / sponsor logos on the desk at the bottom edge
         if bf:
             global _bf_mask
             if _bf_mask is None or _bf_mask.shape[0] != bf:
@@ -592,9 +617,7 @@ def main(spec_path):
                                     round(bounce * 20) / 20)
                 s = 0.72 + 0.28 * ease_back((t - chk[0]["s"]) / 0.1, 2.0)
                 rot = (-3 if ci % 2 else 3) * (1 - min(1, (t - chk[0]["s"]) / 0.2)) + (-1.5 if ci % 2 else 1.5)
-                cy = CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y
-                if shot["mode"] != "split":
-                    cy += int(HOOK_DROP * (0.6 if logo else 0.75) * (1 - hk_k))
+                cy = CAP_Y_SPLIT if shot["mode"] == "split" else (_lay_cap_y or CAP_Y)
                 # NEVER on a face: per caption chunk, move it below the chin (or above the head) if it would cover one
                 _r0, _r1 = opaque_rows(im)
                 h2 = max(im.height / 2 - _r0, _r1 - im.height / 2) * max(1.0, s) + 10   # visible text only

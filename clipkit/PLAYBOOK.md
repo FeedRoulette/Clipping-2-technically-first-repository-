@@ -207,3 +207,10 @@ Emoji stickers/stamps are fine: they pop for 1-2s and may overlap a little (user
 Renderer enforces it (YuNet face boxes per frame): adaptive hook drop keeps the face below the title, captions move
 below the chin per chunk, overlaps logged to <out>.faces.json.
 verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.
+
+## Layout + smoothness (user feedback Nov 30)
+- Speaker sits right under the title; captions just under the chin, nearer the centre (CAP_GOAL ~1300), not down by the logo.
+- Framing is decided ONCE per shot and locked (no per-frame face tracking = no wobble). Captions keep one height per shot, also over b-roll.
+- Big close-ups pull back slightly using more of the real frame width (no blurred side bars).
+- Same-camera jump cuts keep the 1.12x punch-in (framing is sized on the unzoomed face).
+- Output must be a standard frame rate: no 1.03x speed-up (24 -> 24.72 fps and 30 -> 30.9 fps judder on phones). Tighten pauses instead.
