@@ -51,7 +51,10 @@ Two posted clips: "We burned $10M" and "3 hours a week with his wife".
 8. Length 15–35s. 45s maximum, and only for a story that earns it.
 ### C. Edit and render
 9. Hook on screen the whole clip. The speaker's face is always visible and captions sit below the chin.
-10. A visual change every 2–4s: speaker switches, reaction cutaways, B-roll, zoom on same-camera cuts. B-roll never covers the hook or the face during the first 2s.
+10. LOTS of B-roll stays: it's a core part of the style and is not being cut.
+    - B-roll on every concrete noun or number (money, phones, offices, football...), roughly every 3–5s.
+    - B-roll is one of the main tools for the "visual change every 2–4s" rule, alongside speaker switches, reaction cutaways and zooms on same-camera cuts.
+    - Rules: B-roll never covers the hook. Keep the speaker's face on screen for the first 1–2s so the opening line lands. Each B-roll shot must match the words being said.
 11. Native source frame rate. Speed at most 1.03x. No word cut off, no dead air, no fillers.
 12. Bottom fade on. No third-party logos or sponsor text visible.
 ### D. Quality gate before anything is sent (all must pass, or the clip is not sent)
