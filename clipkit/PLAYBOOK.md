@@ -202,7 +202,8 @@ Research sources: opus.pro (ideal shorts length/retention), scalereach.ai (good 
 quickreel.io (hook length data), writepanda.ai (Diary of a CEO clip breakdown), kometmedia.com (podcast clips).
 
 ## Face is sacred (user rule, Nov 30)
-Title on screen the whole clip; speaker is always the focus; title/captions/stickers/stamps NEVER cover the face.
+Title on screen the whole clip; speaker is always the focus; title and captions NEVER cover the face.
+Emoji stickers/stamps are fine: they pop for 1-2s and may overlap a little (user OK), just never fully cover the face.
 Renderer enforces it (YuNet face boxes per frame): adaptive hook drop keeps the face below the title, captions move
-below the chin per chunk, stickers/stamps nudged off faces, overlaps logged to <out>.faces.json.
+below the chin per chunk, overlaps logged to <out>.faces.json.
 verify: "FACE NEVER COVERED" must be yes, or the clip is not sent.

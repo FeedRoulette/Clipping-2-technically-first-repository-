@@ -582,15 +582,13 @@ def main(spec_path):
                 s = ease_back(u, 2.2) * (1 - max(0, (t - pt - 1.2) / 0.2))
                 rot = 12 * math.sin((t - pt) * 9) * math.exp(-(t - pt) * 1.5)
                 cy = (CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y) - 250 - 30 * min(1, (t - pt))
-                cy = off_face(OW / 2 + 260, cy, em.width, em.height, fbs, hook_bottom + 10, OH - 90)
                 paste(img, scale_img(em, max(0.05, s), rot), OW / 2 + 260, cy)
         # punch stamps
         for pt, st in punches:
             if st is not None and pt <= t < pt + 1.1:
                 s = 1.6 - 0.6 * ease_back((t - pt) / 0.18, 1.2)
                 a = 1 - max(0, (t - pt - 0.9) / 0.2)
-                paste(img, fade(scale_img(st, s, 6), a), OW / 2,
-                      off_face(OW / 2, 1240 if logo else 1290, st.width, st.height, fbs, hook_bottom + 10, OH - 90))
+                paste(img, fade(scale_img(st, s, 6), a), OW / 2, 1240 if logo else 1290)
         # hook: drop in with bounce, pop out
         if t < hook_end + 0.2:
             if t < hook_end:

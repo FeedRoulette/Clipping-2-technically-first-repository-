@@ -50,11 +50,10 @@ Two posted clips: "We burned $10M" and "3 hours a week with his wife".
 7. Where possible, the last line flows back into the first line (loop).
 8. Length 15–35s. 45s maximum, and only for a story that earns it.
 ### C. Edit and render
-9. The title (hook) stays on screen the WHOLE clip. The speaker is always the focus, and NOTHING ever covers the face for the entire clip: not the title, captions, emoji stickers or stamps. This is enforced by the renderer, not by hand:
+9. The title (hook) stays on screen the WHOLE clip. The speaker is always the focus, and the title and captions NEVER cover the face for the entire clip. Emoji stickers and stamps are fine: they pop in for 1–2s and may overlap the face a little, but never fully cover it. This is enforced by the renderer, not by hand:
    - Every frame it detects the speaker's face.
    - It pushes the shot down so the face sits fully below the title.
    - It moves each caption below the chin (or above the head if there's no room).
-   - It nudges stickers and stamps off the face.
    - It logs any frame where something overlaps a face. Verify shows "FACE NEVER COVERED: yes/NO", and a clip with NO is not sent.
 10. LOTS of B-roll stays: it's a core part of the style and is not being cut.
     - B-roll on every concrete noun or number (money, phones, offices, football...), roughly every 3–5s.
