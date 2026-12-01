@@ -1,0 +1,138 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v3",
+ "max_len": 46,
+ "name": "05_roulette",
+ "out": "out/v3_05_gun_to_his_own_head.mp4",
+ "segments": [
+  [
+   1020.05,
+   1022.5
+  ],
+  [
+   1029.65,
+   1035.2
+  ],
+  [
+   1036.85,
+   1043.3
+  ],
+  [
+   1059.5,
+   1061.0
+  ],
+  [
+   1063.0,
+   1068.0
+  ],
+  [
+   1070.9,
+   1076.0
+  ]
+ ],
+ "trim_dead": 0,
+ "hook_lines": [
+  [
+   "HE PUT A GUN",
+   "white"
+  ],
+  [
+   "TO HIS OWN HEAD",
+   "red"
+  ]
+ ],
+ "hook_emoji": "scream",
+ "keywords": [
+  "SIX",
+  "DEATH",
+  "AI",
+  "TRIGGER",
+  "ROBOT",
+  "HUMAN"
+ ],
+ "punch": [
+  {
+   "at": 1020.2,
+   "fx": true
+  },
+  {
+   "at": 1065.96,
+   "text": "CLICK",
+   "fx": true,
+   "color": [
+    255,
+    230,
+    0
+   ]
+  },
+  {
+   "at": 1074.9,
+   "fx": true
+  }
+ ],
+ "replay": [
+  {
+   "from": 1064.6,
+   "to": 1066.6,
+   "speed": 0.5,
+   "zoom": 1.1,
+   "at": 1068.0,
+   "audio": "keep"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1020.05,
+   "dur": 0.2,
+   "strength": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1020.2,
+   "id": "2908",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1063.0,
+   "id": "494",
+   "vol": 0.35,
+   "dur": 3.1
+  },
+  {
+   "at": 1065.96,
+   "id": "788",
+   "vol": 0.4,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 1065.96,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  },
+  {
+   "at": 1074.9,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1066.6,
+   "emoji": "scream"
+  },
+  {
+   "at": 1075.0,
+   "emoji": "flushed"
+  }
+ ]
+}

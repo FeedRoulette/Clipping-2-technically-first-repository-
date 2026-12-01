@@ -1,0 +1,176 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v3",
+ "max_len": 46,
+ "name": "09_twist",
+ "out": "out/v3_09_he_found_the_robot.mp4",
+ "segments": [
+  [
+   1708.3,
+   1712.2
+  ],
+  [
+   1714.8,
+   1718.8
+  ],
+  [
+   1724.45,
+   1730.0
+  ],
+  [
+   1740.6,
+   1743.0
+  ],
+  [
+   1768.2,
+   1771.6
+  ],
+  [
+   1814.4,
+   1821.0
+  ],
+  [
+   1823.6,
+   1824.8
+  ],
+  [
+   1827.8,
+   1836.6
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE FOUND THE ROBOT",
+   "white"
+  ],
+  [
+   "...OR DID HE?",
+   "red"
+  ]
+ ],
+ "hook_emoji": "exploding",
+ "keywords": [
+  "KILL",
+  "LIED",
+  "PUPPET",
+  "PERSON",
+  "HUSK",
+  "FINAL",
+  "HUMAN",
+  "ELIMINATED",
+  "WHAT"
+ ],
+ "punch": [
+  {
+   "at": 1708.45,
+   "fx": true
+  },
+  {
+   "at": 1768.85,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  },
+  {
+   "at": 1820.6,
+   "fx": true
+  },
+  {
+   "at": 1828.0,
+   "fx": true
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1708.3,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 1814.5,
+   "dur": 0.35
+  },
+  {
+   "at": 1820.55,
+   "dur": 0.3
+  }
+ ],
+ "push": [
+  {
+   "from": 1814.4,
+   "to": 1820.5,
+   "amount": 0.08
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1708.45,
+   "id": "2908",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1768.85,
+   "id": "788",
+   "vol": 0.4,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 1768.85,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1768.85,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 1814.6,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1814.6,
+   "id": "2951",
+   "vol": 0.45
+  },
+  {
+   "at": 1820.55,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1828.0,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1819.3,
+   "emoji": "skull"
+  },
+  {
+   "at": 1828.0,
+   "emoji": "exploding"
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v3",
+ "max_len": 46,
+ "name": "07_begs",
+ "out": "out/v3_07_teacher_begs.mp4",
+ "segments": [
+  [
+   1406.95,
+   1418.2,
+   "exact"
+  ],
+  [
+   1432.95,
+   1437.5
+  ],
+  [
+   1496.9,
+   1503.0
+  ],
+  [
+   1505.3,
+   1509.8
+  ],
+  [
+   1519.4,
+   1524.6
+  ]
+ ],
+ "trim_dead": 1.0,
+ "hook_lines": [
+  [
+   "64-YEAR-OLD TEACHER",
+   "white"
+  ],
+  [
+   "BEGS FOR HIS LIFE",
+   "red"
+  ]
+ ],
+ "hook_emoji": "cry",
+ "keywords": [
+  "64",
+  "TEACHER",
+  "WIFE",
+  "GRANDKIDS",
+  "BEGGING",
+  "MAN",
+  "YOU"
+ ],
+ "punch": [
+  {
+   "at": 1407.0,
+   "fx": true
+  },
+  {
+   "at": 1509.3,
+   "fx": true
+  },
+  {
+   "at": 1523.62,
+   "fx": true
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1406.95,
+   "dur": 0.2,
+   "strength": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1407.0,
+   "id": "2908",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1509.3,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1523.62,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1523.62,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1411.6,
+   "emoji": "cry"
+  },
+  {
+   "at": 1524.0,
+   "emoji": "skull"
+  }
+ ]
+}

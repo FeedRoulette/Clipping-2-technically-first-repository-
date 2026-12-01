@@ -1,0 +1,145 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v3",
+ "max_len": 46,
+ "name": "06_teacher",
+ "out": "out/v3_06_the_teacher_did_it.mp4",
+ "segments": [
+  [
+   1277.8,
+   1282.0
+  ],
+  [
+   1285.6,
+   1287.0
+  ],
+  [
+   1303.0,
+   1306.6
+  ],
+  [
+   1314.8,
+   1317.0
+  ],
+  [
+   1318.5,
+   1324.5
+  ],
+  [
+   1369.9,
+   1379.5
+  ]
+ ],
+ "hook_lines": [
+  [
+   "NOBODY TRUSTED HIM",
+   "white"
+  ],
+  [
+   "SO THE TEACHER DID IT",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "LOADED",
+  "GUN",
+  "TRIGGER",
+  "READY",
+  "ELIMINATED",
+  "ROBOT",
+  "ACTIVE"
+ ],
+ "punch": [
+  {
+   "at": 1277.9,
+   "fx": true
+  },
+  {
+   "at": 1322.38,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  }
+ ],
+ "replay": [
+  {
+   "from": 1321.4,
+   "to": 1323.4,
+   "speed": 0.5,
+   "zoom": 1.1,
+   "at": 1324.5
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1277.8,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 1370.0,
+   "dur": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 1277.9,
+   "id": "2908",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1314.8,
+   "id": "494",
+   "vol": 0.3,
+   "dur": 7.0
+  },
+  {
+   "at": 1322.38,
+   "id": "788",
+   "vol": 0.4,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 1322.38,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1322.38,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 1370.0,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1370.0,
+   "id": "2951",
+   "vol": 0.45
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1372.3,
+   "emoji": "skull"
+  }
+ ]
+}

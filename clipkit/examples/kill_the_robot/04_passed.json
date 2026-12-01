@@ -1,0 +1,166 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v3",
+ "max_len": 46,
+ "name": "04_passed",
+ "out": "out/v3_04_she_passed_the_test.mp4",
+ "segments": [
+  [
+   623.72,
+   624.85,
+   "exact"
+  ],
+  [
+   625.3,
+   628.6,
+   "exact"
+  ],
+  [
+   649.6,
+   651.6
+  ],
+  [
+   653.15,
+   655.2
+  ],
+  [
+   663.45,
+   672.2
+  ],
+  [
+   683.5,
+   686.0
+  ]
+ ],
+ "hook_lines": [
+  [
+   "SHE PASSED THE TEST",
+   "white"
+  ],
+  [
+   "IT DIDN'T MATTER",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "HUMAN",
+  "FINE",
+  "ELIMINATED",
+  "THREE",
+  "ROBOT",
+  "ACTIVE",
+  "ACCIDENT"
+ ],
+ "punch": [
+  {
+   "at": 623.4,
+   "fx": true
+  },
+  {
+   "at": 626.96,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  },
+  {
+   "at": 671.6,
+   "fx": true
+  }
+ ],
+ "replay": [
+  {
+   "from": 625.9,
+   "to": 627.7,
+   "speed": 0.5,
+   "zoom": 1.1,
+   "at": 628.6
+  }
+ ],
+ "glitch": [
+  {
+   "at": 623.72,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 665.6,
+   "dur": 0.3
+  },
+  {
+   "at": 671.5,
+   "dur": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "at": 623.4,
+   "id": "2908",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 626.96,
+   "id": "788",
+   "vol": 0.4,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 626.96,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 626.96,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 649.7,
+   "id": "565",
+   "vol": 0.5,
+   "align": "peak"
+  },
+  {
+   "at": 665.6,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 665.6,
+   "id": "2951",
+   "vol": 0.45
+  },
+  {
+   "at": 671.6,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 653.3,
+   "emoji": "flushed"
+  },
+  {
+   "at": 684.0,
+   "emoji": "skull"
+  }
+ ]
+}

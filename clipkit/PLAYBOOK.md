@@ -149,3 +149,9 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   contact sheets every 5 s, `sound_events.py` (PANNs: gunshot/scream/crying/explosion), `scenedetect detect-adaptive`,
   and the large-model transcript (`transcribe.py range src NAME 0 END`) - the small model drops whole scenes.
 - Each clip = a complete mini-scene with enough context to follow (setup line -> the moment -> consequence).
+- `trim_dead` cut the silent gun-to-the-head hold right before the click (motionless + quiet = "dead" to the
+  algorithm, but it is the TENSION). Never use trim_dead across a suspense beat; place that pause by hand.
+- Frame 1 must be the speaker of the first line: check the cut list for a camera switch just before the first
+  word and start `"exact"` on it (clip 7 opened on the wrong face).
+- Ten-ish complete scenes from a 31-min film, 23-38 s each, worked (Dec 1): rules, bleeds, 60 seconds, shot anyway,
+  gun to own head, teacher pulls trigger, teacher begs, turned the gun, twist ending. Specs in examples/kill_the_robot/.
