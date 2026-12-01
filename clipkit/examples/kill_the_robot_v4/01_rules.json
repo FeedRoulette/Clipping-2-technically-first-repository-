@@ -1,0 +1,128 @@
+{
+ "src": "src.mp4",
+ "words": "v4/01_rules.aligned.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v4",
+ "max_len": 50,
+ "name": "01_rules",
+ "out": "out/v4_01_one_of_them_is_a_robot.mp4",
+ "segments": [
+  [
+   18.854,
+   31.35,
+   "exact"
+  ],
+  [
+   43.11,
+   52.125,
+   "exact"
+  ],
+  [
+   57.641,
+   59.8,
+   "exact"
+  ],
+  [
+   61.84,
+   64.61,
+   "exact"
+  ]
+ ],
+ "trim_dead": 0,
+ "hook_lines": [
+  [
+   "ONE OF THEM IS FAKE",
+   "white"
+  ],
+  [
+   "FIND IT OR DIE",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "ROBOT",
+  "KILL",
+  "FREE",
+  "HUMAN",
+  "HEAD",
+  "SHOT",
+  "HOUR"
+ ],
+ "punch": [
+  {
+   "at": 19.265,
+   "fx": true
+  },
+  {
+   "at": 50.08,
+   "fx": true
+  },
+  {
+   "at": 57.45,
+   "fx": true
+  }
+ ],
+ "glitch": [
+  {
+   "at": 19.245,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 24.9,
+   "dur": 0.25
+  }
+ ],
+ "sfx": [
+  {
+   "id": "2908",
+   "vol": 0.35,
+   "align": "peak",
+   "dur": 2.0,
+   "at_out": 0.02
+  },
+  {
+   "at": 24.95,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 24.95,
+   "id": "2951",
+   "vol": 0.45
+  },
+  {
+   "at": 50.1,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 50.1,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 57.45,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 25.0,
+   "emoji": "scream"
+  },
+  {
+   "at": 62.5,
+   "emoji": "skull"
+  }
+ ]
+}

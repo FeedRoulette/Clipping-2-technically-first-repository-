@@ -1,0 +1,124 @@
+{
+ "src": "src.mp4",
+ "words": "v4/03_sixty.aligned.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v4",
+ "max_len": 50,
+ "name": "03_sixty",
+ "out": "out/v4_03_60_seconds.mp4",
+ "segments": [
+  [
+   486.09,
+   489.85,
+   "exact"
+  ],
+  [
+   505.52,
+   511.346,
+   "exact"
+  ],
+  [
+   564.26,
+   581.67,
+   "exact"
+  ],
+  [
+   581.67,
+   589.823,
+   "exact"
+  ],
+  [
+   593.7,
+   605.24,
+   "exact"
+  ]
+ ],
+ "trim_dead": 0,
+ "hook_lines": [
+  [
+   "60 SECONDS TO PROVE",
+   "white"
+  ],
+  [
+   "SHE'S NOT A ROBOT",
+   "red"
+  ]
+ ],
+ "hook_emoji": "flushed",
+ "keywords": [
+  "MINUTE",
+  "60",
+  "SECONDS",
+  "GUN",
+  "PURPLE",
+  "30",
+  "TIME"
+ ],
+ "punch": [
+  {
+   "at": 486.10999999999996,
+   "fx": true
+  },
+  {
+   "at": 581.6,
+   "text": "30 SEC",
+   "fx": true
+  },
+  {
+   "at": 593.94,
+   "fx": true
+  }
+ ],
+ "glitch": [
+  {
+   "at": 486.09,
+   "dur": 0.2,
+   "strength": 0.6
+  }
+ ],
+ "sfx": [
+  {
+   "id": "2908",
+   "vol": 0.35,
+   "align": "peak",
+   "dur": 2.0,
+   "at_out": 0.02
+  },
+  {
+   "at": 505.5,
+   "id": "494",
+   "vol": 0.3,
+   "dur": 9.0
+  },
+  {
+   "at": 581.6,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  },
+  {
+   "at": 593.94,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 593.94,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 576.9,
+   "emoji": "eyes"
+  },
+  {
+   "at": 597.0,
+   "emoji": "cry"
+  }
+ ]
+}

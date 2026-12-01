@@ -1,0 +1,229 @@
+{
+ "src": "src.mp4",
+ "words": "v4/09_twist.aligned.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v4",
+ "max_len": 50,
+ "name": "09_twist",
+ "out": "out/v4_09_he_found_the_robot.mp4",
+ "segments": [
+  [
+   1708.36,
+   1712.88,
+   "exact"
+  ],
+  [
+   1715.09,
+   1719.47,
+   "exact"
+  ],
+  [
+   1724.55,
+   1730.78,
+   "exact"
+  ],
+  [
+   1741.42,
+   1744.02,
+   "exact"
+  ],
+  [
+   1746.82,
+   1749.79,
+   "exact"
+  ],
+  [
+   1759.257,
+   1761.76,
+   "exact"
+  ],
+  [
+   1768.0,
+   1771.6,
+   "exact"
+  ],
+  [
+   1815.22,
+   1821.7,
+   "exact"
+  ],
+  [
+   1823.6,
+   1825.63,
+   "exact"
+  ],
+  [
+   1827.9,
+   1832.42,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE FOUND THE ROBOT",
+   "white"
+  ],
+  [
+   "...OR DID HE?",
+   "red"
+  ]
+ ],
+ "hook_emoji": "exploding",
+ "keywords": [
+  "KILL",
+  "LIED",
+  "PUPPET",
+  "PERSON",
+  "HUSK",
+  "FINAL",
+  "HUMAN",
+  "ELIMINATED",
+  "WHAT"
+ ],
+ "punch": [
+  {
+   "at": 1708.3799999999999,
+   "fx": true
+  },
+  {
+   "at": 1761.7,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  },
+  {
+   "at": 1820.6,
+   "fx": true
+  },
+  {
+   "at": 1828.0,
+   "fx": true
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1708.36,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 1814.5,
+   "dur": 0.35
+  },
+  {
+   "at": 1820.55,
+   "dur": 0.3
+  }
+ ],
+ "push": [
+  {
+   "from": 1814.4,
+   "to": 1820.5,
+   "amount": 0.08
+  }
+ ],
+ "sfx": [
+  {
+   "id": "2908",
+   "vol": 0.35,
+   "align": "peak",
+   "dur": 2.0,
+   "at_out": 0.02
+  },
+  {
+   "at": 1814.6,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1814.6,
+   "id": "2951",
+   "vol": 0.45
+  },
+  {
+   "at": 1820.55,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1828.0,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  },
+  {
+   "at": 1761.7,
+   "id": "788",
+   "vol": 0.4,
+   "align": "peak",
+   "reverse": true
+  },
+  {
+   "at": 1761.7,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1761.7,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 1746.4,
+   "id": "494",
+   "vol": 0.25,
+   "dur": 15.0
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1819.3,
+   "emoji": "skull"
+  },
+  {
+   "at": 1828.0,
+   "emoji": "exploding"
+  }
+ ],
+ "trim_dead": 0,
+ "replay": [
+  {
+   "from": 1768.0,
+   "to": 1770.4,
+   "speed": 0.6,
+   "zoom": 1.08,
+   "at": 1771.6,
+   "audio": "mute"
+  }
+ ],
+ "fixes": [
+  [
+   1746.46,
+   "Please,"
+  ],
+  [
+   1747.42,
+   "please,"
+  ],
+  [
+   1747.64,
+   "no."
+  ],
+  [
+   1748.12,
+   ""
+  ]
+ ]
+}

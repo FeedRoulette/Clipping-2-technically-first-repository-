@@ -1,0 +1,191 @@
+{
+ "src": "src.mp4",
+ "words": "v4/08_bullet.aligned.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "work_dir": "v4",
+ "max_len": 50,
+ "name": "08_bullet",
+ "out": "out/v4_08_turned_the_gun.mp4",
+ "segments": [
+  [
+   1603.795,
+   1607.147,
+   "exact"
+  ],
+  [
+   1611.19,
+   1626.333,
+   "exact"
+  ],
+  [
+   1631.405,
+   1640.123,
+   "exact"
+  ],
+  [
+   1662.75,
+   1666.5,
+   "exact"
+  ],
+  [
+   1676.6,
+   1684.61,
+   "exact"
+  ]
+ ],
+ "trim_dead": 0,
+ "hook_lines": [
+  [
+   "HE TURNED THE GUN",
+   "white"
+  ],
+  [
+   "ON THE WRONG GUY",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "HUMAN",
+  "SHOW",
+  "WHY",
+  "OBVIOUS",
+  "ELIMINATED",
+  "ROBOT",
+  "ACTIVE"
+ ],
+ "punch": [
+  {
+   "at": 1603.831,
+   "fx": true
+  },
+  {
+   "at": 1621.9,
+   "text": "CLICK",
+   "fx": true,
+   "color": [
+    255,
+    230,
+    0
+   ]
+  },
+  {
+   "at": 1633.3,
+   "fx": true
+  },
+  {
+   "at": 1663.95,
+   "text": "BANG",
+   "fx": true,
+   "color": [
+    235,
+    40,
+    40
+   ]
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1603.811,
+   "dur": 0.2,
+   "strength": 0.6
+  },
+  {
+   "at": 1676.4,
+   "dur": 0.3
+  }
+ ],
+ "sfx": [
+  {
+   "id": "2908",
+   "vol": 0.35,
+   "align": "peak",
+   "dur": 2.0,
+   "at_out": 0.02
+  },
+  {
+   "at": 1612.0,
+   "id": "494",
+   "vol": 0.3,
+   "dur": 9.5
+  },
+  {
+   "at": 1621.9,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  },
+  {
+   "at": 1633.3,
+   "id": "565",
+   "vol": 0.5,
+   "align": "peak"
+  },
+  {
+   "at": 1663.95,
+   "id": "788",
+   "vol": 0.85,
+   "align": "peak",
+   "dur": 2.5
+  },
+  {
+   "at": 1663.95,
+   "id": "565",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 1676.4,
+   "id": "679",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 1676.4,
+   "id": "2951",
+   "vol": 0.45
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1624.3,
+   "emoji": "flushed"
+  },
+  {
+   "at": 1637.2,
+   "emoji": "eyes"
+  }
+ ],
+ "fixes": [
+  [
+   1662.3,
+   ""
+  ],
+  [
+   1662.88,
+   ""
+  ],
+  [
+   1663.44,
+   ""
+  ],
+  [
+   1663.7,
+   ""
+  ],
+  [
+   1663.88,
+   ""
+  ],
+  [
+   1664.28,
+   ""
+  ],
+  [
+   1664.48,
+   ""
+  ]
+ ]
+}
