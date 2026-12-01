@@ -169,3 +169,8 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
 5. Replays that contain speech: `"audio": "mute"` or end them before the word (a slowed half-word = a cut word).
 6. Overlapping segments repeat audio: segments must not overlap after edge placement.
 7. Captions must match what is SAID: check the large-model transcript against edgecheck's "heard" text.
+
+## User feedback Dec 1 (latest)
+- NO slow-motion replays in film clips ("they don't need a replay"). Don't use `replay` unless the user asks.
+- Movie layout position: title top 220 px, picture top 590 px (picture centre ~985 px = middle of the screen),
+  captions on the picture's lower edge. Now the renderer defaults for `"layout": "movie"`.

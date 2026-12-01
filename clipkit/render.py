@@ -348,7 +348,7 @@ def main(spec_path):
     RAW = spec.get("edit") == "raw"                      # vlog / action mode
     MOVIE = spec.get("layout") == "movie"                # films: whole frame big in the middle, blurred fill, no hard crop
     global HOOK_TOP_Y
-    HOOK_TOP_Y = int(spec.get("hook_top", 330 if MOVIE else 255))
+    HOOK_TOP_Y = int(spec.get("hook_top", 220 if MOVIE else 255))
     if spec.get("music"):
         spec["music"] = res(spec["music"])
     for b in spec.get("broll", []):
@@ -693,7 +693,7 @@ def main(spec_path):
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
         if fm == "fit" and not portrait:
             if MOVIE:                                    # movie-clip layout: whole frame, big, fixed position
-                img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5), int(spec.get("movie_top", max(560, hook_bottom + 40))),
+                img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5), int(spec.get("movie_top", max(590, hook_bottom + 20))),
                                                 float(spec.get("movie_zoom", 1.3)) * z, center=False)
             else:
                 img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
