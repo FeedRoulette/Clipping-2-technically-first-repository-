@@ -140,3 +140,12 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   shot on frame 1 kills the hook).
 - Master: limiter at 0.79 with 1 ms attack (auto-level OFF - it was pushing everything to 0 dBFS) and `adeclick`
   (YouTube rips have single-sample pops that spike after compression). Check: stereo sample max < 1.0.
+
+## FILMS: use the movie layout (user feedback Dec 1: cropped close-ups were "appalling")
+- Cropping a 16:9 film to 9:16 hides who is doing what. Use `"layout": "movie"`: the whole frame big in the middle
+  (`movie_zoom` 1.3 trims a little off the sides, following the action), blurred/darkened copy of the shot behind,
+  title right above (`hook_top` 330), captions ON the picture's lower edge (`cap_offset` -20), never at the bottom.
+- Clip MANY scenes, not 2: a 30-min film has 8-12 clip-worthy scenes. Map the whole film first:
+  contact sheets every 5 s, `sound_events.py` (PANNs: gunshot/scream/crying/explosion), `scenedetect detect-adaptive`,
+  and the large-model transcript (`transcribe.py range src NAME 0 END`) - the small model drops whole scenes.
+- Each clip = a complete mini-scene with enough context to follow (setup line -> the moment -> consequence).

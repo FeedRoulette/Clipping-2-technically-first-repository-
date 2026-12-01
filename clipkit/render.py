@@ -273,14 +273,15 @@ def stamp(text, color):
     return shadowed(im)
 
 
-def compose_wide(fr, x, top, zoom=1.0):
+def compose_wide(fr, x, top, zoom=1.0, center=True):
     """VLOG "fit" layout: the whole landscape frame (optionally zoomed, centred on x) across the full width,
     sitting under the title over a blurred, darkened copy of itself. Returns (image, bottom edge of the video)."""
     H, W = fr.shape[:2]
     cw = W / max(1.0, zoom)
     vh = int(round(OW * H / cw))
     vh = min(vh, OH - top - 260)                       # always leave room for captions below
-    top = max(top, int((top + OH - 300) / 2 - vh / 2))  # centred in the space between title and captions
+    if center:
+        top = max(top, int((top + OH - 300) / 2 - vh / 2))  # centred in the space between title and captions
     ch = vh * cw / OW
     bg = M.cover(cv2.resize(fr, (W // 8, H // 8)), OW // 8, OH // 8)
     bg = cv2.resize(cv2.GaussianBlur(bg, (0, 0), 6), (OW, OH))
@@ -345,6 +346,9 @@ def main(spec_path):
     global CALM
     CALM = bool(spec.get("calm", True))
     RAW = spec.get("edit") == "raw"                      # vlog / action mode
+    MOVIE = spec.get("layout") == "movie"                # films: whole frame big in the middle, blurred fill, no hard crop
+    global HOOK_TOP_Y
+    HOOK_TOP_Y = int(spec.get("hook_top", 330 if MOVIE else 255))
     if spec.get("music"):
         spec["music"] = res(spec["music"])
     for b in spec.get("broll", []):
@@ -607,6 +611,8 @@ def main(spec_path):
         for o in fr_over:
             if o["from"] <= ts_ < o["to"]:
                 return o["mode"]
+        if MOVIE:
+            return "fit"
         fm_ = spec.get("framing", "auto")
         if fm_ != "auto":
             return fm_
@@ -655,7 +661,7 @@ def main(spec_path):
                 shot = dict(shot, x=0.72 if fm == "right" else 0.28)
         elif fm in ("crop", "track") and shot["mode"] == "split":
             shot = dict(shot, mode="single", x=(shot["x1"] + shot["x2"]) / 2, y=(shot["y1"] + shot["y2"]) / 2)
-        if fm == "track" and "tx" in shot and shot["mode"] == "single":
+        if (fm == "track" or MOVIE) and "tx" in shot and shot["mode"] == "single":
             shot = dict(shot, x=float(np.interp(ts, shot["tx"], shot["xx"])))
         if (si, piece) != prev_key:
             if prev_key is not None and prev_key[0] == si and t - key_start < 0.25:
@@ -686,8 +692,12 @@ def main(spec_path):
         _fit_bottom = None
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
         if fm == "fit" and not portrait:
-            img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
-                                            (hook_bottom + 30) if hook is not None else 420, z)
+            if MOVIE:                                    # movie-clip layout: whole frame, big, fixed position
+                img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5), int(spec.get("movie_top", max(560, hook_bottom + 40))),
+                                                float(spec.get("movie_zoom", 1.3)) * z, center=False)
+            else:
+                img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
+                                                (hook_bottom + 30) if hook is not None else 420, z)
             shot = dict(shot, mode="fit")
         elif hf and shot["mode"] == "split" and t < hook_end + 0.3:
             Hs = fr.shape[0]
@@ -738,7 +748,7 @@ def main(spec_path):
         elif spec.get("max_drop") is not None:           # cinematic close-ups: slide down only a little, never lift
             _need_drop = float(min(max(_need_drop, 0.0), float(spec["max_drop"])))
         if _fit_bottom is not None:                      # fit layout: nothing to drop, captions under the video
-            _need_drop, _lay_cap_y = 0.0, min(cap_hi - 110, _fit_bottom + 150)
+            _need_drop, _lay_cap_y = 0.0, min(cap_hi - 110, _fit_bottom + (int(spec.get("cap_offset", -20)) if MOVIE else 150))
         _first = False
         hk_k = 1.0
         if t < hook_end + 0.45:
@@ -843,6 +853,8 @@ def main(spec_path):
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
                                                         for fx0, fy0, fx1, fy1 in fbs)
+                if MOVIE:                                      # movie layout: captions stay ON the picture's lower edge, always
+                    _cap_ci, _cap_target, _hit = ci, float(cy), False
                 if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
                     for fx0, fy0, fx1, fy1 in fbs:
