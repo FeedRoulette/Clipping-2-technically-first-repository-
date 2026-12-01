@@ -155,6 +155,39 @@ def main():
         new.append([round(a2, 3), round(b2, 3), "exact"])
         report.append(f"[{a:.2f},{b:.2f}] -> [{a2:.2f},{b2:.2f}]  in: {how_a} ({f['s'] - a2:.2f}s before '{f['w']}')"
                       f"  out: {how_b} ({b2 - l['e']:.2f}s after '{l['w']}')")
+    # ---- NO SLIVERS: a camera cut 1-10 frames inside/outside an edge flashes a split second of another shot.
+    # Move the edge onto that camera cut when the voice is silent all the way there (word safety always wins).
+    def silent(t0, t1):
+        return not any(voiced(i) for i in range(int(min(t0, t1) * 100) - 4, int(max(t0, t1) * 100) + 4))
+
+    import subprocess
+    def frame_cuts(t):
+        """real picture changes within +-0.5 s of t, measured on every frame (catches cuts the scene list missed)"""
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, t - 0.6):.3f}", "-i", spec["src"], "-t", "1.2", "-vf",
+                              "scale=64:36", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
+        fr = np.frombuffer(raw, np.uint8).reshape(-1, 36, 64, 3).astype(np.float32)
+        fps = 24000 / 1001
+        d = np.abs(np.diff(fr, axis=0)).mean((1, 2, 3))
+        return [max(0, t - 0.6) + (k + 1) / fps for k in range(len(d)) if d[k] > 18]
+    for sg in new:
+        cuts = sorted(set(cuts) | set(frame_cuts(sg[0])) | set(frame_cuts(sg[1])))
+    fixed = 0
+    for k, sg in enumerate(new):
+        if sg[2] != "exact" or (k < len(segs) and len(segs[k]) > 2 and segs[k][2] == "keep"):
+            continue
+        a2, b2 = sg[0], sg[1]
+        for c in sorted(cuts, key=lambda c: abs(c - a2)):
+            if 0.01 < abs(c - a2) <= 0.45 and c < b2 - 0.5 and silent(a2, c):
+                a2 = c; fixed += 1; break
+        for c in sorted(cuts, key=lambda c: abs(c - b2)):
+            if 0.01 < abs(c - b2) <= 0.45 and c > a2 + 0.5 and silent(b2, c):
+                b2 = c; fixed += 1; break
+        if (a2, b2) != (sg[0], sg[1]):
+            report.append(f"  sliver fix: [{sg[0]:.2f},{sg[1]:.2f}] -> [{a2:.2f},{b2:.2f}] (onto camera cuts, voice silent)")
+        new[k] = [round(a2, 3), round(b2, 3), "exact"]
+    for k in range(1, len(new)):                         # never overlap (repeats picture + sound)
+        if new[k][0] < new[k - 1][1] and new[k][0] > new[k - 1][0]:
+            new[k][0] = new[k - 1][1]
     spec["segments"], spec["words"] = new, wp
     json.dump(spec, open(out_p, "w"), indent=1)
     print("\n".join(report))
