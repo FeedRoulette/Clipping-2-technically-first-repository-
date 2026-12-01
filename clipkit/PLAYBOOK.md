@@ -275,3 +275,12 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   ("none of us want to look dumb"), relatable pain (leaving a kid's birthday party for a crash), us-vs-them
   ("gatekept for the rich"), self-help lines ("who you do business with really does matter").
 - Wide two-shots: a split screen puts the far speaker's face under the title. Cut those lines or cover them.
+
+## Swipe-away fix (Dec 1: clip 09 lost 66% in the first seconds)
+- FIRST FRAME must be sharp and settled: no blur-in, no zoom-in (both caused a soft or jumping frame 0-7).
+  Frame 0 is written as a copy of frame 1.
+- Title: 2 short lines (2-4 words each), `hook_max: 150` so it reads in half a second. Curiosity/payoff, not a topic label.
+  Bad: "IN CRYPTO YOU'RE ALWAYS TRUSTING SOMEONE". Good: "WHO DO YOU / REALLY TRUST?"
+- Cold open on the most concrete, emotional or surprising line, never a definition ("Crypto requires trust").
+  Reordering lines is fine if meaning is unchanged (e.g. "I lost all these gains, I had to explain it to my wife").
+- Pacing: `pause: 0.25` (cut every silence > 0.25 s, the old default left 0.3-0.6 s gaps).

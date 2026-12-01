@@ -322,7 +322,7 @@ def main(spec_path):
             words.append(w)
     if spec.get("edit") == "v3":
         import edl2
-        edl, kept_v2 = edl2.build3(words, spec["segments"], FPS, spec.get("drop_at", []), env=M._energy(), trust_aligner=spec.get("trust_aligner", False))
+        edl, kept_v2 = edl2.build3(words, spec["segments"], FPS, spec.get("drop_at", []), pause=float(spec.get("pause", 0.5)), env=M._energy(), trust_aligner=spec.get("trust_aligner", False))
     elif spec.get("edit") == "v2":
         import edl2
         edl, kept_v2 = edl2.build(words, spec["segments"], M._energy(), FPS, spec.get("drop_at", []))
@@ -391,7 +391,7 @@ def main(spec_path):
     if hl and isinstance(hl[0], list) and len(hl) == 1 and len(hl[0]) == 2 and hl[0][1] not in ("white", "yellow", "red"):
         hl = [[hl[0][0], "white"], [hl[0][1], "yellow"]]          # tolerate [["line 1", "line 2"]]
     hl = [[x, "white" if i == 0 else "yellow"] if isinstance(x, str) else x for i, x in enumerate(hl)]
-    hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"))
+    hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"), int(spec.get("hook_max", 112)))
     hook_end = spec.get("hook_seconds", 9999.0)   # hook stays up the WHOLE clip: removing it at 3.6s caused the 4s retention cliff
     pops = [(mp.out(p["at"]), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
     punches = ([] if CALM else [(0.0, None)]) + [(mp.out(p["at"]), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
@@ -487,6 +487,7 @@ def main(spec_path):
     _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
     _layout, _cur_lay, _lay_cap_y = {}, None, None
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
+    _f0_pending = False
     while True:
         buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
@@ -559,8 +560,12 @@ def main(spec_path):
             else:                                               # safety: only if he leans under the title for 6+ frames
                 L_ = _layout[lk]
                 L_[3] = L_[3] + 1 if top_ + L_[1] < hook_bottom - 40 else 0
-                if L_[3] >= 6:
-                    L_[1], L_[3] = max(-400.0, min(760.0, hook_bottom + 20 - top_)), 0
+                if L_[3] >= 6:                                  # re-frame target; GLIDE there (a 1-frame snap reads as a glitch)
+                    L_.append(max(-400.0, min(760.0, hook_bottom + 20 - top_))) if len(L_) < 5 else L_.__setitem__(4, max(-400.0, min(760.0, hook_bottom + 20 - top_)))
+                    L_[3] = 0
+                    print(f"  re-frame under title @ {t:.2f}s -> {L_[4]:.0f}", flush=True)
+                if len(L_) >= 5 and abs(L_[4] - L_[1]) > 1:
+                    L_[1] += (L_[4] - L_[1]) * 0.2
             _cur_lay = _layout[lk]
         if _cur_lay is not None:
             _need_drop = _cur_lay[1]
@@ -598,6 +603,7 @@ def main(spec_path):
             img[-bf:] = (img[-bf:].astype(np.float32) * (1 - 0.92 * _bf_mask)).astype(np.uint8)
         if shake != (0, 0):
             img = np.roll(img, shake, axis=(0, 1))
+        # (no opening zoom/blur: frame 1 must be sharp and stable - a push-in caused a 1-frame layout jump)
         if spec.get("edit") == "v3":
             if prev_key is not None and t - key_start < 3 / FPS and _held is not None and i not in _hold_frames:
                 global _fdet
@@ -732,12 +738,13 @@ def main(spec_path):
             a_ = min(1.0, (t - (tot - LOOP)) / LOOP)
             a_ = a_ * a_ * (3 - 2 * a_)
             img = cv2.addWeighted(_first_out, a_, img, 1 - a_, 0)
-        if spec.get("sfx_style", "ref") == "ref" and t < 0.16:     # whip blur-in on the opening (with the whoosh)
-            k_ = 1 - t / 0.16
-            zz = 1 + 0.08 * k_
-            big = cv2.resize(img, (int(OW * zz), int(OH * zz)))
-            y_, x_ = (big.shape[0] - OH) // 2, (big.shape[1] - OW) // 2
-            img = cv2.GaussianBlur(big[y_:y_ + OH, x_:x_ + OW], (0, 0), 1 + 14 * k_)
+        if i == 0:                                       # frame 0 = copy of frame 1 (layout settles on frame 1; no first-frame jump)
+            i += 1
+            _f0_pending = True
+            continue
+        if _f0_pending:
+            enc.stdin.write(img.tobytes())
+            _f0_pending = False
         enc.stdin.write(img.tobytes())
         i += 1
     dec.wait()

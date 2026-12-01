@@ -171,7 +171,7 @@ def build3(words, segments, fps, drop_times=(), pause=0.5, pre=0.08, post=0.12, 
     for j in risky:
         log(f"  RISK cut glued to '{allw[j]['w']}' @ {allw[j].get('s_ws', allw[j]['s']):.2f} (segment edge: move it)")
     if env is not None:
-        edl = _split_silences(sorted(edl), env, ref - 25)
+        edl = _split_silences(sorted(edl), env, ref - 25, max_sil=max(0.25, min(0.45, pause)))
     merged = []
     for a, b in edl:
         if merged and a <= merged[-1][1] + 0.01:
