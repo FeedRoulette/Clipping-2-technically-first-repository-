@@ -292,3 +292,6 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - If the fixer pulls in a connector at the very start ("And none of us"), lock the start at the dip before the real word.
 - Layout: title 50 px higher (HOOK_TOP_Y 205), CAP_GOAL 1220, captions never below CAP_FLOOR 1600, captions dodge the
   SPEAKER's face only (b-roll faces may be covered).
+- Camera-switch snapping must also check the AUDIO is quiet (word timings miss decays: it clipped "crypto").
+- Read the FULL verify transcript of every clip, not just the match %: stray fragments ("is this", "of", "this thing")
+  show up as extra words there. Overlapping/abutting pieces can replay a syllable - merge them.

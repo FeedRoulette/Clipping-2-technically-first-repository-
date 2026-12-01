@@ -350,8 +350,13 @@ def main(spec_path):
     # starts/ends a few frames away from their camera switch shows a 1-5 frame sliver of the other camera = stutter.
     # Move the piece edge onto the camera switch whenever that only trims/extends silence (never a word).
     cam_cuts = sorted(p_["t0"] for p_ in plan)
-    def _quiet(x0, x1):
-        return not any(w["e"] > x0 + 0.01 and w["s"] < x1 - 0.01 for w in words)
+    _env = M._energy()
+    _loud = float(np.percentile(np.concatenate([_env[int(a * 100):int(b * 100)] for a, b, *_ in edl]), 90))
+    def _quiet(x0, x1):                                  # silent by the WORDS *and* by the AUDIO (word timings miss decays)
+        if any(w["e"] > x0 + 0.01 and w["s"] < x1 - 0.01 for w in words):
+            return False
+        i0, i1 = int(x0 * 100), int(x1 * 100) + 1
+        return i1 <= i0 or float(_env[i0:i1].max()) < _loud - 20
     moved = 0
     for k_, (a_, b_) in enumerate(edl):
         for c_ in cam_cuts:
