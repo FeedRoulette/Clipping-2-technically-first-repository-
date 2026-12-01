@@ -297,7 +297,7 @@ def snap_edges(edl, env, win_out=0.12, win_in=0.06):
                 out[k][1] = j / 100
     return [x for x in out if x[1] - x[0] > 0.08]
 
-def fix_edges(edl, env, quiet_db=20, reach=0.25, margin=0.03, locked=()):
+def fix_edges(edl, env, quiet_db=20, reach=0.25, margin=0.03, locked=(), words=()):
     """Hand-picked cuts often land while a word is still sounding (Whisper still 'hears' it, the viewer hears it
     chopped). Move each real cut OUTWARD to the nearest quiet frame (keep the whole word); if the words are glued
     (no quiet frame within reach) cut at the quietest point instead. Returns (new_edl, changes)."""
@@ -305,14 +305,21 @@ def fix_edges(edl, env, quiet_db=20, reach=0.25, margin=0.03, locked=()):
     loud = float(np.percentile(seg, 90))
     q = loud - quiet_db
     out, changes = [list(x) for x in edl], []
+    _kept = lambda w: any(a <= (w["s"] + w["e"]) / 2 < b for a, b in edl)
+    removed = [w for w in words if not _kept(w)]          # never reach into a word we cut out on purpose
     for k, (a, b) in enumerate(out):
         if not (k > 0 and abs(out[k - 1][1] - a) < 0.005) and not any(abs(a - x) < 0.006 for x in locked):   # start edge: search backwards
             i = int(round(a * 100))
             if env[i - 1:i + 2].max() > q:
                 j, stop = i, i - int(reach * 100)
+                _pe = [w["e"] for w in removed if a - reach - 0.3 < w["e"] <= a + 0.02]
+                if _pe:
+                    stop = max(stop, int(max(_pe) * 100))
                 while j > stop and env[j] > q:
                     j -= 1
-                if env[j] <= q:
+                if stop >= i:
+                    na = a                                   # a removed word ends right here: keep the hand cut
+                elif env[j] <= q:
                     na = j / 100 + 0.01 - margin
                 else:
                     w = env[stop:i + 1]
@@ -323,9 +330,14 @@ def fix_edges(edl, env, quiet_db=20, reach=0.25, margin=0.03, locked=()):
             i = int(round(b * 100))
             if env[i - 2:i + 1].max() > q:
                 j, stop = i, i + int(reach * 100)
+                _ns = [w["s"] for w in removed if b - 0.02 <= w["s"] < b + reach + 0.3]
+                if _ns:
+                    stop = min(stop, int(min(_ns) * 100))
                 while j < stop and env[j] > q:
                     j += 1
-                if env[j] <= q:
+                if stop <= i:
+                    nb = b                                   # a removed word starts right here: keep the hand cut
+                elif env[j] <= q:
                     nb = j / 100 + margin
                 else:
                     w = env[i:stop + 1]

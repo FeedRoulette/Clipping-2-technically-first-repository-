@@ -333,7 +333,7 @@ def main(spec_path):
         _e = spec["edl"]
         if spec.get("fix_edges", True):                 # never start/stop a piece while a word is still sounding
             import edl2
-            _e, _ch = edl2.fix_edges(_e, M._energy(), locked=spec.get("lock_edges", []))
+            _e, _ch = edl2.fix_edges(_e, M._energy(), locked=spec.get("lock_edges", []), words=words)
             print("  edges moved off speech:", _ch, flush=True)
         edl = [[a, a + max(1, round((b - a) * FPS)) / FPS] for a, b in _e]
         # captions = exactly the words heard inside the hand-picked pieces (aligner midpoint), nothing cut, nothing missing
