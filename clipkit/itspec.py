@@ -12,9 +12,10 @@ d["segments"] = d["edl"]
 for b in d.get("broll", []):
     if not b["file"].startswith("/"):
         b["file"] = S + b["file"] + ".mp4"
-d["logo"] = {"file": f"/tmp/claude-0/v2/brand/tag_it_{o.get('who', 'jared')}.png", "width": 520, "cy": 1745}
+if o.get("who"):
+    d["logo"] = {"file": f"/tmp/claude-0/v2/brand/tag_it_{o['who']}.png", "width": 520, "cy": 1745}
 d.pop("who", None)
-d["out"] = f"/tmp/claude-0/v2/out22/{o['outname']}.mp4"
+d["out"] = f"/tmp/claude-0/v2/out24/{o['outname']}.mp4"
 d.pop("outname")
 json.dump(d, open(f"/tmp/claude-0/v2/{name}.json", "w"), indent=1)
 print("wrote", name)

@@ -271,3 +271,7 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - If the source cuts to the LISTENER while the speaker talks, drop that part or cover it with b-roll.
 - Keyword "tick" SFX land on the word onset and can mask a soft first consonant ("wife" heard as "life").
   If verify hears a keyword wrong, drop it from `keywords` for that clip.
+- Pick moments for SCROLL-STOP value, not just topic: big numbers ($100 trillion, 60M Americans), confessions
+  ("none of us want to look dumb"), relatable pain (leaving a kid's birthday party for a crash), us-vs-them
+  ("gatekept for the rich"), self-help lines ("who you do business with really does matter").
+- Wide two-shots: a split screen puts the far speaker's face under the title. Cut those lines or cover them.
