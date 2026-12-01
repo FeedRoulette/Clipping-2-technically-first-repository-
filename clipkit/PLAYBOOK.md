@@ -269,3 +269,5 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   but engaging moments matter most.
 - Card b-roll must FADE out (a shrinking card leaves a tiny box on the face for 1-2 frames).
 - If the source cuts to the LISTENER while the speaker talks, drop that part or cover it with b-roll.
+- Keyword "tick" SFX land on the word onset and can mask a soft first consonant ("wife" heard as "life").
+  If verify hears a keyword wrong, drop it from `keywords` for that clip.
