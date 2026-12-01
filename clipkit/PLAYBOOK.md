@@ -284,3 +284,11 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Cold open on the most concrete, emotional or surprising line, never a definition ("Crypto requires trust").
   Reordering lines is fine if meaning is unchanged (e.g. "I lost all these gains, I had to explain it to my wife").
 - Pacing: `pause: 0.25` (cut every silence > 0.25 s, the old default left 0.3-0.6 s gaps).
+
+## Cut words + layout (Dec 1, round 2)
+- Whisper still "hears" a chopped word, so verify passes while viewers hear "...'m crypto". Hand EDL edges are now moved
+  OUTWARD to the nearest quiet frame automatically (`edl2.fix_edges`, on by default; `lock_edges` pins a hand-checked
+  cut). Run `cutcheck.py spec.json out.mp4.edl.json` after every render: it lists cuts where the audio AT the cut is loud.
+- If the fixer pulls in a connector at the very start ("And none of us"), lock the start at the dip before the real word.
+- Layout: title 50 px higher (HOOK_TOP_Y 205), CAP_GOAL 1220, captions never below CAP_FLOOR 1600, captions dodge the
+  SPEAKER's face only (b-roll faces may be covered).

@@ -19,10 +19,11 @@ _bf_mask = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
 CALM = True              # no shakes, no zoom creep, no caption bounce/tilt, no wobbling cards (user: 'too jittery')
 TAG_T0, TAG_DUR = 0.45, 0.55   # name tag typewriter reveal
-CAP_GOAL = 1300          # caption centre: just under the chin, nearer the middle of the screen
+CAP_FLOOR = 1600          # lowest caption bottom edge (user: captions were drifting to the very bottom)
+CAP_GOAL = 1220          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
-HOOK_TOP_Y = 255          # just below TikTok/Shorts top bar
+HOOK_TOP_Y = 205          # just below TikTok/Shorts top bar
 HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
@@ -329,7 +330,12 @@ def main(spec_path):
     else:
         edl, kept_v2 = M.build_edl(words, spec["segments"]), None
     if spec.get("edl"):                                 # hand-checked cut list (auditioned with audition.py)
-        edl = [[a, a + max(1, round((b - a) * FPS)) / FPS] for a, b in spec["edl"]]
+        _e = spec["edl"]
+        if spec.get("fix_edges", True):                 # never start/stop a piece while a word is still sounding
+            import edl2
+            _e, _ch = edl2.fix_edges(_e, M._energy(), locked=spec.get("lock_edges", []))
+            print("  edges moved off speech:", _ch, flush=True)
+        edl = [[a, a + max(1, round((b - a) * FPS)) / FPS] for a, b in _e]
         # captions = exactly the words heard inside the hand-picked pieces (aligner midpoint), nothing cut, nothing missing
         kept_v2 = [w for w in words if any(a <= (w["s"] + w["e"]) / 2 < b for a, b in edl)]
     mp = M.Map(edl)
@@ -486,6 +492,7 @@ def main(spec_path):
     _first = True
     _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
     _layout, _cur_lay, _lay_cap_y = {}, None, None
+    _spk_faces = []
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     _f0_pending = False
     while True:
@@ -646,6 +653,10 @@ def main(spec_path):
 
         fbs = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)      # faces inside stock footage are not the speaker
+        _br_full = any(b0 <= t < b1 and st_ == "full" for b0, b1, _f, _p, st_ in brolls)
+        _cap_faces = [] if _br_full else (_spk_faces if _br_on else fbs)   # captions dodge the SPEAKER only (b-roll faces may be covered)
+        if not _br_on:
+            _spk_faces = fbs
         face_log["frames"] += 1
         if not _br_on and not fb0:
             face_log["speaker_shot_no_face"].append(round(t, 3))
@@ -672,23 +683,24 @@ def main(spec_path):
                 h2 = max(im.height / 2 - _r0, _r1 - im.height / 2) * max(1.0, s) + 10   # visible text only
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
-                                                        for fx0, fy0, fx1, fy1 in fbs)
+                                                        for fx0, fy0, fx1, fy1 in _cap_faces)
                 if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
-                    for fx0, fy0, fx1, fy1 in fbs:
+                    _floor = min(cap_hi, CAP_FLOOR)            # never down at the very bottom of the screen
+                    for fx0, fy0, fx1, fy1 in _cap_faces:
                         if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
                             below, above = fy1 + h2 + 10, fy0 - h2 - 10
-                            if below + h2 < cap_hi:
+                            if below + h2 < _floor:
                                 _cap_target = below
                             elif above - h2 > hook_bottom + 10:
                                 _cap_target = above
                             else:
-                                _cap_target = cap_hi - h2
+                                _cap_target = _floor - h2
                 cy = _cap_target
                 paste(img, scale_img(im, max(0.3, s), rot), OW / 2, cy)
                 # log = text intruding into the real face (brows to chin, the detector box without safety padding)
                 if any(fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1 and cy + h2 - 10 > fy0 + (fy1 - fy0) * 0.08 / 1.13
-                       and cy - h2 + 10 < fy0 + (fy1 - fy0) * 1.08 / 1.13 for fx0, fy0, fx1, fy1 in fbs):
+                       and cy - h2 + 10 < fy0 + (fy1 - fy0) * 1.08 / 1.13 for fx0, fy0, fx1, fy1 in _cap_faces):
                     face_log["caption_on_face"].append(round(t, 2))
 
         # emoji stickers
@@ -758,6 +770,7 @@ def main(spec_path):
                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film", "-pix_fmt", "yuv420p",
                "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out])
         Path(tmp_out).replace(spec["out"])
+    json.dump([[float(a), float(b)] for a, b, *_ in edl], open(str(spec["out"]) + ".edl.json", "w"))   # final cut list (for the cut-edge check)
     json.dump(face_log, open(str(spec["out"]) + ".faces.json", "w"))
     print(f"   face visible {face_log['face_frames']}/{face_log['frames']} frames | caption on face: {len(face_log['caption_on_face'])} | hook on face: {len(face_log['hook_on_face'])}", flush=True)
     print("done", spec["out"], round(i / FPS / sp, 1), "s", flush=True)

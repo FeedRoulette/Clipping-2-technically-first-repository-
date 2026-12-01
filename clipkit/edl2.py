@@ -279,3 +279,58 @@ def _edl3(allw, ks, pause, pre, post, env, ref, trust_aligner=False):
             t_out = (k + 1) / 100
         edl.append([t_in, t_out])
     return edl, risky
+
+def snap_edges(edl, env, win_out=0.12, win_in=0.06):
+    """Move every real cut edge to the quietest 10 ms point between words, so padding never drags in part of a
+    neighbouring (removed) word ("...d none of us") and never chops the kept word's own onset/tail."""
+    out = [list(x) for x in edl]
+    for k, (a, b) in enumerate(out):
+        if not (k > 0 and abs(out[k - 1][1] - a) < 0.005):        # start edge
+            i0, i1 = int((a - win_out) * 100), int((a + win_in) * 100)
+            if env[int((a - 0.04) * 100):int(a * 100)].max() > env[i0:i1 + 1].min() + 6:
+                j = i0 + int(np.argmin(env[i0:i1 + 1]))
+                out[k][0] = j / 100 + 0.01
+        if not (k + 1 < len(out) and abs(out[k + 1][0] - b) < 0.005):   # end edge
+            i0, i1 = int((b - win_in) * 100), int((b + win_out) * 100)
+            if env[int(b * 100):int((b + 0.04) * 100)].max() > env[i0:i1 + 1].min() + 6:
+                j = i0 + int(np.argmin(env[i0:i1 + 1]))
+                out[k][1] = j / 100
+    return [x for x in out if x[1] - x[0] > 0.08]
+
+def fix_edges(edl, env, quiet_db=20, reach=0.25, margin=0.03, locked=()):
+    """Hand-picked cuts often land while a word is still sounding (Whisper still 'hears' it, the viewer hears it
+    chopped). Move each real cut OUTWARD to the nearest quiet frame (keep the whole word); if the words are glued
+    (no quiet frame within reach) cut at the quietest point instead. Returns (new_edl, changes)."""
+    seg = np.concatenate([env[int(a * 100):int(b * 100)] for a, b in edl])
+    loud = float(np.percentile(seg, 90))
+    q = loud - quiet_db
+    out, changes = [list(x) for x in edl], []
+    for k, (a, b) in enumerate(out):
+        if not (k > 0 and abs(out[k - 1][1] - a) < 0.005) and not any(abs(a - x) < 0.006 for x in locked):   # start edge: search backwards
+            i = int(round(a * 100))
+            if env[i - 1:i + 2].max() > q:
+                j, stop = i, i - int(reach * 100)
+                while j > stop and env[j] > q:
+                    j -= 1
+                if env[j] <= q:
+                    na = j / 100 + 0.01 - margin
+                else:
+                    w = env[stop:i + 1]
+                    na = (stop + int(np.argmin(w))) / 100
+                if abs(na - a) > 0.005:
+                    changes.append(("start", round(a, 2), round(na, 2))); out[k][0] = na
+        if not (k + 1 < len(out) and abs(out[k + 1][0] - b) < 0.005) and not any(abs(b - x) < 0.006 for x in locked):   # end edge: search forwards
+            i = int(round(b * 100))
+            if env[i - 2:i + 1].max() > q:
+                j, stop = i, i + int(reach * 100)
+                while j < stop and env[j] > q:
+                    j += 1
+                if env[j] <= q:
+                    nb = j / 100 + margin
+                else:
+                    w = env[i:stop + 1]
+                    nb = (i + int(np.argmin(w))) / 100
+                if abs(nb - b) > 0.005:
+                    changes.append(("end", round(b, 2), round(nb, 2))); out[k][1] = nb
+    return out, changes
+
