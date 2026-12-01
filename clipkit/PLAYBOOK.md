@@ -155,3 +155,17 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   word and start `"exact"` on it (clip 7 opened on the wrong face).
 - Ten-ish complete scenes from a 31-min film, 23-38 s each, worked (Dec 1): rules, bleeds, 60 seconds, shot anyway,
   gun to own head, teacher pulls trigger, teacher begs, turned the gun, twist ending. Specs in examples/kill_the_robot/.
+
+## ZERO CLIPPED WORDS - mandatory procedure (user rule, Dec 1: "if you cut a word even a little, everything gets reworked")
+1. `python3 -I vocals.py SRC specs...` - Demucs separates the dialogue from the score; speech is measured on the voice stem.
+2. `python3 -I smart_edges.py SPEC scenes.csv` - every cut goes into a measured run of VOICE silence (>= 0.12 s,
+   0.10 s after the voice stops, 0.08 s before it starts), onto a camera cut when one falls there. Emotional scenes
+   with no silence (sobbing): quietest voice point strictly between two words, >= 0.12 s / 0.10 s from them.
+   Words closer than that = REFUSED: pick another pause (extend to the end of the outburst, start at the previous
+   sentence). Never force it. Whisper stretches last words over silence - smart_edges caps them at 1.2 s.
+3. `python3 -I edgecheck.py SPECS` - re-transcribes every piece alone. A CHECK is resolved ONLY by looking at the
+   voice stem around that edge (silence before/after) - recognition differences are fine, clipping is not.
+4. Opening impact sound peaks on frame 1 BEFORE the first word (a hit on top of the first word reads as a cut word).
+5. Replays that contain speech: `"audio": "mute"` or end them before the word (a slowed half-word = a cut word).
+6. Overlapping segments repeat audio: segments must not overlap after edge placement.
+7. Captions must match what is SAID: check the large-model transcript against edgecheck's "heard" text.
