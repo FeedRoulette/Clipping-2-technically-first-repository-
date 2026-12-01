@@ -49,6 +49,10 @@ def main():
     if chunk:
         aligned += align.align(spec["src"], chunk)
     aligned.sort(key=lambda w: w["s"])
+    for w in aligned:          # the aligner can squeeze/shift short words in noisy audio: keep Whisper's onset as a 2nd opinion
+        sw = w.get("s_ws", w["s"])
+        w["on"] = min(w["s"], sw) if abs(sw - w["s"]) < 1.0 else w["s"]     # earliest plausible onset
+        w["e"] = max(w["e"], w["s"] + 0.08)
     wp = str(Path(out_p).with_suffix("")) + ".aligned.words.json"
     json.dump(aligned, open(wp, "w"), indent=0)
 
@@ -91,6 +95,46 @@ def main():
         seg = np.nan_to_num(venv[i0:i1], nan=-99)
         return (i0 + int(np.argmin(seg))) / 100, "quietest point between words (voice not silent: sob/breath)"
 
+    def margin(t):
+        """distance (s) from t to the nearest voiced 10 ms frame, searching +-0.5 s (0.5 = clear)"""
+        i = int(round(t * 100))
+        for d in range(0, 51):
+            if voiced(i - d) or voiced(i + d):
+                return d / 100
+        return 0.5
+
+    def in_word(t):
+        return any(w["s"] + 0.01 < t < w["e"] - 0.01 or w["on"] - 0.03 < t < w["on"] + 0.12 for w in aligned)
+
+    def best_cut(g0, g1, prefer=None):
+        """cut in [g0, g1]: NEVER inside a spoken word or its onset (hard rule); among allowed points take the quietest
+        on the voice stem (background chatter in vlogs keeps the stem from ever being silent), camera cut if nearly as quiet"""
+        if g1 <= g0:
+            return None, None
+        cand = [(i / 100) for i in range(int(round(g0 * 100)), int(round(g1 * 100)) + 1)]
+        ok = [t for t in cand if not in_word(t)]
+        if not ok:
+            return None, None
+        lvl = lambda t: float(np.nan_to_num(venv[max(0, int(round(t * 100)) - 3):int(round(t * 100)) + 4], nan=-99).max())
+        qbest = min(ok, key=lvl)
+        camc = [c for c in cuts if g0 <= c <= g1 and not in_word(c) and lvl(c) <= lvl(qbest) + 6]
+        if camc:
+            c = min(camc, key=lambda c: (lvl(c), abs(c - (prefer if prefer is not None else c))))
+            return c, f"camera cut ({lvl(c) - floor_at(int(c * 100)):+.0f} dB vs voice floor)"
+        return qbest, f"quietest point between words ({lvl(qbest) - floor_at(int(qbest * 100)):+.0f} dB vs voice floor)"
+
+    def boundary(k, side):
+        """safe cut between aligned[k-1] and aligned[k] (k = index of the first word AFTER the cut), close to the words"""
+        lo_ = aligned[k - 1]["e"] if k > 0 else aligned[k]["on"] - 1.5
+        hi_ = aligned[k]["on"] if k < len(aligned) else lo_ + 1.5
+        if hi_ - lo_ < 0.05:                        # words run together: no cut here
+            return None, None
+        if side == "start":
+            lo_ = max(lo_, hi_ - 0.8)
+        else:
+            hi_ = min(hi_, lo_ + 0.8)
+        return best_cut(lo_ + 0.015, hi_ - 0.015)
+
     new, report, refused = [], [], 0
     for s in segs:
         a, b = s[0], s[1]
@@ -103,58 +147,50 @@ def main():
             b2 = cb if abs(cb - b) <= 0.6 and cb > a2 + 0.5 else b
             new.append([round(a2, 3), round(b2, 3), "exact"]); report.append(f"[{a:.2f},{b:.2f}] action beat -> [{a2:.2f},{b2:.2f}]")
             continue
-        f, l = inside[0], inside[-1]
-        prev = [w for w in aligned if w["s"] < f["s"] - 0.01]
-        nxt = [w for w in aligned if w["s"] > l["s"] + 0.01]
-        pe = prev[-1]["e"] if prev else f["s"] - 3.0
-        ns = nxt[0]["s"] if nxt else l["e"] + 3.0
-        lead = f["s"] - a > 1.0
-        rs = runs_between(max(pe - 0.05, f["s"] - ((f["s"] - a + 1.0) if lead else 1.2)), f["s"] + 0.05)
-        if not rs:
-            a2, how_a = fallback(pe + 0.12, f["s"] - 0.10, a if lead else f["s"])
-            if a2 is None:
-                how_a = "REFUSED: previous word too close"
+        fi, li = aligned.index(inside[0]), aligned.index(inside[-1])
+        # START
+        if inside[0]["s"] - a > 1.0:                 # deliberate picture lead-in
+            a2, how_a = best_cut(a - 0.3, min(a + 0.3, inside[0]["s"] - 0.05), a)
         else:
-            r0, r1 = rs[-1]
-            if lead:
-                cand = [r for r in rs if r[0] <= a <= r[1]] or [min(rs, key=lambda r: min(abs(r[0] - a), abs(r[1] - a)))]
-                r0, r1 = cand[0]
-            lo_, hi_ = r0 + GUARD_AFTER, r1 - GUARD_BEFORE
-            if hi_ < lo_:
-                lo_ = hi_ = (r0 + r1) / 2
-            cs = [c for c in cuts if lo_ <= c <= hi_ and (lead or c >= hi_ - 0.8)]
-            if cs:
-                a2, how_a = (min(cs, key=lambda c: abs(c - a)) if lead else cs[-1]), "camera cut in voice silence"
-            else:
-                a2, how_a = (min(max(a, lo_), hi_) if lead else max(lo_, hi_ - 0.05)), "voice silence"
-        tail = b - l["e"] > 1.0
-        re_ = runs_between(l["e"] - 0.05, min(ns + 0.05, l["e"] + ((b - l["e"] + 1.0) if tail else 1.2)))
-        if not re_:
-            b2, how_b = fallback(l["e"] + 0.12, ns - 0.10, b if tail else l["e"])
-            if b2 is None:
-                how_b = "REFUSED: next word too close"
+            a2, how_a = boundary(fi, "start")
+        if a2 is None:                               # no clean instant: nearest word boundary that has one (prefer sentence ends)
+            opts = []
+            for k in range(max(1, fi - 20), min(len(aligned), fi + 20)):
+                if abs(aligned[k]["s"] - a) > 5.0 or k > li:
+                    continue
+                t, h = boundary(k, "start")
+                if t is not None:   # adding earlier words is cheap, dropping intended words is expensive
+                    pen = (0.3 * (fi - k) if k <= fi else 2.5 * (k - fi)) - (0.8 if aligned[k - 1]["w"].rstrip()[-1:] in ".?!," else 0)
+                    opts.append((pen, k, t, h))
+            if opts:
+                _, k, a2, how_a = min(opts)
+                chg = aligned[min(k, fi):max(k, fi)]
+                how_a += f"; MOVED to '{aligned[k]['w']}' ({'adds' if k < fi else 'drops'}: {' '.join(w['w'] for w in chg)})"
+        # END
+        if b - inside[-1]["e"] > 1.0:                # deliberate picture tail
+            b2, how_b = best_cut(max(b - 0.3, inside[-1]["e"] + 0.05), b + 0.3, b)
         else:
-            r0, r1 = re_[0]
-            if tail:
-                cand = [r for r in re_ if r[0] <= b <= r[1]] or [min(re_, key=lambda r: min(abs(r[0] - b), abs(r[1] - b)))]
-                r0, r1 = cand[0]
-            lo_, hi_ = r0 + GUARD_AFTER, r1 - GUARD_BEFORE
-            if hi_ < lo_:
-                lo_ = hi_ = (r0 + r1) / 2
-            ce = [c for c in cuts if lo_ <= c <= hi_ and (tail or c <= lo_ + 0.8)]
-            if ce:
-                b2, how_b = (min(ce, key=lambda c: abs(c - b)) if tail else ce[0]), "camera cut in voice silence"
-            else:
-                b2, how_b = (min(max(b, lo_), hi_) if tail else min(hi_, lo_ + 0.05)), "voice silence"
+            b2, how_b = boundary(li + 1, "end")
+        if b2 is None:
+            opts = []
+            for k in range(max(fi + 1, li - 19), min(len(aligned) + 1, li + 21)):
+                if abs(aligned[k - 1]["e"] - b) > 5.0:
+                    continue
+                t, h = boundary(k, "end")
+                if t is not None:   # running on to finish the thought is cheap, cutting the thought short is expensive
+                    pen = (0.3 * (k - li - 1) if k >= li + 1 else 2.5 * (li + 1 - k)) - (0.8 if aligned[k - 1]["w"].rstrip()[-1:] in ".?!," else 0)
+                    opts.append((pen, k, t, h))
+            if opts:
+                _, k, b2, how_b = min(opts)
+                chg = aligned[min(k, li + 1):max(k, li + 1)]
+                how_b += f"; MOVED after '{aligned[k - 1]['w']}' ({'adds' if k > li + 1 else 'drops'}: {' '.join(w['w'] for w in chg)})"
         if a2 is None or b2 is None:
             refused += 1
             new.append([a, b, "REFUSED"])
-            report.append(f"[{a:.2f},{b:.2f}] !!! {how_a if a2 is None else ''} {how_b if b2 is None else ''} "
-                          f"(first '{f['w']}' {f['s']:.2f}, last '{l['w']}' {l['e']:.2f}) - choose another pause")
+            report.append(f"[{a:.2f},{b:.2f}] !!! REFUSED {'start' if a2 is None else ''} {'end' if b2 is None else ''}")
             continue
         new.append([round(a2, 3), round(b2, 3), "exact"])
-        report.append(f"[{a:.2f},{b:.2f}] -> [{a2:.2f},{b2:.2f}]  in: {how_a} ({f['s'] - a2:.2f}s before '{f['w']}')"
-                      f"  out: {how_b} ({b2 - l['e']:.2f}s after '{l['w']}')")
+        report.append(f"[{a:.2f},{b:.2f}] -> [{a2:.2f},{b2:.2f}]  in: {how_a}  |  out: {how_b}")
     # ---- NO SLIVERS: a camera cut 1-10 frames inside/outside an edge flashes a split second of another shot.
     # Move the edge onto that camera cut when the voice is silent all the way there (word safety always wins).
     def silent(t0, t1):

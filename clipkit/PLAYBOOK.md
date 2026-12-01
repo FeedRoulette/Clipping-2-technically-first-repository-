@@ -174,3 +174,17 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
 - NO slow-motion replays in film clips ("they don't need a replay"). Don't use `replay` unless the user asks.
 - Movie layout position: title top 220 px, picture top 590 px (picture centre ~985 px = middle of the screen),
   captions on the picture's lower edge. Now the renderer defaults for `"layout": "movie"`.
+
+## Fast conversational audio (vlogs, interviews) - edges by LISTENING (Dec 2, memecoin-trader video)
+- smart_edges' automatic placement struggles here: people talk into each other, Demucs puts crowd/phone voices in
+  the voice stem, and the wav2vec2 aligner squeezes/shifts short words ("I", "so") in noisy audio.
+- Procedure that worked (zero clipped words):
+  1. `python3 -I pauses.py SPEC START END [MIN_MS]` - every real silence (voice stem >= 8 dB under the local floor for
+     >= 30-60 ms; micro-pauses between fast words count) with the words around it. Pick edges BY MEANING.
+  2. `python3 -I probe.py SRC start:T end:T ...` - transcribes exactly what a viewer hears after a start cut / before an
+     end cut. A mangled first/last word ("fans" for "Sands", "loss" for "losses", "Bro" for the tail of "hours")
+     means the cut clips it -> try the next silence. Only cuts that come back as whole words are used.
+  3. Write them as `[a, b, "exact"]`, `"words": "full_large.words.json"` (Whisper times for captions), render.
+- Labels in pauses.py use Whisper onsets and can be off by a word: the probe is the judge, not the label.
+- Burned-in source subtitles: `"src_crop_bottom": 0.11` (movie layout) hides them and bottom-corner widgets.
+- Prefer finishing the thought (run on to the next real pause) over cutting the last words of a sentence.

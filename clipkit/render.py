@@ -693,6 +693,9 @@ def main(spec_path):
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
         if fm == "fit" and not portrait:
             if MOVIE:                                    # movie-clip layout: whole frame, big, fixed position
+                _cb = float(spec.get("src_crop_bottom", 0))   # hide the source's own burned-in subtitles / corner widgets
+                if _cb > 0:
+                    fr = np.ascontiguousarray(fr[:fr.shape[0] - int(fr.shape[0] * _cb)])
                 img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5), int(spec.get("movie_top", max(590, hook_bottom + 20))),
                                                 float(spec.get("movie_zoom", 1.3)) * z, center=False)
             else:

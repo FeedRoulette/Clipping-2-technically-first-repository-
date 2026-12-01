@@ -15,6 +15,9 @@ for sp in sys.argv[1:]:
     for seg in spec["segments"]:
         a, b = seg[0], seg[1]
         want = N(" ".join(w["w"] for w in words if a <= (w["s"] + w["e"]) / 2 < b))
+        want_ws = N(" ".join(w["w"] for w in words if a <= w.get("s_ws", w["s"]) < b))   # Whisper's own timing: catches DROPPED words
+        if want_ws and want_ws != want:
+            print(f"  [{a:.2f},{b:.2f}] NOTE aligner vs whisper differ at edges: aligner '{' '.join(want[:2])}..{' '.join(want[-2:])}' whisper '{' '.join(want_ws[:2])}..{' '.join(want_ws[-2:])}'")
         if not want:
             print(f"  [{a:.2f},{b:.2f}] (no speech)"); continue
         raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", spec["src"], "-ac", "1",
