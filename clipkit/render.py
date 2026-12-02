@@ -358,6 +358,21 @@ def glitch_fx(img, k, seed):
     return out
 
 
+def compose_inset(fr, top, bottom=40):
+    """INSET layout for vertical sources with their own burned-in captions: the WHOLE frame, scaled to fit under the
+    title, over a blurred darkened copy of itself (nothing cropped, nothing covered)."""
+    H, W = fr.shape[:2]
+    bh = OH - top - bottom
+    bw = int(round(bh * W / H))
+    if bw > OW - 30:
+        bw = OW - 30; bh = int(round(bw * H / W))
+    bg = cv2.resize(cv2.GaussianBlur(cv2.resize(M.cover(fr, OW // 8, OH // 8), (OW // 8, OH // 8)), (0, 0), 5), (OW, OH))
+    out = (bg * 0.45).astype(np.uint8)
+    x0 = (OW - bw) // 2
+    out[top:top + bh, x0:x0 + bw] = cv2.resize(fr, (bw, bh), interpolation=cv2.INTER_AREA)
+    return out, top + bh
+
+
 def badge(text, dot=True):
     f = font(HOOK_FONT, 62)
     t0, t1 = f.getbbox("HGQ")[1], f.getbbox("HGQ")[3]
@@ -383,6 +398,7 @@ def main(spec_path):
     CALM = bool(spec.get("calm", True))
     RAW = spec.get("edit") == "raw"                      # vlog / action mode
     MOVIE = spec.get("layout") == "movie"                # films: whole frame big in the middle, blurred fill, no hard crop
+    INSET = spec.get("layout") == "inset"                # vertical source with burned-in captions: whole frame under the title
     global HOOK_TOP_Y
     HOOK_TOP_Y = int(spec.get("hook_top", 220 if MOVIE else 255))
     if spec.get("music"):
@@ -517,7 +533,7 @@ def main(spec_path):
             if ("s_ws" in w and abs(w["s_ws"] - t) < 0.04) or ("s_ws" not in w and abs(mp.out(t) - w["s"]) < 0.08):
                 w["w"] = txt
     ow = sorted([w for w in ow if w["w"].strip()], key=lambda w: w["s"])
-    chunks = make_chunks(ow)
+    chunks = make_chunks(ow) if spec.get("captions", True) else []   # off when the source already has captions
     starts = [c[0]["s"] for c in chunks]
     keywords = {k.upper() for k in spec.get("keywords", [])}
 
@@ -654,7 +670,7 @@ def main(spec_path):
         for o in fr_over:
             if o["from"] <= ts_ < o["to"]:
                 return o["mode"]
-        if MOVIE:
+        if MOVIE or INSET:
             return "fit"
         fm_ = spec.get("framing", "auto")
         if fm_ != "auto":
@@ -734,13 +750,17 @@ def main(spec_path):
                 z *= 1 + pu_[2] * (u_ * u_ * (3 - 2 * u_))
         _fit_bottom = None
         hf = spec.get("hook_focus")                      # "left"/"right": while the hook is up, one big face, no split
-        if fm == "fit" and not portrait:
-            if MOVIE:                                    # movie-clip layout: whole frame, big, fixed position
+        if fm == "fit" and (not portrait or INSET):
+            if INSET:
+                img, _fit_bottom = compose_inset(fr, int(spec.get("inset_top", hook_bottom + 25 if hook is not None else 120)))
+            elif MOVIE:                                    # movie-clip layout: whole frame, big, fixed position
                 _cb = float(spec.get("src_crop_bottom", 0))   # hide the source's own burned-in subtitles / corner widgets
                 if _cb > 0:
                     fr = np.ascontiguousarray(fr[:fr.shape[0] - int(fr.shape[0] * _cb)])
-                img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5), int(spec.get("movie_top", max(590, hook_bottom + 20))),
-                                                float(spec.get("movie_zoom", 1.3)) * z, center=False)
+                _mx = next((float(r[2]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1]), shot.get("x", 0.5))   # pinned crop centre
+                _mz = next((float(r[3]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1] and len(r) > 3),
+                           float(spec.get("movie_zoom", 1.3)))
+                img, _fit_bottom = compose_wide(fr, _mx, int(spec.get("movie_top", max(590, hook_bottom + 20))), _mz * z, center=False)
             else:
                 img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
                                                 (hook_bottom + 30) if hook is not None else 420, z)

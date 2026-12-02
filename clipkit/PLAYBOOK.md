@@ -194,3 +194,13 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   Each look = different title font + colours + box shape/tilt, caption font, highlight style (box vs recoloured word).
 - Never reuse the previous batch's look. Log it here. Also vary the opening sound (2908 / 1143 / 788) per batch.
 - Batch log: Kill The Robot (Dec 1) = classic / 2908.  Memecoin trader, FOMO (Dec 2) = money / 1143.
+- Batch log: Live Nation x MDMotivator / David (Dec 2) = bold, no impact sounds (feel-good campaign), 4 clips.
+
+## Campaign briefs (Clipfarm etc.) - Dec 2
+- Read the brief (Google Doc export: `/export?format=txt`). Footage = ONLY the provided folder (Dropbox `dl=1` = zip).
+- Keep separate stories separate (brief: David story vs Live Nation $1M donation). Required person in EVERY clip.
+- Only true facts in titles. Feel-good: no sad-bait titles/emoji, no punches/gun-style impacts.
+- Vertical sources with burned-in captions: `"layout": "inset", "captions": false` (whole frame under the title,
+  blurred fill; no double captions). Wide 4K stage shots: movie layout + `"movie_x": [[from, to, x, zoom], ...]`
+  to pin the crop on the speaker / screen.
+- Several files that belong together: concat them into one source first (ffmpeg concat), transcribe that.

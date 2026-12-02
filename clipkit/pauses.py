@@ -19,7 +19,7 @@ def floor_at(t):
     return float(np.percentile(w, 10) + 0.35 * (np.percentile(w, 95) - np.percentile(w, 10))) if len(w) else -60.0
 
 
-i, i1 = int(A * 100), int(B * 100)
+i, i1 = int(A * 100), min(int(B * 100), len(venv) - 1)
 while i < i1:
     if not np.isnan(venv[i]) and venv[i] < floor_at(i / 100) - 8:
         j = i
