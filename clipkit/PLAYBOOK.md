@@ -188,3 +188,9 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
 - Labels in pauses.py use Whisper onsets and can be off by a word: the probe is the judge, not the label.
 - Burned-in source subtitles: `"src_crop_bottom": 0.11` (movie layout) hides them and bottom-corner widgets.
 - Prefer finishing the thought (run on to the next real pause) over cutting the last words of a sentence.
+
+## ROTATE THE LOOK EVERY BATCH (user, Dec 2: channel likely "zero-view jailed" - same template every upload reads as spam)
+- `"look": "classic" | "money" | "neon" | "comic" | "bold"` (or `{"base": "neon", "kw": [r,g,b], ...}` overrides).
+  Each look = different title font + colours + box shape/tilt, caption font, highlight style (box vs recoloured word).
+- Never reuse the previous batch's look. Log it here. Also vary the opening sound (2908 / 1143 / 788) per batch.
+- Batch log: Kill The Robot (Dec 1) = classic / 2908.  Memecoin trader, FOMO (Dec 2) = money / 1143.

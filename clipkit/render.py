@@ -27,6 +27,29 @@ HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
 THEME = {"accent": None}            # set per spec: {"accent": [r,g,b]} -> brand colour theme
+# LOOKS: change the visual identity batch to batch (same template every upload reads as spam to YouTube).
+# hook: font, per-line (box colour, text colour), corner radius, tilt. captions: font, highlight mode
+#   "box" = active word in a coloured box, "color" = active word recoloured (no box); palette, keyword colour, stroke.
+_F = lambda n: str(ASSETS / "fonts" / n)
+LOOKS = {
+    "classic": dict(hook_font="Anton-Regular.ttf", hook=[((255, 255, 255), (0, 0, 0)), ((235, 40, 40), (255, 255, 255))],
+                    radius=0.2, tilt=-2, cap_font="Montserrat-Black.ttf", mode="box",
+                    palette=[(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)],
+                    kw=(255, 230, 0), text=(255, 255, 255), stroke=(0, 0, 0)),
+    "money":   dict(hook_font="Oswald[wght].ttf", hook=[((14, 14, 14), (255, 255, 255)), ((22, 199, 132), (6, 30, 18))],
+                    radius=0.12, tilt=0, cap_font="Poppins-Black.ttf", mode="box", palette=[(22, 199, 132)],
+                    kw=(120, 255, 170), text=(255, 255, 255), stroke=(0, 0, 0)),
+    "neon":    dict(hook_font="BebasNeue-Regular.ttf", hook=[((10, 10, 18), (0, 229, 255)), ((0, 229, 255), (10, 10, 18))],
+                    radius=0.08, tilt=0, cap_font="ArchivoBlack-Regular.ttf", mode="color", palette=[(0, 229, 255)],
+                    kw=(255, 70, 200), text=(255, 255, 255), stroke=(0, 0, 0)),
+    "comic":   dict(hook_font="Bangers-Regular.ttf", hook=[((255, 214, 0), (20, 20, 20)), ((20, 20, 20), (255, 214, 0))],
+                    radius=0.25, tilt=1.5, cap_font="Poppins-ExtraBold.ttf", mode="box", palette=[(255, 120, 30), (255, 214, 0)],
+                    kw=(255, 214, 0), text=(255, 255, 255), stroke=(0, 0, 0)),
+    "bold":    dict(hook_font="LilitaOne-Regular.ttf", hook=[((255, 255, 255), (90, 40, 200)), ((90, 40, 200), (255, 255, 255))],
+                    radius=0.35, tilt=0, cap_font="Montserrat-ExtraBold.ttf", mode="color", palette=[(170, 120, 255)],
+                    kw=(255, 220, 90), text=(255, 255, 255), stroke=(20, 10, 40)),
+}
+LOOK = dict(LOOKS["classic"])
 _f = {}
 
 
@@ -34,6 +57,12 @@ def font(path, size):
     k = (path, size)
     if k not in _f:
         _f[k] = ImageFont.truetype(path, size)
+        if "[wght]" in path:                                 # variable font: use its heaviest weight
+            try:
+                ax = _f[k].get_variation_axes()[0]
+                _f[k].set_variation_by_axes([ax["maximum"]])
+            except Exception:
+                pass
     return _f[k]
 
 
@@ -165,13 +194,16 @@ def render_hook(lines, emoji=None, max_size=112):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
         A = THEME["accent"]
+        if LOOK.get("_set"):                                  # look: colours by line position
+            bg_, fg_ = LOOK["hook"][min(i, len(LOOK["hook"]) - 1)]
+            style = "_look"
         styles = {"white": ((255, 255, 255, 255), (0, 0, 0)), "yellow": ((255, 230, 0, 255), (0, 0, 0)),
                   "red": ((235, 40, 40, 255), (255, 255, 255))}
         if A:
             styles.update({"accent": (tuple(A) + (255,), (0, 0, 0)), "black": ((12, 12, 12, 255), tuple(A)),
                            "yellow": (tuple(A) + (255,), (0, 0, 0)), "red": ((12, 12, 12, 255), tuple(A))})
-        bg, fg = styles[style]
-        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(size * 0.2), fill=bg)
+        bg, fg = (tuple(bg_) + (255,), tuple(fg_)) if style == "_look" else styles[style]
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(size * LOOK.get("radius", 0.2)), fill=bg)
         d.text((pad_x, pad_y - top), t, font=f, fill=fg)
         if e:
             em = emoji_img(e, int(cap_h * 1.25))
@@ -185,7 +217,8 @@ def render_hook(lines, emoji=None, max_size=112):
     for im in imgs:
         block.alpha_composite(im, ((W - im.width) // 2, y))
         y += im.height + gap
-    return shadowed(block).rotate(-2, resample=Image.BICUBIC, expand=True)
+    tilt = LOOK.get("tilt", -2)
+    return shadowed(block).rotate(tilt, resample=Image.BICUBIC, expand=True) if tilt else shadowed(block)
 
 
 # ------------------------------------------------------------------ captions
@@ -217,8 +250,10 @@ def render_caption(ci, toks, active, keywords, bounce):
     size = int(base * min(1.0, 980 / total))
     f = font(CAP_FONT, size)
     fa = font(CAP_FONT, max(10, int(size * bounce)))
-    col_box = tuple(THEME["accent"]) if THEME["accent"] else PALETTE[ci % len(PALETTE)]
-    kw_col = tuple(THEME["accent"]) if THEME["accent"] else YEL
+    pal = LOOK["palette"] if LOOK.get("_set") else PALETTE
+    col_box = tuple(THEME["accent"]) if THEME["accent"] else tuple(pal[ci % len(pal)])
+    kw_col = tuple(THEME["accent"]) if THEME["accent"] else tuple(LOOK["kw"] if LOOK.get("_set") else YEL)
+    txt, stk = tuple(LOOK.get("text", (255, 255, 255))), tuple(LOOK.get("stroke", (0, 0, 0)))
     space = f.getlength(" ")
     widths = [(fa if j == active else f).getlength(t) for j, t in enumerate(toks)]
     padx = int(size * 0.18)
@@ -231,19 +266,20 @@ def render_caption(ci, toks, active, keywords, bounce):
     for j, (t, w) in enumerate(zip(toks, widths)):
         ff = fa if j == active else f
         cx = x + padx + w / 2
-        if j == active:
+        if j == active and LOOK.get("_set") and LOOK.get("mode") == "color":   # recolour the spoken word, no box
+            d.text((cx, H / 2), t, font=ff, anchor="mm", fill=col_box, stroke_width=sw, stroke_fill=stk)
+        elif j == active:
             bb = d.textbbox((cx, H / 2), t, font=ff, anchor="mm")
             d.rounded_rectangle([bb[0] - padx, bb[1] - int(size * 0.16), bb[2] + padx, bb[3] + int(size * 0.16)],
                                 radius=int(size * 0.22), fill=col_box + (255,))
             if THEME["accent"]:
                 d.text((cx, H / 2), t, font=ff, anchor="mm", fill=(0, 0, 0))
             else:
-                d.text((cx, H / 2), t, font=ff, anchor="mm", fill=(255, 255, 255), stroke_width=int(sw * 0.6),
-                       stroke_fill=(0, 0, 0))
+                d.text((cx, H / 2), t, font=ff, anchor="mm", fill=txt, stroke_width=int(sw * 0.6), stroke_fill=stk)
         else:
             plain = re.sub(r"[^A-Z0-9$]", "", t)
-            d.text((cx, H / 2), t, font=ff, anchor="mm", fill=kw_col if plain in keywords else (255, 255, 255),
-                   stroke_width=sw, stroke_fill=(0, 0, 0))
+            d.text((cx, H / 2), t, font=ff, anchor="mm", fill=kw_col if plain in keywords else txt,
+                   stroke_width=sw, stroke_fill=stk)
         x += w + space + 2 * padx
     out = shadowed(im, blur=8, off=(6, 10), strength=0.7)
     _cc[key] = out
@@ -356,6 +392,13 @@ def main(spec_path):
     if spec.get("logo"):
         spec["logo"]["file"] = res(spec["logo"]["file"])
     THEME["accent"] = spec.get("theme", {}).get("accent")
+    global HOOK_FONT, CAP_FONT                           # per-batch look: {"look": "money"} or {"look": {...overrides}}
+    lk_ = spec.get("look")
+    LOOK.clear(); LOOK.update(LOOKS["classic"])
+    if lk_:
+        base_ = LOOKS[lk_] if isinstance(lk_, str) else dict(LOOKS[lk_.get("base", "classic")], **lk_)
+        LOOK.update(base_); LOOK["_set"] = True
+    HOOK_FONT, CAP_FONT = _F(LOOK["hook_font"]), _F(LOOK["cap_font"])
     _cc.clear()
     if spec.get("src"):
         M.SRC = spec["src"]
