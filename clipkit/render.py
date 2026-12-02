@@ -16,6 +16,7 @@ EMOJI = ASSETS / "emoji"
 SFX = ASSETS / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
+_grade_lut = None
 CAP_Y, CAP_Y_SPLIT = 1010, 960
 CALM = True              # no shakes, no zoom creep, no caption bounce/tilt, no wobbling cards (user: 'too jittery')
 TAG_T0, TAG_DUR = 0.45, 0.55   # name tag typewriter reveal
@@ -616,6 +617,16 @@ def main(spec_path):
         if shake != (0, 0):
             img = np.roll(img, shake, axis=(0, 1))
         # (no opening zoom/blur: frame 1 must be sharp and stable - a push-in caused a 1-frame layout jump)
+        if spec.get("grade"):                            # colour grade the speaker footage: dark/flat sets lose the swipe
+            global _grade_lut
+            _gc, _gb, _gg, _gs = spec["grade"]
+            if _grade_lut is None:
+                _grade_lut = np.clip(((np.arange(256) / 255.0) ** _gg * 255 * _gc - 128 * (_gc - 1) + _gb), 0, 255).astype(np.uint8)
+            img = cv2.LUT(img, _grade_lut)
+            if abs(_gs - 1) > 0.01:
+                _hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+                _hsv[..., 1] = cv2.convertScaleAbs(_hsv[..., 1], alpha=_gs)
+                img = cv2.cvtColor(_hsv, cv2.COLOR_HSV2BGR)
         if spec.get("edit") == "v3":
             if prev_key is not None and t - key_start < 3 / FPS and _held is not None and i not in _hold_frames:
                 global _fdet

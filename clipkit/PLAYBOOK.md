@@ -295,3 +295,13 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Camera-switch snapping must also check the AUDIO is quiet (word timings miss decays: it clipped "crypto").
 - Read the FULL verify transcript of every clip, not just the match %: stray fragments ("is this", "of", "this thing")
   show up as extra words there. Overlapping/abutting pieces can replay a syllable - merge them.
+
+## What actually worked (user data, Dec 2) - COPY THIS
+- NFL clips: ~70% viewed (swipe ~30%), 80-90% average watched. iTrust clips: 66% then 83% SWIPED. The difference:
+  1. First words = a raw personal LOSS ("Grandfather just died...", "They said I was too much of a liability").
+  2. Title = a PERSON + CONFLICT headline ("GRANDPA DIED. THEN HE GOT KICKED OFF THE TEAM", "SEC STAR QB REJECTED BY
+     THE NFL"), white/black, hook emoji. NOT a topic label ("WHY CRYPTO REALLY DROPS" = swipe).
+  3. Sad piano (music 22) on emotional stories.
+- Ship only the best 2-3 clips of an episode. Explainers (how a strategy works) do not stop the scroll.
+- Research (Dec 2): first 0.5 s needs face + motion + 4-5 word text hook; stakes-escalation hooks retain best; give
+  dark/flat footage a colour grade (`grade: [1.12, 8, 0.88, 1.18]`); test ONE opening change at a time.
