@@ -110,14 +110,19 @@ def compose_fit(fr, shot, zf):
     if zf >= 1.0 or shot["mode"] == "split":
         return M.compose(fr, shot, max(zf, 1.0) if shot["mode"] != "split" else zf)
     H, W = fr.shape[:2]
-    cw = min(W, H * OW / OH / zf)
-    sh = min(OH, int(round(OW * H / cw)))          # KEEP ASPECT (the old 'OH*zf' squashed webcam panels = 'smushed' jitter)
+    cw_req = H * OW / OH / zf
+    cw = min(W, cw_req)
+    s_ = min(1.0, W / cw_req)                     # panel narrower than the pull-back wants: SHRINK it (keep aspect), never squash
+    ow_ = int(round(OW * s_ / 2)) * 2
+    sh = min(OH, int(round(ow_ * H / cw)))
     cx = min(max(shot["x"] * W, cw / 2), W - cw / 2)
-    small = M.warp(fr, cx, H / 2, cw, H, OW, sh)
-    bg = cv2.resize(cv2.GaussianBlur(cv2.resize(small, (OW // 12, sh // 12)), (0, 0), 2.0), (OW, OH))
+    small = M.warp(fr, cx, H / 2, cw, H, ow_, sh)
+    bgsrc = M.warp(fr, cx, H / 2, cw, H, OW, min(OH, int(round(OW * H / cw))))
+    bg = cv2.resize(cv2.GaussianBlur(cv2.resize(bgsrc, (OW // 12, max(2, bgsrc.shape[0] // 12))), (0, 0), 2.0), (OW, OH))
     out = (bg * 0.5).astype(np.uint8)
     y0 = (OH - sh) // 3
-    out[y0:y0 + sh] = small
+    x0 = (OW - ow_) // 2
+    out[y0:y0 + sh, x0:x0 + ow_] = small
     return out
 
 
