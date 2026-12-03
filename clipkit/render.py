@@ -586,7 +586,7 @@ def main(spec_path):
             _cur_lay = _layout[lk]
         if _cur_lay is not None:
             _need_drop = _cur_lay[1]
-            _lay_cap_y = min(cap_hi - 110, _cur_lay[2] + _cur_lay[1] + 48)   # caption top TOUCHES the chin
+            _lay_cap_y = min(cap_hi - 110, _cur_lay[2] + _cur_lay[1] - 30)   # caption top TOUCHES the chin (face box bottom sits ~80px below the real chin)
         _first = False
         hk_k = 1.0
         if t < hook_end + 0.45:
@@ -709,7 +709,7 @@ def main(spec_path):
                     _floor = min(cap_hi, CAP_FLOOR)            # never down at the very bottom of the screen
                     for fx0, fy0, fx1, fy1 in _cap_faces:
                         if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
-                            below, above = fy1 + h2 - 4, fy0 - h2 - 10
+                            below, above = fy1 + h2 - 75, fy0 - h2 - 10   # detector box ends ~80px under the chin: this makes the caption TOUCH the chin
                             if below + h2 < _floor:
                                 _cap_target = below
                             elif above - h2 > hook_bottom + 10:
