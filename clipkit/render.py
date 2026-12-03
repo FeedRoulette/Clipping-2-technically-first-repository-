@@ -564,7 +564,7 @@ def main(spec_path):
             top_ = min(b[1] for b in fb0)
             if lk not in _layout:
                 fh_ = max(b[3] - b[1] for b in fb0)
-                f_ = max(0.72, min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # sized on the UNzoomed face: jump-cut punch-ins stay visible
+                f_ = max(float(spec.get("min_fit", 0.72)), min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # webcam close-ups need min_fit ~0.55   # sized on the UNzoomed face: jump-cut punch-ins stay visible
                 if f_ < 0.995:                                  # re-frame wider once, then measure again
                     img = compose_fit(fr, shot, z * f_)
                     fb0 = face_boxes(img) or fb0

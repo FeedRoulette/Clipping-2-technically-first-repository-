@@ -305,3 +305,11 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Ship only the best 2-3 clips of an episode. Explainers (how a strategy works) do not stop the scroll.
 - Research (Dec 2): first 0.5 s needs face + motion + 4-5 word text hook; stakes-escalation hooks retain best; give
   dark/flat footage a colour grade (`grade: [1.12, 8, 0.88, 1.18]`); test ONE opening change at a time.
+
+## Zoom/webcam grid podcasts (First Press, Dec 3)
+- 3-panel Zoom grid: crop the TALKING person's panel into its own source first (ffmpeg crop ~618x800, inset a few px
+  so neighbouring panels don't show), then render from that file.
+- Webcam faces are huge: set `min_fit: 0.55` so the shot pulls back and captions sit under the chin, not on the mouth.
+- Fast talkers with many "like"s: when the cut list is hand-auditioned word by word, set `fix_edges: false` (the
+  fixer can drag removed fillers back in when word timings are loose). Never let two pieces overlap (replays a word).
+- Vary the accent colour per clip (anti "AI spam" look): yellow, green, orange, red, teal, pink, blue, white.
