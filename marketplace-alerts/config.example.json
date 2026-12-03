@@ -9,7 +9,7 @@
   "headless": false,
   "quiet_hours": [1, 7],
 
-  "only_condition_new": true,
+  "only_condition_new": false,
   "days_since_listed": 1,
 
   "exclude_words": [
