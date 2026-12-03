@@ -3,7 +3,7 @@
   fast pace, end on the payoff/reaction. Emotional/explosive moments win. Don't censor violence in films.
 - ZERO clipped words — the user's hardest rule. Every cut: pauses.py (real silence) + probe.py (listen) ;
   rework if any first/last word comes back mangled. Never cut mid-shot: snap to camera cuts (scenedetect).
-- Captions mid-screen (never low). Title near the top. Widescreen sources: "layout": "movie" (whole frame, blurred
+- Captions mid-screen (never low), MODEST size: cap_scale 0.68 default (user: big/thick captions were overpowering). Title near the top. Widescreen sources: "layout": "movie" (whole frame, blurred
   fill, never hard-crop faces). Vertical sources with burned-in captions: full-frame, "captions": false.
 - NO slow-motion replays. No B-roll for films. Sound: impacts/risers for drama; soft for feel-good campaigns.
 - ROTATE the look every batch (YouTube spam/zero-view jail): see "Batch log" at the bottom. Unused so far: neon, comic.

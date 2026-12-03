@@ -26,6 +26,7 @@ HOOK_TOP_Y = 255          # just below TikTok/Shorts top bar
 HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
+CAP_SCALE = 0.68
 THEME = {"accent": None}            # set per spec: {"accent": [r,g,b]} -> brand colour theme
 # LOOKS: change the visual identity batch to batch (same template every upload reads as spam to YouTube).
 # hook: font, per-line (box colour, text colour), corner radius, tilt. captions: font, highlight mode
@@ -244,10 +245,10 @@ def render_caption(ci, toks, active, keywords, bounce):
     key = (ci, active, round(bounce, 2))
     if key in _cc:
         return _cc[key]
-    base = 158
+    base = int(158 * CAP_SCALE)                          # user (Dec 3): captions were too big/thick -> default 0.68
     f0 = font(CAP_FONT, base)
     total = sum(f0.getlength(t) for t in toks) + f0.getlength(" ") * (len(toks) - 1) + 60 * len(toks)
-    size = int(base * min(1.0, 980 / total))
+    size = int(base * min(1.0, (980 * CAP_SCALE + 120) / total))
     f = font(CAP_FONT, size)
     fa = font(CAP_FONT, max(10, int(size * bounce)))
     pal = LOOK["palette"] if LOOK.get("_set") else PALETTE
@@ -262,7 +263,7 @@ def render_caption(ci, toks, active, keywords, bounce):
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     x = 30
-    sw = max(8, int(size * 0.09))
+    sw = max(4, int(size * 0.065))
     for j, (t, w) in enumerate(zip(toks, widths)):
         ff = fa if j == active else f
         cx = x + padx + w / 2
@@ -408,6 +409,8 @@ def main(spec_path):
     if spec.get("logo"):
         spec["logo"]["file"] = res(spec["logo"]["file"])
     THEME["accent"] = spec.get("theme", {}).get("accent")
+    global CAP_SCALE
+    CAP_SCALE = float(spec.get("cap_scale", 0.68))
     global HOOK_FONT, CAP_FONT                           # per-batch look: {"look": "money"} or {"look": {...overrides}}
     lk_ = spec.get("look")
     LOOK.clear(); LOOK.update(LOOKS["classic"])
