@@ -204,3 +204,6 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   blurred fill; no double captions). Wide 4K stage shots: movie layout + `"movie_x": [[from, to, x, zoom], ...]`
   to pin the crop on the speaker / screen.
 - Several files that belong together: concat them into one source first (ffmpeg concat), transcribe that.
+- User feedback Dec 3 (emotional campaign): 20-40 s MAX, open ON the emotional peak (the reveal / "no longer in a
+  shelter" / tears), cut build-up, faster pace. Captions mid-screen, not low: vertical sources full-frame
+  (`captions: false, reframe: false, pullback: false, hook_top: 150`), movie layout `movie_top 440, cap_offset -360`.
