@@ -97,16 +97,21 @@ def parse_card(text: str) -> dict:
     return {"price": price, "title": title, "location": location}
 
 
+def has_word(text: str, word: str) -> bool:
+    """Whole-word match, so 'stand' doesn't hit 'Standard Edition'."""
+    return re.search(r"(?<!\w)" + re.escape(word.lower()) + r"(?!\w)", text) is not None
+
+
 def matches(title: str, search: dict, cfg: dict) -> bool:
     t = title.lower()
     must = [w.lower() for w in search.get("title_must_include_any", [])]
     if must and not any(w in t for w in must):
         return False
-    excludes = [w.lower() for w in cfg.get("exclude_words", []) + search.get("exclude_words", [])]
-    if any(w in t for w in excludes):
+    excludes = cfg.get("exclude_words", []) + search.get("exclude_words", [])
+    if any(has_word(t, w) for w in excludes):
         return False
-    req = [w.lower() for w in cfg.get("require_any_words", [])]
-    if req and not any(w in t for w in req):
+    req = cfg.get("require_any_words", [])
+    if req and not any(has_word(t, w) for w in req):
         return False
     return True
 
