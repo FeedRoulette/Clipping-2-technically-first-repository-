@@ -313,3 +313,12 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Fast talkers with many "like"s: when the cut list is hand-auditioned word by word, set `fix_edges: false` (the
   fixer can drag removed fillers back in when word timings are loose). Never let two pieces overlap (replays a word).
 - Vary the accent colour per clip (anti "AI spam" look): yellow, green, orange, red, teal, pink, blue, white.
+
+## Zoom webcam panels: shrink, never squash (Dec 3, First Press v3)
+- A webcam panel (618x800) is already a close-up: at full 1080 width the face fills the screen and the captions land on the chin.
+- render.py compose_fit now SHRINKS the panel (keeps its aspect ratio) onto a blurred copy of itself when the pull-back wants more
+  than the panel's width. The old code squashed the height instead, which caused the "smushed" jitter.
+- With CAP_GOAL 1080 and min_fit 0.55, the captions sit around 60% of the screen height, under the chin, and never on the face.
+- Short freezes in Zoom sources are lag in the original recording (check the frame diffs in the source before blaming the edit).
+- Cut fixes: when two words are glued together (no silence between "like" and "froze"), end the clip on the word before
+  ("it just didn't work.") rather than keep a chopped fragment.
