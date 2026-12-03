@@ -1,0 +1,82 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c6_last_chance",
+ "out": "out/v6_1000_short.mp4",
+ "segments": [
+  [
+   1520.43,
+   1558.4,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "$1,000 SHORT",
+   "white"
+  ],
+  [
+   "SO HE KEPT BETTING",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "SHORT",
+  "LOSE",
+  "WIN",
+  "NO",
+  "2,000",
+  "1,000"
+ ],
+ "punch": [
+  {
+   "at": 1538.6,
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 1538.6,
+   "id": "788",
+   "vol": 0.6,
+   "align": "peak",
+   "dur": 2.2
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1534.7,
+   "emoji": "scream"
+  },
+  {
+   "at": 1538.8,
+   "emoji": "skull"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1520.43,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

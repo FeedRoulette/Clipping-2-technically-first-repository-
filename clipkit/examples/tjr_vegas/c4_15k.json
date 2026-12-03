@@ -1,0 +1,87 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c4_15k",
+ "out": "out/v4_15k_from_a_car.mp4",
+ "segments": [
+  [
+   1234.38,
+   1241.58,
+   "exact"
+  ],
+  [
+   1256.21,
+   1287.43,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "$15,000 AWAY FROM",
+   "white"
+  ],
+  [
+   "BUYING A FAN A CAR",
+   "red"
+  ]
+ ],
+ "hook_emoji": "eyes",
+ "keywords": [
+  "CHALLENGE",
+  "DONE",
+  "15,000",
+  "CAR",
+  "GOAL",
+  "15K",
+  "BOSS"
+ ],
+ "punch": [
+  {
+   "at": 1260.0,
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 1260.0,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1237.0,
+   "emoji": "eyes"
+  },
+  {
+   "at": 1272.0,
+   "emoji": "party"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1234.38,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c2_clutch",
+ "out": "out/v2_10k_one_hand.mp4",
+ "segments": [
+  [
+   1069.07,
+   1107.98,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "$10,000 ON ONE HAND",
+   "white"
+  ],
+  [
+   "THEN HE DOUBLED IT",
+   "red"
+  ]
+ ],
+ "hook_emoji": "exploding",
+ "keywords": [
+  "10,000",
+  "CLUTCH",
+  "DOUBLE",
+  "10",
+  "LOST",
+  "PROFIT"
+ ],
+ "punch": [
+  {
+   "at": 1079.9,
+   "text": "CLUTCH",
+   "fx": true
+  },
+  {
+   "at": 1097.7,
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 1079.9,
+   "id": "788",
+   "vol": 0.75,
+   "align": "peak",
+   "dur": 2.2
+  },
+  {
+   "at": 1097.7,
+   "id": "788",
+   "vol": 0.6,
+   "align": "peak",
+   "dur": 2.2
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1080.3,
+   "emoji": "fire"
+  },
+  {
+   "at": 1104.5,
+   "emoji": "skull"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1069.07,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

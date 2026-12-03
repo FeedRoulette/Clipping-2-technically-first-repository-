@@ -220,3 +220,4 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
 - User feedback Dec 3 (emotional campaign): 20-40 s MAX, open ON the emotional peak (the reveal / "no longer in a
   shelter" / tears), cut build-up, faster pace. Captions mid-screen, not low: vertical sources full-frame
   (`captions: false, reframe: false, pullback: false, hook_top: 150`), movie layout `movie_top 440, cap_offset -360`.
+- Batch log: TJR 48 Hours in Vegas (Dec 3) = neon, opening 788. Next unused: comic.

@@ -1,0 +1,87 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c5_free_money",
+ "out": "out/v5_nobody_wants_free_500.mp4",
+ "segments": [
+  [
+   617.9,
+   637.55,
+   "exact"
+  ],
+  [
+   647.79,
+   667.6,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE TRIED GIVING AWAY",
+   "white"
+  ],
+  [
+   "FREE $500 IN VEGAS",
+   "red"
+  ]
+ ],
+ "hook_emoji": "flushed",
+ "keywords": [
+  "HUNDRED",
+  "SERIOUS",
+  "500",
+  "FREE",
+  "MONEY",
+  "UNBELIEVABLE"
+ ],
+ "punch": [
+  {
+   "at": 634.2,
+   "text": "$500",
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 634.2,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 621.0,
+   "emoji": "flushed"
+  },
+  {
+   "at": 666.0,
+   "emoji": "rofl"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 617.9,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

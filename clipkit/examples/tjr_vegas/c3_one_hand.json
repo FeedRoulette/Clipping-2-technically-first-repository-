@@ -1,0 +1,91 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c3_one_hand",
+ "out": "out/v3_8k_one_hand_car.mp4",
+ "segments": [
+  [
+   1432.3,
+   1471.05,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "$8,000 ON ONE HAND",
+   "white"
+  ],
+  [
+   "TO BUY A FAN A CAR",
+   "red"
+  ]
+ ],
+ "hook_emoji": "fire",
+ "keywords": [
+  "ONE",
+  "HAND",
+  "8,000",
+  "DONE",
+  "COMPLETED",
+  "FIFTY",
+  "DOUBLED",
+  "MINUTES"
+ ],
+ "punch": [
+  {
+   "at": 1449.3,
+   "text": "DONE",
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 1449.3,
+   "id": "788",
+   "vol": 0.75,
+   "align": "peak",
+   "dur": 2.2
+  },
+  {
+   "at": 1450.6,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1449.5,
+   "emoji": "exploding"
+  },
+  {
+   "at": 1462.0,
+   "emoji": "party"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 1432.3,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "src": "src.mp4",
+ "words": "full_large.words.json",
+ "edit": "raw",
+ "layout": "movie",
+ "look": "neon",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "c1_comeback",
+ "out": "out/v1_down_bad_bet_20k.mp4",
+ "segments": [
+  [
+   941.05,
+   971.84,
+   "exact"
+  ]
+ ],
+ "hook_lines": [
+  [
+   "DOWN BAD IN VEGAS",
+   "white"
+  ],
+  [
+   "SO HE BET $20,000",
+   "red"
+  ]
+ ],
+ "hook_emoji": "scream",
+ "keywords": [
+  "DOWN",
+  "10K",
+  "20K",
+  "BACK",
+  "YES",
+  "GRAND"
+ ],
+ "punch": [
+  {
+   "at": 958.4,
+   "text": "WIN",
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "788",
+   "vol": 0.45,
+   "align": "peak",
+   "dur": 1.6
+  },
+  {
+   "at": 958.4,
+   "id": "788",
+   "vol": 0.75,
+   "align": "peak",
+   "dur": 2.2
+  },
+  {
+   "at": 964.2,
+   "id": "772",
+   "vol": 0.6,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 959.6,
+   "emoji": "exploding"
+  },
+  {
+   "at": 964.2,
+   "emoji": "fire"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 941.05,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}
