@@ -1,0 +1,216 @@
+{
+ "theme": {
+  "accent": [
+   90,
+   200,
+   250
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/ethan_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "e3_china",
+ "words": "/tmp/claude-0/v2/e_china.aligned.json",
+ "edl": [
+  [
+   773.525,
+   776.04
+  ],
+  [
+   782.425,
+   782.985
+  ],
+  [
+   783.415,
+   783.91
+  ],
+  [
+   784.09,
+   785.44
+  ],
+  [
+   789.335,
+   789.755
+  ],
+  [
+   790.715,
+   792.45
+  ],
+  [
+   792.82,
+   795.9
+  ],
+  [
+   796.595,
+   798.27
+  ],
+  [
+   798.27,
+   799.61
+  ],
+  [
+   799.61,
+   800.845
+  ],
+  [
+   807.64,
+   809.18
+  ],
+  [
+   809.25,
+   811.88
+  ],
+  [
+   813.01,
+   816.035
+  ],
+  [
+   816.035,
+   816.71
+  ],
+  [
+   817.335,
+   817.985
+  ],
+  [
+   818.665,
+   819.25
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HIS RULE FOR CHATGPT:",
+   "white"
+  ],
+  [
+   "NO DROPSHIPPERS FROM CHINA",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   773.525,
+   776.04
+  ],
+  [
+   782.425,
+   782.985
+  ],
+  [
+   783.415,
+   783.91
+  ],
+  [
+   784.09,
+   785.44
+  ],
+  [
+   789.335,
+   789.755
+  ],
+  [
+   790.715,
+   792.45
+  ],
+  [
+   792.82,
+   795.9
+  ],
+  [
+   796.595,
+   798.27
+  ],
+  [
+   798.27,
+   799.61
+  ],
+  [
+   799.61,
+   800.845
+  ],
+  [
+   807.64,
+   809.18
+  ],
+  [
+   809.25,
+   811.88
+  ],
+  [
+   813.01,
+   816.035
+  ],
+  [
+   816.035,
+   816.71
+  ],
+  [
+   817.335,
+   817.985
+  ],
+  [
+   818.665,
+   819.25
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out37/ethan_3_make_sure_its_not_a_dropshipper_from_china.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "fix_edges": false,
+ "min_fit": 0.55,
+ "hook_emoji": "joy",
+ "keywords": [
+  "CHATGPT",
+  "DROP",
+  "SHIPPER",
+  "CHINA",
+  "CRAWLS",
+  "LOYALTY",
+  "SHIPPING",
+  "RETURN",
+  "GAMING",
+  "SYSTEM",
+  "BEST"
+ ],
+ "broll": [
+  {
+   "from": 796.7,
+   "to": 798.2,
+   "file": "/tmp/claude-0/v2/stock/18264.mp4",
+   "offset": 1.0,
+   "style": "card"
+  },
+  {
+   "from": 809.3,
+   "to": 810.7,
+   "file": "/tmp/claude-0/v2/stock/46627.mp4",
+   "offset": 1.0,
+   "style": "full"
+  },
+  {
+   "from": 813.1,
+   "to": 814.6,
+   "file": "/tmp/claude-0/v2/stock/4827.mp4",
+   "offset": 1.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": []
+}

@@ -322,3 +322,15 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Short freezes in Zoom sources are lag in the original recording (check the frame diffs in the source before blaming the edit).
 - Cut fixes: when two words are glued together (no silence between "like" and "froze"), end the clip on the word before
   ("it just didn't work.") rather than keep a chopped fragment.
+
+## User feedback Dec 3 (clip 8 redo + new moments)
+- NO ZOOMS. No punch-ins on cuts (jump_zoom is ignored now), no re-framing glides. ONE fixed framing for the whole clip
+  (layout key = whole clip). A podcast guest barely moves; a head tilt in frame is fine. Hard cuts, no 3-frame blends.
+- Everything slightly higher: title HOOK_TOP_Y 180, speaker right under the title, captions TOUCHING the chin (not covering it).
+- Cut words: build every EDL with `wordcut.py SRC words.aligned.json '[[first_word_start,last_word_start],...]'`.
+  It puts each edge at the quietest 5 ms point between the neighbouring words. Then audition, and listen for:
+  a ghost word at the very start (the tail of the previous word: start on a word that follows a real pause instead),
+  and "like, like" (the aligner DROPS fillers, so the words list can hide them: check the audition transcript).
+- Moments: "wide bar, not a loose bar". Scan the WHOLE episode for anything a stranger would stop for: a surprising
+  story with a payoff, a hot take with a number, useful advice people relate to, a big money figure plus a founder's
+  fix. The bar for quality stays the same; still drop anything without stakes for a general viewer.

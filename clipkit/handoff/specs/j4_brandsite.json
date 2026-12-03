@@ -1,0 +1,188 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   149,
+   0
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/jake_M.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "name": "j4_brandsite",
+ "words": "/tmp/claude-0/v2/j_brandsite.aligned.json",
+ "edl": [
+  [
+   1798.685,
+   1799.79
+  ],
+  [
+   1801.85,
+   1804.72
+  ],
+  [
+   1805.905,
+   1812.64
+  ],
+  [
+   1896.475,
+   1899.615
+  ],
+  [
+   1900.265,
+   1903.225
+  ],
+  [
+   1904.815,
+   1907.365
+  ],
+  [
+   1907.905,
+   1909.77
+  ],
+  [
+   1910.36,
+   1911.25
+  ],
+  [
+   1913.035,
+   1913.855
+  ],
+  [
+   1914.595,
+   1915.795
+  ],
+  [
+   1918.935,
+   1919.7
+  ],
+  [
+   1919.885,
+   1922.73
+  ]
+ ],
+ "hook_lines": [
+  [
+   "AI TRASHED THESE BRANDS",
+   "white"
+  ],
+  [
+   "USING THEIR OWN WEBSITE",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1798.685,
+   1799.79
+  ],
+  [
+   1801.85,
+   1804.72
+  ],
+  [
+   1805.905,
+   1812.64
+  ],
+  [
+   1896.475,
+   1899.615
+  ],
+  [
+   1900.265,
+   1903.225
+  ],
+  [
+   1904.815,
+   1907.365
+  ],
+  [
+   1907.905,
+   1909.77
+  ],
+  [
+   1910.36,
+   1911.25
+  ],
+  [
+   1913.035,
+   1913.855
+  ],
+  [
+   1914.595,
+   1915.795
+  ],
+  [
+   1918.935,
+   1919.7
+  ],
+  [
+   1919.885,
+   1922.73
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out37/jake_3_ai_trashed_brands_using_their_own_website.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "fix_edges": false,
+ "min_fit": 0.55,
+ "hook_emoji": "exploding",
+ "keywords": [
+  "CRAZIEST",
+  "OWN",
+  "WEBSITE",
+  "TERRIBLE",
+  "INSURANCE",
+  "WRONG",
+  "COVERED",
+  "FIVE-YEAR-OLD",
+  "INTERNAL",
+  "REAL"
+ ],
+ "broll": [
+  {
+   "from": 1808.7,
+   "to": 1810.3,
+   "file": "/tmp/claude-0/v2/stock/47089.mp4",
+   "offset": 1.0,
+   "style": "full"
+  },
+  {
+   "from": 1897.1,
+   "to": 1898.0,
+   "file": "/tmp/claude-0/v2/stock/41192.mp4",
+   "offset": 1.0,
+   "style": "card"
+  },
+  {
+   "from": 1908.0,
+   "to": 1909.6,
+   "file": "/tmp/claude-0/v2/stock/23524.mp4",
+   "offset": 1.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1921.0,
+   "emoji": "skull"
+  }
+ ]
+}
