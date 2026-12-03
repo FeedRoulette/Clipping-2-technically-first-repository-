@@ -1,0 +1,177 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/willie_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/349.mp3",
+ "name": "w2_rich",
+ "words": "/tmp/claude-0/v2/w_rich.aligned.json",
+ "edl": [
+  [
+   2290.85,
+   2295.47
+  ],
+  [
+   2295.87,
+   2300.55
+  ],
+  [
+   2301.11,
+   2303.03
+  ],
+  [
+   2304.69,
+   2308.25
+  ],
+  [
+   2263.7,
+   2269.5
+  ],
+  [
+   2269.88,
+   2272.18
+  ],
+  [
+   2275.3,
+   2275.66
+  ],
+  [
+   2275.9,
+   2277.64
+  ],
+  [
+   2380.86,
+   2383.32
+  ]
+ ],
+ "hook_lines": [
+  [
+   "THIS VC TELLS FOUNDERS",
+   "white"
+  ],
+  [
+   "NOT TO TAKE HIS MONEY",
+   "black"
+  ]
+ ],
+ "segments": [
+  [
+   2290.85,
+   2295.47
+  ],
+  [
+   2295.87,
+   2300.55
+  ],
+  [
+   2301.11,
+   2303.03
+  ],
+  [
+   2304.69,
+   2308.25
+  ],
+  [
+   2263.7,
+   2269.5
+  ],
+  [
+   2269.88,
+   2272.18
+  ],
+  [
+   2275.3,
+   2275.66
+  ],
+  [
+   2275.9,
+   2277.64
+  ],
+  [
+   2380.86,
+   2383.32
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/willie_2_this_vc_tells_founders_not_to_take_his_money_v2.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  2290.85,
+  2300.55,
+  2301.11
+ ],
+ "hook_emoji": "flushed",
+ "keywords": [
+  "100",
+  "RICHEST",
+  "AMERICA",
+  "$10",
+  "$2",
+  "EBITDA",
+  "RICH",
+  "BOARD",
+  "TECHCRUNCH",
+  "BILLION",
+  "GROUP",
+  "AWESOME",
+  "MONEY",
+  "SPEND"
+ ],
+ "broll": [
+  {
+   "from": 2296.4,
+   "to": 2297.7,
+   "file": "/tmp/claude-0/v2/stock/45703.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 2306.3,
+   "to": 2307.0,
+   "file": "/tmp/claude-0/v2/stock/4813.mp4",
+   "offset": 3.0,
+   "style": "card"
+  },
+  {
+   "from": 2270.9,
+   "to": 2272.15,
+   "file": "/tmp/claude-0/v2/stock/4915.mp4",
+   "offset": 2.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 2294.5,
+   "emoji": "exploding"
+  },
+  {
+   "at": 2277.3,
+   "emoji": "joy"
+  }
+ ],
+ "min_fit": 0.55
+}

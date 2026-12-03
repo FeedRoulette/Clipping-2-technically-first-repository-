@@ -1,0 +1,169 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   145,
+   0
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/jake_M.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "j1_steel",
+ "words": "/tmp/claude-0/v2/j_steel.aligned.json",
+ "edl": [
+  [
+   698.75,
+   700.66
+  ],
+  [
+   700.92,
+   702.49
+  ],
+  [
+   703.17,
+   706.31
+  ],
+  [
+   679.86,
+   682.52
+  ],
+  [
+   682.7,
+   687.81
+  ],
+  [
+   690.15,
+   694.57
+  ],
+  [
+   695.03,
+   698.02
+  ],
+  [
+   706.58,
+   709.78
+  ],
+  [
+   711.02,
+   712.18
+  ]
+ ],
+ "hook_lines": [
+  [
+   "EVERYTHING ONLINE AFTER",
+   "white"
+  ],
+  [
+   "2023 IS SUSPECT",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   698.75,
+   700.66
+  ],
+  [
+   700.92,
+   702.49
+  ],
+  [
+   703.17,
+   706.31
+  ],
+  [
+   679.86,
+   682.52
+  ],
+  [
+   682.7,
+   687.81
+  ],
+  [
+   690.15,
+   694.57
+  ],
+  [
+   695.03,
+   698.02
+  ],
+  [
+   706.58,
+   709.78
+  ],
+  [
+   711.02,
+   712.18
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/jake_1_everything_online_after_2023_is_suspect.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  698.75,
+  700.66,
+  700.92
+ ],
+ "hook_emoji": "eyes",
+ "keywords": [
+  "2023",
+  "SUSPECT",
+  "AI",
+  "STEEL",
+  "ATOMIC",
+  "BOMBS",
+  "PURE",
+  "2022",
+  "HUMAN",
+  "INTERNET",
+  "HARD"
+ ],
+ "broll": [
+  {
+   "from": 683.3,
+   "to": 684.3,
+   "file": "/tmp/claude-0/v2/stock/48288.mp4",
+   "offset": 1.0,
+   "style": "full"
+  },
+  {
+   "from": 695.6,
+   "to": 697.9,
+   "file": "/tmp/claude-0/v2/stock/18288.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 708.1,
+   "to": 709.6,
+   "file": "/tmp/claude-0/v2/stock/46635.mp4",
+   "offset": 2.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 684.0,
+   "emoji": "exploding"
+  }
+ ]
+}

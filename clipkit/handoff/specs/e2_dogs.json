@@ -1,0 +1,227 @@
+{
+ "theme": {
+  "accent": [
+   0,
+   230,
+   118
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/ethan_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "name": "e2_dogs",
+ "words": "/tmp/claude-0/v2/e_dogs.aligned.json",
+ "edl": [
+  [
+   1574.25,
+   1575.23
+  ],
+  [
+   1575.51,
+   1577.6
+  ],
+  [
+   1539.2,
+   1542.38
+  ],
+  [
+   1552.0,
+   1553.53
+  ],
+  [
+   1559.19,
+   1561.31
+  ],
+  [
+   1561.5,
+   1562.47
+  ],
+  [
+   1570.17,
+   1572.67
+  ],
+  [
+   1579.37,
+   1580.93
+  ],
+  [
+   1581.05,
+   1582.89
+  ],
+  [
+   1583.6,
+   1583.7
+  ],
+  [
+   1584.45,
+   1585.97
+  ],
+  [
+   1594.41,
+   1594.75
+  ],
+  [
+   1595.32,
+   1597.82
+  ],
+  [
+   1598.52,
+   1599.8
+  ],
+  [
+   1605.5,
+   1607.02
+  ],
+  [
+   1609.0,
+   1610.0
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HIS AI KNEW HE WAS",
+   "white"
+  ],
+  [
+   "WALKING THE DOGS",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1574.25,
+   1575.23
+  ],
+  [
+   1575.51,
+   1577.6
+  ],
+  [
+   1539.2,
+   1542.38
+  ],
+  [
+   1552.0,
+   1553.53
+  ],
+  [
+   1559.19,
+   1561.31
+  ],
+  [
+   1561.5,
+   1562.47
+  ],
+  [
+   1570.17,
+   1572.67
+  ],
+  [
+   1579.37,
+   1580.93
+  ],
+  [
+   1581.05,
+   1582.89
+  ],
+  [
+   1583.6,
+   1583.7
+  ],
+  [
+   1584.45,
+   1585.97
+  ],
+  [
+   1594.41,
+   1594.75
+  ],
+  [
+   1595.32,
+   1597.82
+  ],
+  [
+   1598.52,
+   1599.8
+  ],
+  [
+   1605.5,
+   1607.02
+  ],
+  [
+   1609.0,
+   1610.0
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/ethan_2_his_ai_knew_he_was_walking_the_dogs_v2.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  1574.25,
+  1539.2
+ ],
+ "hook_emoji": "eyes",
+ "keywords": [
+  "AGENT",
+  "DOGS",
+  "AGAIN",
+  "NIGHT",
+  "FIRE",
+  "TRUCK",
+  "SORRY",
+  "LEASH",
+  "HOLD",
+  "HANDS",
+  "BEST",
+  "UPSELL"
+ ],
+ "broll": [
+  {
+   "from": 1540.9,
+   "to": 1542.36,
+   "file": "/tmp/claude-0/v2/stock/1548.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 1552.35,
+   "to": 1553.5,
+   "file": "/tmp/claude-0/v2/stock/49156.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 1584.45,
+   "to": 1585.95,
+   "file": "/tmp/claude-0/v2/stock/1552.mp4",
+   "offset": 4.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1606.5,
+   "emoji": "exploding"
+  }
+ ],
+ "fix_edges": false,
+ "min_fit": 0.55
+}

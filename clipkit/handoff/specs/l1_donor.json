@@ -1,0 +1,168 @@
+{
+ "theme": {
+  "accent": [
+   0,
+   210,
+   210
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/lauren_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "l1_donor",
+ "words": "/tmp/claude-0/v2/l_donor.aligned.json",
+ "edl": [
+  [
+   1018.33,
+   1021.97
+  ],
+  [
+   1022.85,
+   1025.35
+  ],
+  [
+   1009.74,
+   1014.04
+  ],
+  [
+   1025.47,
+   1030.17
+  ],
+  [
+   1030.27,
+   1032.91
+  ],
+  [
+   1033.31,
+   1034.21
+  ],
+  [
+   1034.61,
+   1038.33
+  ],
+  [
+   1038.62,
+   1039.53
+  ],
+  [
+   1045.67,
+   1052.76
+  ]
+ ],
+ "hook_lines": [
+  [
+   "1 SPERM DONOR.",
+   "white"
+  ],
+  [
+   "HUNDREDS OF SIBLINGS.",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1018.33,
+   1021.97
+  ],
+  [
+   1022.85,
+   1025.35
+  ],
+  [
+   1009.74,
+   1014.04
+  ],
+  [
+   1025.47,
+   1030.17
+  ],
+  [
+   1030.27,
+   1032.91
+  ],
+  [
+   1033.31,
+   1034.21
+  ],
+  [
+   1034.61,
+   1038.33
+  ],
+  [
+   1038.62,
+   1039.53
+  ],
+  [
+   1045.67,
+   1052.76
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/lauren_1_one_donor_hundreds_of_siblings_v2.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  1018.33,
+  1038.33,
+  1038.62
+ ],
+ "hook_emoji": "scream",
+ "keywords": [
+  "HUNDREDS",
+  "SIBLINGS",
+  "PLAIN",
+  "SIGHT",
+  "LIMIT",
+  "FAMILIES",
+  "ECONOMICS",
+  "THREE",
+  "CRAZY"
+ ],
+ "broll": [
+  {
+   "from": 1027.2,
+   "to": 1028.6,
+   "file": "/tmp/claude-0/v2/stock/17497.mp4",
+   "offset": 3.0,
+   "style": "full"
+  },
+  {
+   "from": 1031.2,
+   "to": 1032.9,
+   "file": "/tmp/claude-0/v2/stock/18249.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 1046.6,
+   "to": 1047.5,
+   "file": "/tmp/claude-0/v2/stock/8575.mp4",
+   "offset": 2.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1052.4,
+   "emoji": "exploding"
+  }
+ ],
+ "min_fit": 0.55
+}

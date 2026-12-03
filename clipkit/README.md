@@ -4,17 +4,14 @@ Everything needed to make the same clips again in a brand-new chat: the code, fo
 model, your style rules, and a playbook that tells Claude exactly how to work. 100% free.
 
 ## How to use it in a new chat (pick up exactly where you left off)
-1. Upload `clipkit.zip` in the new chat (or give Claude this GitHub repo).
+1. Upload `clipkit.zip` in the new chat (or point it at this GitHub repo, branch `claude/keen-faraday-ep31cg`).
 2. Paste this message:
 
-> Unzip clipkit.zip. Read ALL of clipkit/PLAYBOOK.md, clipkit/STYLE.md and clipkit/RETENTION_PLAN.md before doing
-> anything - they are my rules and every lesson learned. Run clipkit/setup.sh. Then clip this podcast: <Google Drive
-> link>. Requirements (if any): <Notion link>. Quality over quantity, 0 clips is fine if nothing is good. Follow the
-> playbook exactly: strongest line first, persistent title, captions under the chin, never cover the face, lots of
-> B-roll (never over the hook), no jitter (render at source fps, CALM on), no cut words, no fillers, no dead air,
-> reference-style sound design. Run verify.py on every clip and fix anything it flags before sending me the MP4s.
-
-3. Claude downloads the episode, transcribes it, picks the best moments, renders, verifies and sends the MP4s.
+> Unzip clipkit.zip. FIRST read clipkit/handoff/HANDOFF.md, then all of clipkit/PLAYBOOK.md, clipkit/STYLE.md and
+> clipkit/RETENTION_PLAN.md. They are my rules, every lesson learned, and the exact task we were on. Run
+> clipkit/setup.sh. Then continue the current task in HANDOFF.md: fix everything in my feedback list and re-clip the
+> First Press podcast with better moments. Quality over quantity, no jitter, no cut words, captions toward the middle,
+> never on the face. Verify every clip and send them all together as one batch.
 
 ## What's inside
 - `PLAYBOOK.md` – step-by-step workflow and every lesson learned (read by Claude)

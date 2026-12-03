@@ -1,0 +1,187 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   59,
+   48
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/jake_M.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "j3_prompts",
+ "words": "/tmp/claude-0/v2/j_prompts.aligned.json",
+ "edl": [
+  [
+   1434.44,
+   1437.66
+  ],
+  [
+   1438.2,
+   1439.9
+  ],
+  [
+   1440.38,
+   1442.56
+  ],
+  [
+   1443.2,
+   1447.5
+  ],
+  [
+   1554.56,
+   1558.02
+  ],
+  [
+   1558.64,
+   1559.06
+  ],
+  [
+   1559.62,
+   1560.12
+  ],
+  [
+   1561.88,
+   1563.06
+  ],
+  [
+   1563.76,
+   1566.32
+  ],
+  [
+   1568.1,
+   1570.82
+  ],
+  [
+   1571.34,
+   1577.42
+  ]
+ ],
+ "hook_lines": [
+  [
+   "YOUR CHATGPT PROMPTS",
+   "white"
+  ],
+  [
+   "ARE FOR SALE",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1434.44,
+   1437.66
+  ],
+  [
+   1438.2,
+   1439.9
+  ],
+  [
+   1440.38,
+   1442.56
+  ],
+  [
+   1443.2,
+   1447.5
+  ],
+  [
+   1554.56,
+   1558.02
+  ],
+  [
+   1558.64,
+   1559.06
+  ],
+  [
+   1559.62,
+   1560.12
+  ],
+  [
+   1561.88,
+   1563.06
+  ],
+  [
+   1563.76,
+   1566.32
+  ],
+  [
+   1568.1,
+   1570.82
+  ],
+  [
+   1571.34,
+   1577.42
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/jake_2_your_chatgpt_prompts_are_for_sale_v2.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  1434.44,
+  1568.1,
+  1577.42,
+  1561.88,
+  1443.2
+ ],
+ "hook_emoji": "scream",
+ "keywords": [
+  "VPN",
+  "SECRETLY",
+  "CHATGPT",
+  "MARKETPLACE",
+  "BUY",
+  "PROMPTS",
+  "EXPENSIVE",
+  "SCRAPING",
+  "VIOLATES",
+  "ILLEGAL",
+  "EVERYONE'S"
+ ],
+ "broll": [
+  {
+   "from": 1440.7,
+   "to": 1441.6,
+   "file": "/tmp/claude-0/v2/stock/47321.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 1561.9,
+   "to": 1563.0,
+   "file": "/tmp/claude-0/v2/stock/9757.mp4",
+   "offset": 3.0,
+   "style": "card"
+  },
+  {
+   "from": 1572.4,
+   "to": 1573.4,
+   "file": "/tmp/claude-0/v2/stock/46635.mp4",
+   "offset": 5.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1576.0,
+   "emoji": "police"
+  }
+ ]
+}

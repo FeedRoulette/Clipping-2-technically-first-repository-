@@ -1,0 +1,132 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 36,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "hook_emoji": "flushed",
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/itrust/itrust.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "emoji_pops": [
+  {
+   "at": 2242.8,
+   "emoji": "no"
+  }
+ ],
+ "name": "f2_ceo",
+ "words": "/tmp/claude-0/v2/it_ceo2.aligned.json",
+ "edl": [
+  [
+   1941.52,
+   1942.24
+  ],
+  [
+   1942.86,
+   1946.5
+  ],
+  [
+   2265.62,
+   2268.02
+  ],
+  [
+   2235.28,
+   2238.04
+  ],
+  [
+   2238.45,
+   2244.34
+  ]
+ ],
+ "hook_lines": [
+  [
+   "CRYPTO CEO ADMITS:",
+   "white"
+  ],
+  [
+   "\"I'M ALWAYS WRONG\"",
+   "black"
+  ]
+ ],
+ "keywords": [
+  "WRONG",
+  "EMOTION",
+  "DECISION",
+  "DUMB",
+  "VULNERABLE",
+  "WEAK",
+  "TOP",
+  "BOTTOM",
+  "GUARANTEE"
+ ],
+ "broll": [
+  {
+   "from": 2237.3,
+   "to": 2238.0,
+   "file": "/tmp/claude-0/v2/stock/9607.mp4",
+   "offset": 5.0,
+   "style": "card"
+  },
+  {
+   "from": 2239.0,
+   "to": 2240.4,
+   "file": "/tmp/claude-0/v2/stock/14114.mp4",
+   "offset": 6.0,
+   "style": "full"
+  }
+ ],
+ "segments": [
+  [
+   1941.52,
+   1942.24
+  ],
+  [
+   1942.86,
+   1946.5
+  ],
+  [
+   2265.62,
+   2268.02
+  ],
+  [
+   2235.28,
+   2238.04
+  ],
+  [
+   2238.45,
+   2244.34
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out31/02_crypto_ceo_admits_im_always_wrong.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "lock_edges": [
+  1941.52,
+  1942.86,
+  2265.62,
+  2235.28,
+  2238.04,
+  2238.45,
+  2244.34
+ ],
+ "grade": [
+  1.12,
+  8,
+  0.88,
+  1.18
+ ]
+}

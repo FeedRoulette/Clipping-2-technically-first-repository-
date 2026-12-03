@@ -1,0 +1,126 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 36,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "hook_emoji": "cry",
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/itrust/itrust.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "emoji_pops": [
+  {
+   "at": 2425.75,
+   "emoji": "skull"
+  }
+ ],
+ "name": "f1_wife",
+ "words": "/tmp/claude-0/v2/it_wife.aligned.json",
+ "edl": [
+  [
+   2422.37,
+   2425.74
+  ],
+  [
+   2417.54,
+   2421.9
+  ],
+  [
+   2426.1,
+   2426.74
+  ],
+  [
+   2427.22,
+   2429.22
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE LOST ALL HIS GAINS.",
+   "white"
+  ],
+  [
+   "THEN HAD TO TELL HIS WIFE",
+   "black"
+  ]
+ ],
+ "keywords": [
+  "LOST",
+  "GAINS",
+  "WIFE",
+  "SICK",
+  "ROUND",
+  "TRIPPING",
+  "SELL",
+  "Q"
+ ],
+ "broll": [
+  {
+   "from": 2419.6,
+   "to": 2420.65,
+   "file": "/tmp/claude-0/v2/stock/14114.mp4",
+   "offset": 4.0,
+   "style": "card"
+  },
+  {
+   "from": 2423.3,
+   "to": 2424.12,
+   "file": "/tmp/claude-0/v2/stock/47012.mp4",
+   "offset": 3.0,
+   "style": "full"
+  },
+  {
+   "from": 2421.05,
+   "to": 2421.95,
+   "file": "/tmp/claude-0/v2/stock/4701.mp4",
+   "offset": 6,
+   "style": "card"
+  }
+ ],
+ "segments": [
+  [
+   2422.37,
+   2425.74
+  ],
+  [
+   2417.54,
+   2421.9
+  ],
+  [
+   2426.1,
+   2426.74
+  ],
+  [
+   2427.22,
+   2429.22
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out31/01_he_lost_all_his_gains_then_told_his_wife.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "lock_edges": [
+  2422.37,
+  2425.74,
+  2417.54
+ ],
+ "grade": [
+  1.12,
+  8,
+  0.88,
+  1.18
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   64,
+   129
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/lauren_L.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "l3_needle",
+ "words": "/tmp/claude-0/v2/l_needle.aligned.json",
+ "edl": [
+  [
+   1793.79,
+   1796.69
+  ],
+  [
+   1797.15,
+   1798.89
+  ],
+  [
+   1765.84,
+   1767.18
+  ],
+  [
+   1767.68,
+   1770.32
+  ],
+  [
+   1775.77,
+   1776.45
+  ],
+  [
+   1776.64,
+   1778.13
+  ],
+  [
+   1778.51,
+   1778.99
+  ],
+  [
+   1779.55,
+   1781.21
+  ],
+  [
+   1800.31,
+   1802.21
+  ],
+  [
+   1803.6,
+   1806.02
+  ],
+  [
+   1811.3,
+   1815.04
+  ]
+ ],
+ "hook_lines": [
+  [
+   "SHE GRABBED THE NEEDLE",
+   "white"
+  ],
+  [
+   "FROM HIS HAND",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1793.79,
+   1796.69
+  ],
+  [
+   1797.15,
+   1798.89
+  ],
+  [
+   1765.84,
+   1767.18
+  ],
+  [
+   1767.68,
+   1770.32
+  ],
+  [
+   1775.77,
+   1776.45
+  ],
+  [
+   1776.64,
+   1778.13
+  ],
+  [
+   1778.51,
+   1778.99
+  ],
+  [
+   1779.55,
+   1781.21
+  ],
+  [
+   1800.31,
+   1802.21
+  ],
+  [
+   1803.6,
+   1806.02
+  ],
+  [
+   1811.3,
+   1815.04
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/lauren_2_she_grabbed_the_needle_from_his_hand.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  1793.79
+ ],
+ "hook_emoji": "cry",
+ "keywords": [
+  "GRABBED",
+  "NEEDLE",
+  "SHOVED",
+  "IVF",
+  "INJECTIONS",
+  "NEEDLES",
+  "THREE",
+  "BIGGER",
+  "IDEA",
+  "WIFE",
+  "CHILD"
+ ],
+ "broll": [
+  {
+   "from": 1779.6,
+   "to": 1781.2,
+   "file": "/tmp/claude-0/v2/stock/20835.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 1803.9,
+   "to": 1805.3,
+   "file": "/tmp/claude-0/v2/stock/17393.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 1814.2,
+   "to": 1815.0,
+   "file": "/tmp/claude-0/v2/stock/49974.mp4",
+   "offset": 3.0,
+   "style": "card"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1798.3,
+   "emoji": "flushed"
+  }
+ ]
+}

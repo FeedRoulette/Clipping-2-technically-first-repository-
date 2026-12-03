@@ -1,0 +1,908 @@
+[0:00 0.1-19.7] All right. Welcome back to First Press. I am your host Josh here with Madeline from Press
+[0:19 19.7-26.6] On Ventures and joining us today is Ethan Arpey, the CEO and founder of Scout. Scout
+[0:26 26.6-32.8] is an agentic marketplace and Ethan has over 10 years of experience working in transforming
+[0:32 32.8-38.2] e-commerce. He launched ads on Instagram. He started Instagram shopping. So this is
+[0:38 38.2-44.8] somebody who's been in and around the world of digital and commerce and social for a long time
+[0:45 45.6-53.6] and is now looking at what is coming in this next wave of transformation, spending a lot of time
+[0:53 53.6-57.8] thinking about how people are going to shop in the future. So Ethan, thanks for joining us. Also,
+[0:58 58.4-64.0] Scout is a press on Ventures portfolio company. So Ethan, I think, you know, before we jump
+[1:04 64.0-67.2] into today's show is going to be all about
+[1:07 67.2-69.3] agentic shopping, what's working, what's not,
+[1:09 69.3-71.2] what the future holds,
+[1:11 71.2-72.5] and what people need to understand about it.
+[1:12 72.5-73.6] It'd be great for people to know
+[1:13 73.6-75.6] just a bit more about scouts.
+[1:15 75.6-76.4] Cool, great.
+[1:16 76.4-78.2] Well, Josh, thanks for having me, Madeline.
+[1:18 78.2-79.1] Thanks for having me.
+[1:19 79.1-80.4] I'm really happy to be here
+[1:20 80.4-83.6] and share a bit more and talk about shopping.
+[1:23 83.6-86.5] It's something that I spend almost every waking hour
+[1:26 86.5-88.9] and waking minute thinking about.
+[1:28 88.9-90.7] Yeah, so as Josh said,
+[1:30 90.7-93.7] we are building an agentic marketplace
+[1:33 93.7-98.1] And what that basically means is that you talk to shop.
+[1:38 98.1-100.6] So instead of searching and browsing,
+[1:40 100.6-103.3] you can just have a conversation in natural language.
+[1:43 103.3-106.0] We give you your own personal agent.
+[1:45 106.0-108.8] So that agent knows everything about you.
+[1:48 108.8-111.7] It knows your taste, your style, your vibe,
+[1:51 111.7-115.1] and goes out and finds things for you proactively.
+[1:55 115.1-118.3] We also give you a personal consigner.
+[1:58 118.3-119.5] And because we know everything
+[1:59 119.5-122.5] about what you're looking for and what you've purchased,
+[2:02 122.5-126.5] we can start making recommendations of what things you want to sell.
+[2:06 126.5-128.3] And so when you take those two things together,
+[2:08 128.3-131.9] you get that personal shopping agent and that personal consigner.
+[2:11 131.9-136.4] We then create this agentic marketplace where you have multiple agents
+[2:16 136.4-140.4] interacting with each other to create really cool and interesting experiences.
+[2:20 140.4-144.2] So we think this is the future and how people will shop.
+[2:24 144.2-147.6] And we're really excited to get it in the hands of customers.
+[2:29 149.1-150.2] I love it.
+[2:30 150.2-151.0] It's super exciting.
+[2:31 151.0-155.4] And Ethan, you and I have spoken previously about the different types of consumer shopping
+[2:35 155.4-157.1] experiences that exist.
+[2:37 157.1-161.7] There are, you know, like repeatable essentials that you're buying like paper towels on a,
+[2:41 161.7-162.9] you know, maybe recurring basis.
+[2:42 162.9-167.6] And then there's some, you know, high value goods or there's a need to browse and discover
+[2:47 167.6-169.5] or very specific things you're looking for.
+[2:49 169.5-175.1] So would you mind explaining basically what you think the agentic support and disruption
+[2:55 175.1-181.1] is most likely to enhance between those different types of experiences and feel free to list
+[3:01 181.1-183.0] more if I've forgotten any.
+[3:03 183.0-186.9] And then which ones are also most likely to cultivate consumer trust as well?
+[3:06 186.9-187.9] Totally.
+[3:07 187.9-188.9] Great question.
+[3:08 188.9-191.1] I mean, there's a bunch of ways to think about this.
+[3:11 191.1-194.1] The way we think about it is super simple.
+[3:14 194.1-196.1] There's shopping that's utility-based.
+[3:16 196.1-199.5] And I think Amazon just owns that market, right?
+[3:19 199.5-202.8] That's shopping where you're looking for toilet paper.
+[3:22 202.8-206.4] We probably go through the same amount of toilet paper every week.
+[3:26 206.4-209.7] You can just get that repeat order delivered.
+[3:29 209.7-211.4] You probably know what brands you want.
+[3:31 211.4-214.1] You're not constantly discovering new things.
+[3:34 214.1-216.6] So that's like utility-based shopping.
+[3:36 216.6-222.1] And then the other type of shopping we might call like window shopping or like fun-based
+[3:42 222.1-223.1] shopping.
+[3:43 223.1-226.7] This is the kind of thing like I'm a child of the 90s and so like what I would do
+[3:46 226.7-229.6] in my free time is like go to the mall.
+[3:49 229.6-234.8] like I would have conversations with friends and you know, we'd pop in and out of stores
+[3:54 234.8-238.1] and we'd try things on and my friends would be like, oh, this is like sick, you should
+[3:58 238.1-243.2] get it or they'd be like, no, like absolutely not, like do not get that right. And, and
+[4:03 243.2-248.4] that was this kind of like social fun way of shopping, which I would say like still
+[4:08 248.4-254.8] exists and people still love but like e-commerce has largely just destroyed that type of
+[4:14 254.8-260.1] shopping, right? Malls no longer exist in the same way that they did. And most of e-commerce is
+[4:20 260.1-266.4] built around efficiency and utility. And so what we really want to bring back is making shopping more
+[4:26 266.4-271.6] fun, making shopping more social, bringing that surprise and delight and conversation
+[4:32 272.2-277.8] into the discovery experience. And so that's really what we're focused on. I think trying
+[4:37 277.8-284.2] to compete around utility just doesn't make sense. Amazon is just like absolutely enormous
+[4:44 284.2-289.3] Walmart's really enormous. What you're competing around is price and logistics. And what we really
+[4:49 289.3-295.0] want to compete around is the softer stuff around like fun and discovery. And we think there's a
+[4:54 295.0-300.9] lot of white space there. So interesting. I mean, I think, you know, I totally agree with you.
+[5:01 301.4-305.6] And I think you and I have talked a lot about in the past, like, just how many different
+[5:05 305.6-309.0] types of shopping there are, like I'm a guitarist, when I buy a guitar, that whole
+[5:09 309.0-313.5] model of engaging that whole model of discovery is very different than buying toilet paper.
+[5:14 314.2-316.2] though I do have strong opinions on toilet paper.
+[5:16 316.2-319.4] I mean, you know, it's just, yeah.
+[5:19 319.4-322.8] So, Charmin is deeply overrated, Kotnell only.
+[5:22 322.8-327.0] But I kind of thank you for like a Japanese.
+[5:26 327.0-329.4] This is not a sponsored podcast.
+[5:29 329.4-332.4] Although if Kotnell would like to get in touch
+[5:32 332.4-335.0] and sponsor the segment, I would absolutely be down with that.
+[5:34 335.0-338.6] Like, and there's all sorts of, you know, fun puns
+[5:38 338.6-341.0] I'm sure we could work in that aside.
+[5:40 341.0-350.2] And I think, you know, I totally buy that there's a way to develop this kind of pro-social,
+[5:50 350.2-356.8] dynamic, interactive, you know, agentic experience that you guys are pointed at.
+[5:56 356.8-362.6] My big question for you is, why are you guys, or why is an independent company like Scout,
+[6:02 362.6-367.8] best positioned to do this when, you know, Claude has all of its memory and knows me
+[6:07 367.8-374.1] and knows my preferences and Peccadillo's when open AI is embedding, you know, Walmart checkout
+[6:14 374.1-381.0] and other retailer checkouts in the experience. Like what is what is it that you think is possible
+[6:21 381.0-386.2] and where is the opportunity specifically for you guys based on that? You know, and this is
+[6:26 386.2-389.4] this is the most boring VC question of all time. But ultimately, it's like, you know,
+[6:29 389.4-394.5] it comes down to like, why is it not going to be Apple? Why is it not going to be open AI?
+[6:34 394.5-400.5] and you know whatever and it may also be them but I know I'm super curious to hear your sort of your
+[6:40 400.5-405.4] take on the opportunity space. Yeah I mean the way we see the world is that there's like kind of
+[6:45 405.4-410.5] three buckets of competition you have the labs so like open AI, Claude you could throw like
+[6:50 410.5-418.9] Google Gemini into that you have then more like traditional legacy marketplaces or e-commerce
+[6:58 418.9-425.4] players, it could be an Amazon and eBay, Poshmark, right? And then you have the startups. And I think
+[7:06 426.2-432.7] for the labs, it's been very clear over the last year or so that the enterprise, winning the enterprise
+[7:13 433.3-439.7] is the golden ticket, right? And this kind of gold rush around coding and then everything that
+[7:19 439.7-444.4] comes adjacent to coding, whether it's design or whether it's data science and so on and so
+[7:24 444.4-445.2] and so forth.
+[7:25 445.2-448.3] And so that's clearly where the attention of these companies
+[7:28 448.3-451.1] are, just because the market is so big
+[7:31 451.1-453.2] and they can make so much money so fast.
+[7:33 453.2-455.6] I think consumer and AI, there's this whole thing
+[7:35 455.6-458.4] around variable cost and businesses
+[7:38 458.4-461.9] are much more willing to pay that right now than consumers.
+[7:41 461.9-463.5] So that's where they're focused.
+[7:43 463.5-465.8] If you look at the Amazons of the world
+[7:45 465.8-470.0] or the Walmarts of the world, they really
+[7:49 470.0-473.9] don't have much incentive to create an agent outside
+[7:53 473.9-475.6] of their walled garden.
+[7:55 475.6-479.1] So for Amazon, like the Amazon agent, I think was Rufus,
+[7:59 479.1-480.6] it's been rebranded a few times.
+[8:00 480.6-483.5] Like it's not gonna go and find you a product on eBay.
+[8:03 483.5-486.0] It's not gonna go find you a product on Shopify.
+[8:05 486.0-488.0] Like they're incentivized to keep you
+[8:08 488.0-489.8] within their ecosystem.
+[8:09 489.8-490.8] I also think with Amazon,
+[8:10 490.8-493.2] they make a lot of money through their advertising.
+[8:13 493.2-496.4] And so like they don't want you to buy
+[8:16 496.4-498.9] through an agent that's not their agent
+[8:18 498.9-501.0] because they can't upsell you into other products.
+[8:21 501.0-503.6] So I think there's very little incentive
+[8:23 503.6-508.1] from like an eBay or a Poshmark or an Amazon
+[8:28 508.1-509.4] to get into the space.
+[8:29 509.4-511.8] I do think this is why there's a lot of white space
+[8:31 511.8-512.9] for startups, right?
+[8:32 512.9-515.2] And this is where you're seeing a lot of interesting startups,
+[8:35 515.2-518.5] whether it's like an Alta, which allows you to kind of like
+[8:38 518.5-522.5] try on your wardrobe and make wardrobe recommendations.
+[8:42 522.5-524.4] So I think there's a lot of interesting white space
+[8:44 524.4-526.0] for startups.
+[8:46 526.0-527.8] I had this really interesting experience
+[8:47 527.8-531.4] where I have a friend who works at Google,
+[8:51 531.4-534.1] And we were just kind of talking about what I was working on
+[8:54 534.1-535.0] and shopping.
+[8:55 535.0-538.5] And obviously, Gemini, Google has so much data.
+[8:58 538.5-540.1] And they have Google Shopping.
+[9:00 540.1-543.0] And I was just kind of sharing what we have done with voice.
+[9:03 543.0-545.0] And she was like, oh, we're doing something very similar.
+[9:05 545.0-548.4] And so I gave her a demo and said, hey,
+[9:08 548.4-552.4] I'm looking for a pair of white Sambas
+[9:12 552.4-555.9] with a gum rubber sole shoe and size eight women's.
+[9:15 555.9-558.8] And our product pulled it up immediately.
+[9:18 558.8-560.9] And then we started testing out in Gemini.
+[9:20 560.9-564.6] And I hit the first microphone and asked the question.
+[9:24 564.6-567.4] She's like, oh no, that's actually not the experience.
+[9:27 567.4-568.7] You have to hit this other microphone,
+[9:28 568.7-570.2] which was like somewhere else,
+[9:30 570.2-571.4] because the product is like so,
+[9:31 571.4-572.9] they basically like shipped their org chart, right?
+[9:32 572.9-574.4] And the product is so complex.
+[9:34 574.4-575.9] And then I clicked the second microphone
+[9:35 575.9-578.5] and got into this more immersive experience
+[9:38 578.5-581.9] and asked the exact same question I had asked out
+[9:41 581.9-584.2] and it just didn't work, it froze.
+[9:44 584.2-586.5] And to me that was just like a perfect encapsulation
+[9:46 586.5-588.2] of like a startup of three people
+[9:48 588.2-590.3] can actually go head to head with this business
+[9:50 590.3-592.8] as, I don't know, 200,000 people.
+[9:52 592.8-596.1] And they're vertically integrated across the models
+[9:56 596.1-598.0] to the consumer app.
+[9:58 598.0-601.4] And I just think we're just so much better positioned.
+[10:01 601.4-603.1] So that was a very long-winded answer.
+[10:03 603.1-605.8] No, I mean, it's super interesting, too.
+[10:05 605.8-608.5] And it's like, look, I think McKinsey said
+[10:08 608.5-612.0] it was going to be, agentic shopping was a $3 to $5
+[10:12 612.0-615.0] trillion global market by 2030.
+[10:15 615.0-616.8] That number's so big that I don't really even know
+[10:16 616.8-617.2] to do this.
+[10:17 617.2-619.5] Yeah, it's like the size of like bigger than the GDP.
+[10:19 619.5-621.0] All right, cool.
+[10:21 621.0-622.8] It's going to be big.
+[10:22 622.8-627.4] And then if you look at the stats around AI referred
+[10:27 627.4-629.1] traffic, they're equally dumb.
+[10:29 629.1-634.1] It's like Adobe was like, there's a 1,300% increase
+[10:34 634.1-637.3] in AI driven traffic since 2024.
+[10:37 637.3-641.4] It's like, yeah, everybody's using AI to find stuff.
+[10:41 641.4-644.6] And still only what is it like 2% to 5% of Americans
+[10:44 644.6-648.5] have a paid LLM or AI subscription.
+[10:48 648.5-651.4] So the growth headwinds are obviously
+[10:51 651.4-652.9] heading in the right direction.
+[10:52 652.9-660.5] And only 2% or some very small percent of actual consuming,
+[11:00 660.5-662.9] or I think it's 1 and 1 half percent of e-commerce
+[11:02 662.9-665.2] is actually transacting through the platform.
+[11:05 665.2-667.8] So to your point, there's this massive opportunity
+[11:07 667.8-670.3] that everybody seems bullish around.
+[11:10 670.3-674.0] There's massive growth in the discovery phase
+[11:14 674.0-677.7] using this stuff, particularly as Google search quality
+[11:17 677.7-679.2] has just plummeted.
+[11:20 680.6-683.5] And then the agentic conversion experience
+[11:23 683.5-686.6] has been slow to follow.
+[11:26 686.6-688.9] I'm curious why you think that is?
+[11:28 688.9-691.5] Is it just all of the things that you're saying,
+[11:31 691.5-694.1] competing initiatives, innovators dilemma,
+[11:34 694.1-695.7] the people best positioned to do it
+[11:35 695.7-697.5] or not inclined to do it?
+[11:37 697.5-699.4] Is it a trust issue?
+[11:39 699.4-702.5] Like what, or are the pipes just not there?
+[11:42 702.5-705.0] Like I'm curious how you think about that.
+[11:44 705.0-707.0] Yeah, I mean, so when we think about agentic shopping,
+[11:46 707.0-712.2] we think about it as like the consumer journey and I'm sorry to get like really kind of like
+[11:52 712.2-716.4] Mark. Let's do it. We love that here. Give it give it give us the whole thing. Yeah. So like if
+[11:56 716.4-720.2] you think like look I play soccer and like I say I'm interested in getting a pair of soccer shoes
+[12:00 720.2-725.2] like I start in discovery and I like oh like you know what is it that I'm like looking for? I'm
+[12:05 725.2-728.7] looking for a pair of shoes like what are the brands and so I kind of start like at this
+[12:08 728.7-732.3] lovely layer of discovery and then at some point I start like narrowing down and I get
+[12:12 732.3-733.6] into consideration, right?
+[12:13 733.6-736.1] And I'm like, oh, I'm looking just between like,
+[12:16 736.1-738.8] these four different pairs of Nike shoes, right?
+[12:18 738.8-740.6] And then when I go to purchase,
+[12:20 740.6-743.0] I then start doing comparison shopping
+[12:23 743.0-744.9] where I'm like, okay, can I get this cheaper?
+[12:24 744.9-747.9] Like maybe I have a loyalty program and I get points.
+[12:27 747.9-749.0] Do they have free shipping?
+[12:29 749.0-750.8] Like what's the return policy, right?
+[12:30 750.8-754.9] Like, and so like, you can think of like
+[12:34 754.9-758.1] the full shopping experience as this funnel.
+[12:38 758.1-760.5] And then like, what is the role of agents
+[12:40 760.5-763.1] like at every step of the funnel.
+[12:43 763.1-766.4] And I would say like today, like a discovery,
+[12:46 766.4-767.3] it is quite good.
+[12:47 767.3-768.9] And this is kind of what you were saying, right?
+[12:48 768.9-770.7] It's like you can have these conversations
+[12:50 770.7-773.5] and get like good recommendations.
+[12:53 773.5-774.8] I think like when I use chat GBT
+[12:54 774.8-776.6] to get product recommendations though,
+[12:56 776.6-778.4] and it sends me a link out somewhere,
+[12:58 778.4-782.4] like now when I ask chat GBT for a product recommendation,
+[13:02 782.4-784.0] I will say and make sure it's like
+[13:04 784.0-786.3] not a drop shipper from China, right?
+[13:06 786.3-790.4] Like and the reason is because like,
+[13:10 790.4-792.9] when it goes and crawls the internet,
+[13:12 792.9-796.5] it doesn't necessarily have a good way of evaluating
+[13:16 796.5-799.1] things like the loyalty program, things like the shipping
+[13:19 799.1-801.7] policy, things like the return policy.
+[13:21 801.7-805.6] And so it kind of comes, it's a bit of a black box,
+[13:25 805.6-807.4] but it'll just make a recommendation to me.
+[13:27 807.4-809.2] And more often than not, it's these people
+[13:29 809.2-811.5] that are gaming the system and have figured out
+[13:31 811.5-814.5] how to do answer engine optimization that
+[13:34 814.5-817.3] end up appearing versus the product that's necessarily
+[13:37 817.3-819.5] best for me.
+[13:39 819.5-834.5] And so what I think like, I think where you're seeing the breakdown of agents happening is going from like discovering consideration into purchase that to me is like a really hard problem for a bunch of different reasons. I mean, you mentioned the pipes.
+[13:54 834.5-838.9] You just have all of these proprietary data sets, right?
+[13:58 838.9-842.0] Everything's hyper fragmented.
+[14:01 842.0-845.2] So to me, this is actually an amazing place for an agent,
+[14:05 845.2-846.1] right?
+[14:06 846.1-848.0] You could build a trust agent that's able to read terms
+[14:07 848.0-850.9] of service, that's able to look at trust pilot reviews,
+[14:10 850.9-852.7] that's able to go to like your Instagram,
+[14:12 852.7-854.3] that like the business's Instagram account
+[14:14 854.3-856.5] and see when the last post was, right?
+[14:16 856.5-859.2] Like, and like build up a trust profile in real time
+[14:19 859.2-862.6] before deciding whether or not to like recommend
+[14:22 862.6-864.4] that company or that product.
+[14:24 864.4-866.9] But these are also just like very deep vertical experiences
+[14:26 866.9-869.5] that I think large model like, you know,
+[14:29 869.5-872.3] a horizontal company like won't go into.
+[14:33 873.2-876.1] So, yeah, that's part of the reason why I think you're seeing
+[14:36 876.1-878.1] like at the top of the funnel,
+[14:38 878.1-880.8] you're seeing a lot of kind of good stuff,
+[14:40 880.8-882.9] but to actually make a full end-to-end agent
+[14:42 882.9-885.2] that can go from discovery into purchase,
+[14:45 885.2-887.5] it's just like much harder.
+[14:47 887.5-889.4] Yeah, and I think that kind of like bleeds
+[14:49 889.4-891.9] into my next question was really around like,
+[14:51 891.9-893.4] what are you building your model around?
+[14:53 893.4-896.1] I mean, obviously it'd be really easy to optimize on price,
+[14:56 896.1-898.4] but beyond that, I mean, there's certain products
+[14:58 898.4-900.6] that'd be willing to pay more for for better quality
+[15:00 900.6-902.3] or I'm looking for something very specific.
+[15:02 902.3-905.1] So I guess like the age old question here
+[15:05 905.1-907.9] is how do you learn a customer's taste?
+[15:07 907.9-910.0] And are you just using purchase history,
+[15:10 910.0-911.7] which obviously could be limited
+[15:11 911.7-916.0] unless you had access to existing data fields elsewhere.
+[15:16 916.0-918.7] And what other signals are you using
+[15:18 918.7-921.1] to capture what people are looking for?
+[15:21 921.1-924.2] Yeah, so one of the reasons why we're actually using voice
+[15:24 924.2-928.1] is just because it's so rich in terms of what you can say.
+[15:28 928.1-931.8] So for example, if you go to Amazon,
+[15:31 931.8-933.9] you're looking for a blue dress.
+[15:33 933.9-935.6] You type in blue dress.
+[15:35 935.6-938.3] But if you come to Scout, you actually have a conversation
+[15:38 938.3-941.9] and you say, hey, it's May and prom's coming up
+[15:41 941.9-943.4] and blue is my favorite color
+[15:43 943.4-944.8] and I'm looking for a dress.
+[15:44 944.8-948.1] I like these kinds of fabrics.
+[15:48 948.1-949.9] You just have this long conversation
+[15:49 949.9-952.4] and you can share all sorts of details and nuances
+[15:52 952.4-955.0] and like, you know, this is kind of like the look
+[15:55 955.0-956.4] I'm going for.
+[15:56 956.4-959.5] And then there can be a set of like follow up conversations.
+[15:59 959.5-961.3] So you can kind of think of it as like a friend
+[16:01 961.3-963.4] or a personal shopper that can then like tease out
+[16:03 963.4-966.7] additional information, which can then give you
+[16:06 966.7-968.9] like a much better search result.
+[16:08 968.9-972.0] So like that's one of the main reasons why we're
+[16:12 972.0-973.1] investing in voice.
+[16:13 973.1-976.0] It's just like so much, it's so much richer.
+[16:15 976.0-979.1] But yeah, we spend a lot of time thinking about
+[16:19 979.1-982.0] profile building and how do we get context.
+[16:22 982.0-985.1] And if you look at like how AI companies
+[16:25 985.1-987.1] like that serve the enterprise do this,
+[16:27 987.1-991.1] it's like connect your Gmail, connect your Slack, right?
+[16:31 991.1-992.4] Connect your calendar.
+[16:32 992.4-994.8] And then we're going to be this like hub of all of your data
+[16:34 994.8-996.7] and be able to make recommendations.
+[16:37 997.8-1001.4] We think on the consumer side, that's just kind of weird,
+[16:41 1001.4-1002.2] right?
+[16:42 1002.2-1005.2] Like if you have an assistant, like, yeah, it makes sense.
+[16:45 1005.2-1007.7] Like a lot of these VCs will have like, you know,
+[16:47 1007.7-1008.8] executive assistants.
+[16:48 1008.8-1012.0] And so they give calendar access to their executive assistant.
+[16:51 1012.0-1013.7] And that mental model makes sense.
+[16:53 1013.7-1016.1] But if you're just a normal everyday person who has never
+[16:56 1016.1-1020.0] had an executive assistant, it doesn't make sense
+[17:00 1020.0-1022.0] to hand over your calendar, your email.
+[17:02 1022.0-1023.5] That's just weird.
+[17:03 1023.5-1026.2] And so we've been thinking of it more as a friend.
+[17:06 1026.2-1029.1] And so it's like, how does a friend get to know you
+[17:09 1029.1-1030.4] and using that mental model?
+[17:10 1030.4-1032.9] Well, maybe you share TikToks with them,
+[17:12 1032.9-1035.5] or maybe you share Reels with them.
+[17:15 1035.5-1040.1] And what's like, or maybe you share like a Spotify playlist
+[17:20 1040.1-1042.6] with that make you slowly kind of like build up trust.
+[17:22 1042.6-1045.2] And humans are very good, right?
+[17:25 1045.2-1047.9] Like Josh, you got the guitar in the background.
+[17:27 1047.9-1049.5] Like I'm sure if I looked at your playlist,
+[17:29 1049.5-1052.6] I could like infer all of these things about you, right?
+[17:32 1052.6-1057.1] Based on your playlist, some of them might not be correct.
+[17:37 1057.1-1060.1] But like in the past, like having that signal
+[17:40 1060.1-1062.9] wouldn't be like, or wouldn't be super helpful
+[17:42 1062.9-1066.1] because you didn't have a human intelligence to analyze it.
+[17:46 1066.1-1070.2] But now with LLMs, if someone shares a reel
+[17:50 1070.2-1074.4] or a screenshot from their phone with us,
+[17:54 1074.4-1077.5] we can process that and start teasing at your vibe.
+[17:57 1077.5-1080.7] And so I look at all of our, look at the lighting.
+[18:00 1080.7-1082.5] Who would it be to identify the lighting,
+[18:02 1082.5-1084.1] the prints and what those prints are,
+[18:04 1084.1-1086.9] your guitar, your expressive machine.
+[18:06 1086.9-1089.0] We could start to build a whole profile
+[18:08 1089.0-1092.1] of who you are, literally from the single image.
+[18:12 1092.1-1095.0] And so we're trying to think about like,
+[18:14 1095.0-1097.6] this is like how a friend would behave with you.
+[18:17 1097.6-1099.1] Like they'd kind of like look at your clothing
+[18:19 1099.1-1101.1] and start to be like, you know, are they like,
+[18:21 1101.1-1102.4] what's their style, right?
+[18:22 1102.4-1106.9] And so that's how we're thinking about building a profile.
+[18:26 1106.9-1108.2] And from that data,
+[18:28 1108.2-1110.4] we can then do better personalization,
+[18:30 1110.4-1112.2] better search results.
+[18:32 1112.2-1113.6] And then where we wanna go
+[18:33 1113.6-1115.1] is just be much more predictive, right?
+[18:35 1115.1-1118.4] And this is like, it's to say like, hey, you know,
+[18:38 1118.4-1119.9] this is like this expressive machine,
+[18:39 1119.9-1121.9] you like you're critically like into drinking coffee,
+[18:41 1121.9-1125.2] like here are these like really like beautiful Guatemalan
+[18:45 1125.2-1128.3] beans from this finca and Tegua that are a light roast
+[18:48 1128.3-1130.2] that you might enjoy based on these things.
+[18:50 1130.2-1132.3] Like so to start like predicting your needs
+[18:52 1132.3-1134.1] based on your vibe and style.
+[18:54 1134.1-1135.7] Yeah, that's super cool.
+[18:55 1135.7-1137.5] And it's like the voice first thing, first of all,
+[18:57 1137.5-1141.5] it's like I get becoming voice pilled, you know,
+[19:01 1141.5-1144.5] in AI is just like such a transcendent
+[19:04 1144.5-1145.7] and amazing experience.
+[19:05 1145.7-1148.9] And it's like so hard to describe to people who aren't there.
+[19:08 1148.9-1151.4] You're just like, no, you just shout at your computer now.
+[19:11 1151.4-1154.1] And he just like does things better.
+[19:14 1154.1-1155.7] And it's just all about what you said,
+[19:15 1155.7-1158.5] even which is like it's excellence in parsing
+[19:18 1158.5-1162.3] unstructured data and all of the different,
+[19:22 1162.3-1164.9] the richness that's sort of intrinsic to that mode
+[19:24 1164.9-1171.0] of communication provides a lot of data
+[19:30 1171.0-1173.7] to drive recommendations or whatever it is that you
+[19:33 1173.7-1174.7] want to do.
+[19:34 1174.7-1176.7] I think my question for you is kind of two part.
+[19:36 1176.7-1179.6] The first is that's like a modality shift, right?
+[19:39 1179.6-1182.2] And everything that we're talking about here is a mode shift.
+[19:42 1182.2-1184.4] And as we know, the older you get,
+[19:44 1184.4-1188.3] the less inclined you typically are to mode shift.
+[19:48 1188.3-1190.0] And I know that you guys have thought deeply
+[19:50 1190.0-1194.5] about Gen Z and Gen Alpha as kind of like your target market
+[19:54 1194.5-1197.5] or like a place where this kind of disruption
+[19:57 1197.5-1200.1] is most likely to take hold.
+[20:00 1200.1-1203.7] I assume that the voice first piece and just the brand
+[20:03 1203.7-1205.9] and everything that you guys are leaning into
+[20:05 1205.9-1208.5] is like tied to your bullishness as that cohort
+[20:08 1208.5-1211.1] being more likely to transform more quickly.
+[20:11 1211.1-1212.5] Would love to just hear like,
+[20:12 1212.5-1213.9] am I, is that true?
+[20:13 1213.9-1215.1] Which, you know, you're nodding,
+[20:15 1215.1-1216.7] but you know, it'd be great to hear.
+[20:16 1216.7-1219.3] And be like, what have you found in serving
+[20:19 1219.3-1221.2] this sort of cohort nascently
+[20:21 1221.2-1223.2] that might be surprising or unexpected to somebody
+[20:23 1223.2-1225.6] who's like not living day to day
+[20:25 1225.6-1227.7] in sort of this transformational space?
+[20:27 1227.7-1229.3] Oh yeah, so this is like 100% true.
+[20:29 1229.3-1230.7] And it's like the old adage of like
+[20:30 1230.7-1232.3] teaching old dogs, new tricks.
+[20:32 1232.3-1234.5] Like if you're building in any type of like
+[20:34 1234.5-1237.0] consumer experience, like you're gonna,
+[20:37 1237.0-1240.7] you're gonna wanna go after like weight teens, right?
+[20:41 1241.7-1243.4] Like I spent a ton of time,
+[20:43 1243.4-1244.7] Swatia is my co-founder as well,
+[20:44 1244.7-1246.9] spent a ton of time working on the Reels team
+[20:46 1246.9-1248.9] and I worked on shopping and like,
+[20:48 1248.9-1252.4] we were just like obsessed with this demo, right?
+[20:52 1252.4-1257.4] Because they share, they're open-minded, right?
+[20:57 1257.6-1259.8] They have their buyers.
+[20:59 1259.8-1261.1] What's that?
+[21:01 1261.1-1261.9] They're open-minded,
+[21:01 1261.9-1264.2] but they're just very heavily influenced.
+[21:04 1264.2-1266.1] Yeah, and they're heavily influenced by their friends,
+[21:06 1266.1-1267.7] So they're much more mimetic.
+[21:07 1267.7-1271.1] Whereas like, I don't know, if I think of like,
+[21:11 1271.1-1274.6] people who are in their 30s and 40s,
+[21:14 1274.6-1276.2] like when was the last time you shared an app?
+[21:16 1276.2-1279.6] Like we grew up, do you remember like when Uber
+[21:19 1279.6-1282.5] would do these like promos where it's like,
+[21:22 1282.5-1285.2] give get incentives like at $10 when you give $10.
+[21:25 1285.2-1287.4] And like, like all of Facebook was just like,
+[21:27 1287.4-1289.6] everybody sharing their promo codes.
+[21:29 1289.6-1291.8] Like Facebook has like changed the algorithm
+[21:31 1291.8-1293.7] because it got so bad, right?
+[21:33 1293.7-1295.8] And so I think we're just totally burned out
+[21:35 1295.8-1297.7] on the idea of sharing things.
+[21:37 1297.7-1300.3] It's just like, do we really want to do that?
+[21:40 1300.3-1301.7] But teens aren't, right?
+[21:41 1301.7-1303.0] That's how they form connection.
+[21:43 1303.0-1306.4] And so that's one of the main reasons
+[21:46 1306.4-1309.2] why we're going after this target audience.
+[21:49 1309.2-1311.3] Like things like 17, 18, 19, 20, right?
+[21:52 1312.7-1317.6] And then think about customer lifetime value.
+[21:57 1317.6-1319.0] If you acquire them,
+[21:59 1319.0-1322.8] you potentially have a much richer life span
+[22:02 1322.8-1324.0] for the customer.
+[22:03 1324.0-1329.2] And then look like we're seeing just things where you have
+[22:09 1329.2-1331.4] this loneliness epidemic.
+[22:11 1331.4-1335.0] And people are kind of using Scout as a friend.
+[22:15 1335.0-1337.6] We were trying to think of what is the right metaphor for what
+[22:17 1337.6-1339.2] it is that we've built.
+[22:19 1339.2-1342.3] And we talked about is it an agent or an assistant?
+[22:22 1342.3-1346.8] And increasingly, our belief is that it's a shopping friend
+[22:26 1346.8-1347.7] who's there with you.
+[22:27 1347.7-1350.6] And we're seeing a lot of conversations
+[22:30 1350.6-1354.9] that are like shopping adjacent, right?
+[22:34 1354.9-1358.1] That then become shopping conversations.
+[22:38 1358.1-1362.4] And so these are just people who are much more open
+[22:42 1362.4-1363.8] to try new experiences.
+[22:43 1363.8-1366.7] And they're just like not locked in.
+[22:46 1366.7-1371.0] Like I have 10 credit cards that are like in Amazon.
+[22:50 1371.0-1372.1] It has like every single credit card
+[22:52 1372.1-1373.7] that I ever have inputted, you know?
+[22:53 1373.7-1375.2] And like it just goes down the credit cards
+[22:55 1375.2-1376.5] if one like fails, right?
+[22:56 1376.5-1378.8] Cause like I'm just like locked in, you know?
+[22:58 1378.8-1381.0] and I have Prime, God, I would never get rid of it.
+[23:01 1381.0-1382.3] But like, you know, these kids,
+[23:02 1382.3-1385.3] they don't have Prime, right?
+[23:05 1385.3-1386.5] And they're looking for new things.
+[23:06 1386.5-1390.4] And so that's like, yeah, if you're building a consumer,
+[23:10 1390.4-1394.2] like you have to be focused on that demo.
+[23:14 1394.2-1395.0] Definitely.
+[23:15 1395.0-1398.4] And then I think a bit about that,
+[23:18 1398.4-1401.1] like basically how do you cultivate trust?
+[23:21 1401.1-1403.9] So certainly like the recommendations portion,
+[23:23 1403.9-1407.4] I think people are getting more and more comfortable with.
+[23:27 1407.4-1411.6] people are asking AI all types of personal questions,
+[23:31 1411.6-1412.9] they're looking for their advice.
+[23:32 1412.9-1414.9] I think we've like crossed that threshold
+[23:34 1414.9-1417.3] across humanity in every age.
+[23:37 1417.3-1419.1] We trusted to give us good advice.
+[23:39 1419.1-1421.0] How do you cross the like,
+[23:41 1421.0-1423.6] I trust you now to like,
+[23:43 1423.6-1426.9] spend my money the way I want you to spend it threshold.
+[23:46 1426.9-1428.2] And like, I guess,
+[23:48 1428.2-1431.7] how do you kind of maintain independence
+[23:51 1431.7-1433.1] and build trust there?
+[23:53 1433.1-1436.0] And I guess,
+[23:55 1436.0-1438.1] make sure people have like a good shopping experience,
+[23:58 1438.1-1441.0] holistically, not just on the recommendations piece.
+[24:00 1441.0-1442.6] Yeah, so this is something interesting
+[24:02 1442.6-1445.9] where I see like a lot of the discourse on X,
+[24:05 1445.9-1448.7] which tends to be driven like heavily by like VCs.
+[24:08 1448.7-1451.8] Usually like shopping is something that's like,
+[24:11 1451.8-1453.1] they think of like shopping as like
+[24:13 1453.1-1455.3] that efficiency utility shopping,
+[24:15 1455.3-1457.5] but instead of shopping for like toilet paper
+[24:17 1457.5-1459.6] and paper towels, it's like Rolex watches, right?
+[24:19 1459.6-1462.0] Like they just, they just want the item.
+[24:22 1462.0-1464.7] Like they don't wanna go through the like,
+[24:24 1464.7-1467.5] the discovery process and the consideration process.
+[24:27 1467.5-1471.2] But a lot of people actually think that's fun and interesting.
+[24:31 1471.2-1473.2] And they're willing to just take their credit card
+[24:33 1473.2-1475.8] and like YOLO, let the agent do whatever
+[24:35 1475.8-1477.4] with the credit card.
+[24:37 1477.4-1480.1] Most people don't want to do that, right?
+[24:41 1481.5-1483.3] Maybe because they don't have as much money,
+[24:43 1483.3-1486.5] maybe they just want to be involved more in the process.
+[24:46 1486.5-1490.6] Maybe they just enjoy the process a little bit more too.
+[24:50 1490.6-1493.3] And so we're not of the belief
+[24:53 1493.3-1497.5] that most people will just let their agent go and buy anything for them with their credit
+[24:57 1497.5-1504.1] card. We just don't think that will happen except for a few small edge cases. We're really
+[25:04 1504.1-1510.0] building around, your agent needs to be checking in with you and sharing things. You're looking
+[25:09 1510.0-1514.1] for a sweater. We're going to show you 10 or 15 sweaters that we think you will like.
+[25:14 1514.1-1517.5] We're just not going to pick that one and just buy it for you. You should actually
+[25:17 1517.5-1521.1] be empowered to pull the trigger when it comes to actually making purchases. Of
+[25:21 1521.1-1527.1] Of course, if you don't want to and you want us to do all of the stuff, like we will do that for you, but like our expectation is like that's not the case.
+[25:27 1527.1-1543.1] And look, trust is like it's built over time. And I think like having these like magical moments in the app really helped build trust. So I had this like one experience where I will be testing the product when I walk the dogs late at night.
+[25:43 1543.1-1544.7] I mean, that's like very unique about voice
+[25:44 1544.7-1547.5] is that like you just overshare, right?
+[25:47 1547.5-1551.5] Like I treat that, I treat like it's like my friend.
+[25:51 1551.5-1554.1] And so there was a fire truck going by
+[25:54 1554.1-1557.9] and like, you know, the voice kind of got confused
+[25:57 1557.9-1559.1] about what was going on, it was really loud.
+[25:59 1559.1-1560.1] And I apologized and said,
+[26:00 1560.1-1561.3] I'm sorry I'm walking the dogs
+[26:01 1561.3-1562.9] and like a fire truck went by.
+[26:02 1562.9-1565.8] And so that like went into like memory.
+[26:05 1565.8-1568.1] And so the next time that I opened the app,
+[26:08 1568.1-1569.5] like the next time when I want to open that,
+[26:09 1569.5-1574.5] Like it was the same time a day later, my agent said,
+[26:14 1574.9-1578.2] hey, like are you walking the dogs again?
+[26:18 1578.2-1580.5] And it's like, you know what you might wanna do
+[26:20 1580.5-1582.1] if you wanna like continue this conversation,
+[26:22 1582.1-1586.2] I can buy you a leash that you don't have to hold.
+[26:26 1586.2-1587.2] It's one of those leashes that,
+[26:27 1587.2-1588.6] have you seen these leashes like for dogs
+[26:28 1588.6-1589.6] that go around to the waist?
+[26:29 1589.6-1591.1] Like I'm just, yeah.
+[26:31 1591.1-1593.7] Yeah, so it recommended this product to me
+[26:33 1593.7-1596.5] and it was like, hey, you can keep talking to me,
+[26:36 1596.5-1598.5] I can buy this thing for you.
+[26:38 1598.5-1600.7] and then you'll be hands free.
+[26:40 1600.7-1602.4] And I was like, to me that was like this like,
+[26:42 1602.4-1607.2] holy shit moment of like, this is the best upsell
+[26:47 1607.2-1610.0] like I've, you know, I've ever had
+[26:50 1610.0-1611.7] because it's like trying to encourage me
+[26:51 1611.7-1612.8] to use the product more,
+[26:52 1612.8-1615.4] but also like solving this problem that I have.
+[26:55 1615.4-1618.3] So there's like that kind of stuff where like,
+[26:58 1618.3-1620.4] our goal is to like get more of those moments.
+[27:00 1620.4-1621.8] And like that could only have happened
+[27:01 1621.8-1625.0] because I told it that I was like walking the dogs
+[27:04 1625.0-1626.2] and it was this fire truck, right?
+[27:06 1626.2-1629.9] So, so yeah, context does matter and sharing does matter.
+[27:09 1629.9-1632.2] And like being able to like play those things back to you
+[27:12 1632.2-1635.1] really matters and that really builds trust as well.
+[27:15 1635.1-1636.2] Yeah. That's awesome.
+[27:16 1636.2-1637.3] Oh, sorry, go ahead.
+[27:17 1637.3-1639.8] Oh, okay. I was gonna say, I was gonna say,
+[27:21 1641.8-1643.1] I'll go for it.
+[27:23 1643.1-1645.3] First of all, I ever used that kind of leash with my dog.
+[27:25 1645.3-1646.5] I wouldn't be cut in half
+[27:26 1646.5-1649.2] because he would just pull my torso off of my legs.
+[27:31 1651.0-1653.1] But it's interesting, right?
+[27:33 1653.1-1655.6] It's like the thing that we haven't talked about yet
+[27:35 1655.6-1657.1] is your commercialization model.
+[27:37 1657.1-1659.3] And this really starts to bring that up for me
+[27:39 1659.3-1663.2] because you're talking about this warm, fuzzy,
+[27:43 1663.2-1666.2] intimate relationship.
+[27:46 1666.2-1668.6] And then it's like, but you're a business
+[27:48 1668.6-1669.9] and who's paying you?
+[27:49 1669.9-1670.8] Am I paying you?
+[27:50 1670.8-1673.0] Is this like a subscription fee?
+[27:53 1673.0-1675.3] Are you collecting money on purchases?
+[27:55 1675.3-1678.0] Is that gonna incline you towards
+[27:58 1678.0-1681.1] higher affiliate fee type partners?
+[28:01 1681.1-1684.7] Are brands paying to have their stuff promoted?
+[28:04 1684.7-1686.3] in every choice, you know, again,
+[28:06 1686.3-1688.2] I'm sure you've thought about any and all of these models
+[28:08 1688.2-1690.5] and these models can change over time, you know,
+[28:10 1690.5-1692.6] it's trust takes a long time to build,
+[28:12 1692.6-1694.6] very easy to destroy, you know?
+[28:14 1694.6-1696.4] So how are you thinking about that?
+[28:16 1696.4-1698.1] It just, it was like, as you were talking,
+[28:18 1698.1-1700.6] I was like, man, this sounds like a great nonprofit.
+[28:20 1700.6-1702.3] You know, how do you make money?
+[28:22 1702.3-1706.5] You know, we met at a nonprofit many years ago.
+[28:26 1706.5-1708.4] But yeah, how do you make this something
+[28:28 1708.4-1710.2] that is transparently for profit,
+[28:30 1710.2-1713.5] but also, you know, a pro social trust space?
+[28:33 1713.5-1715.6] Yeah, look for us like the number one priority
+[28:35 1715.6-1716.9] is just growth, right?
+[28:36 1716.9-1719.5] And we think like this is the kind of product
+[28:39 1719.5-1722.3] where like once you get to a large enough user base
+[28:42 1722.3-1725.0] you can monetize in a ton of different ways,
+[28:44 1725.0-1728.4] whether it's subscription, whether it's affiliate fees,
+[28:48 1728.4-1730.8] whether it's ads, right?
+[28:50 1730.8-1734.0] Like either showing ads and fees or allowing like,
+[28:54 1734.0-1736.1] you know, you to boost a post say you're selling
+[28:56 1736.1-1738.0] like a pair of shoes that you wanna get rid of.
+[28:58 1738.0-1740.6] So I think there's like a ton of different like ways
+[29:00 1740.6-1742.0] to monetize.
+[29:02 1742.0-1746.7] I think for us, trust to your thing is paramount.
+[29:06 1746.7-1751.1] And in the future, what we think will happen is that,
+[29:11 1751.1-1754.2] today you talk about brand loyalty, right?
+[29:15 1755.6-1760.0] And at a brand loyalty came kind of creator,
+[29:20 1760.0-1762.5] or influencer loyalty, where you would trust someone's
+[29:22 1762.5-1764.5] like taste and then look to them.
+[29:24 1764.5-1766.1] And then of course you realize that those people
+[29:26 1766.1-1767.7] actually were just like hawking products
+[29:27 1767.7-1769.7] that they were paid to be, like branded content,
+[29:29 1769.7-1771.9] like affiliate deals and stuff like that.
+[29:31 1771.9-1774.9] I think for us, we think like in the future,
+[29:34 1774.9-1779.9] your, like we think trust will come from your agent.
+[29:40 1780.5-1784.8] Like you will trust your agent as like your agent of record
+[29:44 1784.8-1788.3] to find like it's the thing that's like purely incentivized
+[29:48 1788.3-1790.3] off of like helping you.
+[29:50 1790.3-1795.1] And so like we've actually built a tool called de-influence
+[29:55 1795.1-1796.9] which is literally to like talk you out
+[29:56 1796.9-1800.8] of buying certain things based on like if
+[30:01 1801.9-1808.2] we like it's like not right for you based on all the things that like you've told us right and so
+[30:08 1808.2-1814.6] we we think trust that's like how important we think trust is and so the best way like till
+[30:14 1814.6-1819.0] line incentives is like hands down and a subscription business right there's obviously
+[30:18 1819.0-1823.7] like challenges with that but that's that's like a bridge we're gonna like we're gonna cross a
+[30:23 1823.7-1830.3] little bit later but yeah if you look at like any major kind of like re like e-commerce retail
+[30:30 1830.3-1833.8] platform, there's like a bunch of different monetization tactics that they use.
+[30:35 1835.2-1839.6] Got it. Yeah, my wife would love to have that de-influenced spot running against my guitar
+[30:39 1839.6-1845.0] purchases. I can tell you that right now. And I would love to do the same thing for her gardening.
+[30:44 1845.0-1851.1] It's like, if another giant bag of soil appears in our yard, it's like to grow one tomato.
+[30:51 1851.1-1853.3] You know, anyway, sorry, Madal, please go ahead.
+[30:53 1853.3-1856.8] No, I was gonna say no, I'm just glad you're thinking about this. I think the big fear
+[30:56 1856.8-1862.4] here is that these models start working for the brands themselves and less for the consumer
+[31:02 1862.4-1867.1] and that could also build further mistrust if that starts to happen. So I'm glad you're
+[31:07 1867.1-1873.2] thinking about monetization and other forms and factors and ways that were apparent about
+[31:13 1873.2-1877.6] what's happening to the consumer. Just curious to build on that though, what do you think
+[31:17 1877.6-1883.2] if you were a brand you would do to set yourselves up to be more discoverable in these
+[31:23 1883.2-1888.0] agent, engine recommendation algorithm. It was like, what would you be doing to
+[31:29 1889.5-1894.3] better your inventory, make yourself more relevant, maybe even adjust like pricing profile,
+[31:34 1894.3-1898.7] like what you align with, whatever it may be to just win in this new era?
+[31:39 1899.4-1903.7] Yeah, I mean, it still feels like it's the wild west, right? Like, I think you recently saw that
+[31:43 1903.7-1909.9] like the number of citations from Reddit just like dropped off a cliff from open AI right
+[31:49 1909.9-1910.9] right from TreadGPT.
+[31:50 1910.9-1912.5] And so there was this period of time
+[31:52 1912.5-1915.7] where it's like being like Reddit communities
+[31:55 1915.7-1917.6] and like post authentic content.
+[31:57 1917.6-1918.9] And it'll just get picked up.
+[31:58 1918.9-1922.0] And you'd see these videos on Instagram,
+[32:02 1922.0-1925.7] where people like, I posted this comment in a subreddit.
+[32:05 1925.7-1929.3] And now I'm getting like $100,000 of purchases a day
+[32:09 1929.3-1930.6] based off of this rotation.
+[32:10 1930.6-1931.6] You're like, really?
+[32:11 1931.6-1933.8] I don't know.
+[32:13 1933.8-1936.7] So I think the truth is it's just changing so much
+[32:16 1936.7-1937.5] and so fast.
+[32:17 1937.5-1940.4] And so I don't necessarily have any like great answers
+[32:20 1940.4-1944.7] other than like, you know, what you have as a business
+[32:24 1944.7-1949.3] and as like a e-commerce retailer is your data.
+[32:29 1949.3-1950.9] And that's like the one thing that you possess
+[32:30 1950.9-1952.2] that like other people don't possess,
+[32:32 1952.2-1954.3] whether it's like your inventory levels
+[32:34 1954.3-1956.0] or your skew information, right?
+[32:36 1956.0-1959.9] And all the stuff around like, you know,
+[32:39 1959.9-1963.0] like shipping times and return policies
+[32:43 1963.0-1964.2] and all that kind of stuff.
+[32:44 1964.2-1968.3] And I think like making that really like machine readable
+[32:48 1968.3-1970.5] feels like it's gonna be super important.
+[32:50 1970.5-1972.5] I mean, obviously if you're like a much bigger player
+[32:52 1972.5-1975.1] like an Amazon, like you have these like larger
+[32:55 1975.1-1977.3] strategic questions around like,
+[32:58 1978.4-1981.4] what if more discoverability shifts from like Google
+[33:01 1981.4-1984.2] and Facebook and goes into chat GBT
+[33:04 1984.2-1987.0] and you're not willing to give up a lot of your data
+[33:07 1987.0-1989.5] because you know, you want to own the customer
+[33:09 1989.5-1990.2] like that kind of stuff.
+[33:10 1990.2-1993.1] Like there's like much harder strategic questions
+[33:13 1993.1-1995.5] But I think if you're like a smaller brand or like a DTC brand
+[33:15 1995.5-1997.5] that's doing 10 million or 20 million a year,
+[33:17 1997.5-2000.5] like just make your day to public as much as possible
+[33:20 2000.5-2005.5] and like try to just like keep up with all the trends
+[33:25 2005.5-2008.0] because it's kind of changing on like a,
+[33:27 2008.0-2009.4] like almost like a daily basis.
+[33:29 2009.4-2012.8] And so it's like just being like really experimental.
+[33:32 2012.8-2014.2] Yeah, super interesting.
+[33:34 2014.2-2017.4] I mean, there's like the whole Amazon perplexity lawsuit
+[33:37 2017.4-2020.1] that was ruled one way and reversed about like also
+[33:40 2020.1-2023.3] what is legal to access and not as an agent?
+[33:43 2023.3-2026.8] Is it perplexity accessing Amazon or is it the user?
+[33:46 2026.8-2029.2] So it's the legal landscape too,
+[33:49 2029.2-2033.1] is an Amazon has plenty of money to defend their turf.
+[33:54 2034.7-2037.2] All of the anti-scraping stuff.
+[33:57 2037.2-2040.3] Totally, I mean, it's gonna be the state of play.
+[34:00 2040.3-2041.3] And I think the state of play
+[34:01 2041.3-2043.8] favors companies like yours in that way,
+[34:03 2043.8-2046.4] in that you're able to be kind of reactive
+[34:06 2046.4-2050.1] and responsive quickly to these sort of changing mechanics
+[34:10 2050.1-2053.0] and less concerned with preserving whatever the status quo is
+[34:13 2053.0-2054.9] because the opportunity cost is functionally zero.
+[34:14 2054.9-2056.6] So it's very interesting.
+[34:18 2058.7-2061.2] Yeah, and I would say, okay, so we've covered a lot
+[34:21 2061.2-2062.3] of ground here.
+[34:23 2063.5-2066.7] I'd love for us to transition into a prediction sort
+[34:26 2066.7-2070.5] of zone now that we've got you with us.
+[34:30 2070.5-2073.9] So okay, one of the things like I always love to ask
+[34:33 2073.9-2076.7] people who know more about something than I do is,
+[34:36 2076.7-2079.8] there's common wisdom here in sort of
+[34:39 2079.8-2083.9] the agentic commerce space as there is in every market.
+[34:43 2083.9-2085.4] Where do you cut against the grain?
+[34:45 2085.4-2088.0] Like where are you bearish on something
+[34:47 2088.0-2089.5] where you feel like everybody's bullish
+[34:49 2089.5-2092.2] or where is it that you think people are missing
+[34:52 2092.2-2095.3] kind of how the future is likely to unfold
+[34:55 2095.3-2097.5] whether it's like two, three, five years out?
+[34:59 2099.0-2101.6] Yeah, I think with consumers,
+[35:01 2101.6-2103.8] like there's talk of like,
+[35:03 2103.8-2106.7] is there gonna be like a one agent that rules them all?
+[35:06 2106.7-2109.3] Like is there basically gonna be like one horizontal agent
+[35:09 2109.3-2113.7] can do all of the things or are there going to be like lots of different vertical agents?
+[35:15 2115.3-2121.7] And our bet is that there's going to be a lot of different vertical agents for one of the reasons
+[35:21 2121.7-2125.3] that we talked about, which is that like each individual vertical, whether it's like shopping
+[35:25 2125.3-2130.9] or personal finance or like you can kind of go like vertical by vertical, like there's just
+[35:30 2130.9-2137.7] like really complex use case and nuances that require like a lot of product thinking. And I
+[35:37 2137.7-2142.0] I think right now, like the model for like the horizontal agents is to just like make
+[35:41 2142.0-2145.6] these agents like super unbounded and like let them do anything, give them access to
+[35:45 2145.6-2149.2] your computer and just the browser and like all of your passwords, right?
+[35:49 2149.2-2154.5] And like, and just like, figure stuff out and like, and it can, right?
+[35:54 2154.5-2155.5] So sick.
+[35:55 2155.5-2157.9] It's like pretty sick what it can do.
+[35:57 2157.9-2162.8] It's like very, so you get these incredible like demos of like, wow, like this is what
+[36:02 2162.8-2169.0] the future holds. But then like when you realize that like it made a purchase on your behalf,
+[36:09 2169.0-2176.1] but it was from a drop shipper in China who actually isn't reliable. And now you have
+[36:16 2176.1-2182.9] to do a charge back, like, it's just, it's just messy, right. And so, yeah, our bet is
+[36:22 2182.9-2188.6] that like, there's not going to be like a single agent to rule them all. Whether like
+[36:28 2188.6-2192.0] It's like an instinct, which was just like super buzzy,
+[36:32 2192.0-2193.3] or whether it's like, you know,
+[36:33 2193.3-2195.2] Claude Code or Chai GPT.
+[36:35 2195.2-2197.1] I mean, I think there will be horizontal agents
+[36:37 2197.1-2198.4] in a role for them.
+[36:38 2198.4-2199.7] But if you want to go like really,
+[36:39 2199.7-2201.4] have like a really awesome experience
+[36:41 2201.4-2204.3] in a specific vertical, like you need someone
+[36:44 2204.3-2206.8] who's like deeply thinking about that vertical.
+[36:46 2206.8-2207.6] Yeah.
+[36:47 2207.6-2208.5] Madeline, what about you?
+[36:48 2208.5-2211.1] What's your, what's your against the grain prediction?
+[36:51 2211.1-2212.0] I'm curious.
+[36:51 2212.0-2213.7] Yeah. I don't know how against the grain it is.
+[36:53 2213.7-2214.8] I just think it's so interesting
+[36:54 2214.8-2218.1] in like the traditional e-commerce world.
+[36:58 2218.1-2220.5] We're using keywords, we're using sorts,
+[37:00 2220.5-2222.8] we're using filters, and then we're just spending
+[37:02 2222.8-2225.8] like a lot of time looking at stuff.
+[37:05 2225.8-2228.4] And some of it is fun, like don't get me wrong,
+[37:08 2228.4-2231.7] sometimes it's fun to just look at a catalog.
+[37:11 2231.7-2234.4] Sometimes though it is like we're scrolling pages
+[37:14 2234.4-2237.6] and pages and pages, and there's certainly a way
+[37:17 2237.6-2238.8] to like, if you're, you know,
+[37:18 2238.8-2241.0] obviously have more specific intent
+[37:21 2241.0-2243.6] to get what you're looking for faster.
+[37:23 2243.6-2246.6] So I just think that like this agentic world
+[37:26 2246.6-2252.9] may bifurcate our shopping experiences even further than utility versus fun.
+[37:32 2252.9-2257.8] It may be like there is still fun and browsing catalogs and window shopping and
+[37:39 2259.0-2265.4] IRL versus on the internet or being and there is this agentic world where I want a specific
+[37:45 2265.4-2271.6] thing. I've been influenced by XYZ influencer or friend or whatever it may be and my agent can
+[37:51 2271.6-2276.4] just help me get there faster without spending hours and hours. So my hope is that
+[37:56 2276.6-2279.9] we're just spending less time browsing aimlessly
+[37:59 2279.9-2282.6] on the internet and more time being efficient,
+[38:02 2282.6-2287.6] which I think all signs point to us moving in that direction.
+[38:07 2288.0-2292.2] But I don't see us totally killing this discovery,
+[38:12 2292.2-2293.4] walkabout things.
+[38:13 2293.4-2296.7] I think people do just enjoy being inspired.
+[38:16 2296.7-2299.2] There is still this artist culture in shopping
+[38:19 2299.2-2302.9] that I don't think will happen even when we have agents
+[38:22 2302.9-2305.3] and it's just a matter of finding the right use cases
+[38:25 2305.3-2307.1] for the right solution.
+[38:27 2308.0-2310.4] And I think it'll become like clear and clear
+[38:30 2310.4-2315.4] where agents win and where just walking around town wins.
+[38:35 2315.4-2318.0] Just right now it's not so clear.
+[38:38 2318.0-2319.0] Yeah, it's interesting.
+[38:39 2319.0-2321.2] Like the thing that was so deep for me
+[38:41 2321.2-2323.3] is I remember I threw an event in like 2011
+[38:43 2323.3-2325.2] called like social commerce summit,
+[38:45 2325.2-2326.2] which Ethan, I wish-
+[38:46 2326.2-2327.0] Did you really?
+[38:47 2327.0-2327.9] Look at you.
+[38:47 2327.9-2328.7] Hell yeah.
+[38:48 2328.7-2329.6] This is out here, you know,
+[38:49 2329.6-2331.3] talking about commerce and social together.
+[38:51 2331.3-2332.2] And everybody's like, yeah,
+[38:52 2332.2-2334.7] people are gonna be like buying off Instagram tomorrow.
+[38:54 2334.7-2340.2] And it was just like, it took so much longer than that for like me to default to,
+[39:00 2340.3-2344.3] I see it like now when some random object arrives in my house, like my wife has
+[39:04 2344.5-2345.9] golden retriever pajamas.
+[39:05 2345.9-2347.9] And I'm like, that's an Instagram purchase.
+[39:07 2347.9-2351.5] Like I know you saw an ad, you clicked checkout, you bought it.
+[39:11 2351.6-2353.9] Like it's just, I just know that that's what that is.
+[39:14 2354.2-2358.7] And so many things had to happen, most of which I'm sure Ethan, you built,
+[39:19 2359.5-2360.8] you know, to go for one.
+[39:20 2360.8-2369.2] Yeah, the vision of like social media is here and is cool and is being used in this extremely explosive way and is
+[39:29 2369.5-2373.6] redefining how interaction works and then also commerce and then they come together
+[39:33 2373.8-2379.4] It's like it's all the stuff we talked about. It's like the pipes the shopping experience the checkout the discovery whatever
+[39:39 2379.4-2383.3] And I think my big thing and even I'm curious for your sense of this, you know
+[39:44 2384.7-2390.8] Obviously Madeline you too. I think it's gonna take longer than people think and I think
+[39:50 2390.8-2409.8] the paradigm of how it feels is going to be the thing that is the thing that still feels mysterious to me, you know, for all the reasons that you said, Ethan, which is like, it'll enumerate like some products, but then I'm like still doing that evaluation of its recommendations and I'm like, you know, checking the shipping
+[40:09 2409.8-2413.3] mechanics and like do I, you know, so there's like all that validation piece and then I
+[40:13 2413.3-2416.8] still have to fucking pull out my credit card and like, you know, or my Google wallet or
+[40:16 2416.8-2421.0] whatever, you know, and so it's like, I think we're like, but I do believe that it's going
+[40:21 2421.0-2424.1] to get there and what I love about what you guys are doing, I'm not just trying to,
+[40:24 2424.1-2427.8] you know, you know, blow smoke here. But it's like, I think you're really starting
+[40:27 2427.8-2433.3] with that problem. It feels like of like, what is the experience going to be when
+[40:33 2433.3-2437.7] it all coheres, you know, and kind of looking for the opportunity to build that
+[40:37 2437.7-2442.5] relationship with the consumer versus like thinking about the individual mechanical parts
+[40:42 2442.5-2446.4] and trying to like micro optimize them, which is like, you know, not that you're not thinking
+[40:46 2446.4-2451.3] about that, but it's just it's interesting. Totally. And I think this is like, maybe this
+[40:51 2451.3-2456.7] is where the world today is different than the world, like the kind of web 2.0 revolution,
+[40:56 2456.7-2460.9] which is like the idea, when you obviously had like exponential growth happening around
+[41:00 2460.9-2465.5] like Facebook and the virality of how like it started in college campuses and then like
+[41:05 2465.5-2467.5] very quickly like took over the whole world.
+[41:09 2469.6-2472.1] I think like the technology itself
+[41:12 2472.1-2474.0] that wasn't the viral factor,
+[41:14 2474.0-2476.3] it was more like the kind of social aspect on top of it,
+[41:16 2476.3-2478.9] where here I think you're starting to see like
+[41:18 2478.9-2481.4] the kind of exponential growth
+[41:21 2481.4-2485.0] in terms of just the technological capabilities.
+[41:25 2485.0-2490.0] And so it's like, you know, a year ago, you know,
+[41:30 2490.5-2493.8] like my team, like we were using cursor and like
+[41:33 2493.8-2495.6] and some of these like coding tools.
+[41:35 2495.6-2498.5] And like, I was like early on those,
+[41:38 2498.5-2500.8] I was just, it was painful, man.
+[41:40 2500.8-2502.8] Like, you know, I don't know if you guys were on these things,
+[41:42 2502.8-2504.7] but like, it's like, oh, I just like wiped out
+[41:44 2504.7-2506.7] your whole database because like, cool, like,
+[41:46 2506.7-2507.9] I don't know, I just did it.
+[41:47 2507.9-2508.8] You're like, what?
+[41:48 2508.8-2511.8] Just like, and now it's like,
+[41:51 2511.8-2514.8] we're basically letting these agents like run like,
+[41:54 2514.8-2518.8] like buck wild over like, you know,
+[41:58 2518.8-2522.1] the like system of record and code bases and like,
+[42:02 2522.1-2526.5] And so nobody I think could have even predicted that like two years.
+[42:06 2526.5-2529.1] I mean, obviously some people predicted it because like they made a lot of money,
+[42:09 2529.1-2531.6] but like most people were just like,
+[42:11 2531.6-2535.2] it's just hard to understand like an exponential curve, right?
+[42:15 2535.2-2541.4] And like where we are on that curve and like what things are going to feel like in six months.
+[42:21 2541.4-2544.6] And so what we've done is we've just said like, okay,
+[42:24 2544.6-2547.6] look, we're just going to live on like the bleeding edge of this stuff.
+[42:27 2547.6-2552.0] And it's going to be really painful and it's going to mean our product like doesn't work that well.
+[42:31 2552.0-2554.0] until the next model hits.
+[42:33 2554.0-2555.1] And then all of a sudden,
+[42:35 2555.1-2557.2] like you're gonna see this like crazy,
+[42:37 2557.2-2560.4] you know, spike in terms of like the quality of things.
+[42:40 2560.4-2562.8] And so, yeah, it's hard to predict the future
+[42:42 2562.8-2565.5] of like where we're gonna be in like six to 12 months
+[42:45 2565.5-2567.4] or like when like fully agented commerce
+[42:47 2567.4-2569.7] is gonna like, you know, actually exist.
+[42:49 2569.7-2572.7] Is it like a 2030 thing or like, is it sooner?
+[42:52 2572.7-2574.8] It's just hard to know, but I do think we are
+[42:54 2574.8-2576.1] on this like exponential curve
+[42:56 2576.1-2577.6] and it's unclear where we are on that curve.
+[42:57 2577.6-2580.4] And so it's very hard to say like,
+[43:00 2580.4-2582.0] you know, is this a five year timeline,
+[43:02 2582.0-2584.6] 10 year timeline or is it like actually like 12 months?
+[43:04 2584.6-2587.4] So like things are just gonna be like wildly different.
+[43:08 2588.5-2589.8] Totally.
+[43:09 2589.8-2592.5] And I think we saw that even like in the shift of
+[43:12 2592.5-2594.3] to your point like retail to e-commerce,
+[43:14 2594.3-2596.3] it went from I go to a store,
+[43:16 2596.3-2598.0] I trust this is the best price,
+[43:18 2598.0-2600.4] I buy the thing to like then e-commerce
+[43:20 2600.4-2602.0] where I got to compare things myself.
+[43:22 2602.0-2604.7] And it was painful when we used keywords and filters
+[43:24 2604.7-2607.9] and sort by, we had to whittle through ads
+[43:27 2607.9-2608.8] to get to the thing.
+[43:28 2608.8-2610.5] And it was like, it's a lot of work,
+[43:30 2610.5-2612.8] but it was still like better.
+[43:32 2612.8-2614.7] And I think this is kind of the next foray
+[43:34 2614.7-2617.0] of surfacing things.
+[43:37 2617.0-2620.1] And it's just gonna feel to your point like weird
+[43:40 2620.1-2622.1] until it all of a sudden has this like full moment
+[43:42 2622.1-2623.8] of being supremely helpful and better
+[43:43 2623.8-2626.0] than anything you could achieve on your own
+[43:45 2626.0-2628.9] and takes a fraction of the time.
+[43:48 2628.9-2631.0] And ultimately drives more conversion
+[43:50 2631.0-2633.2] for the brands themselves and for Scout.
+[43:53 2633.2-2637.8] So it ends up being like a win for growth in general.
+[43:57 2637.8-2642.1] totally. Yeah. Alright, Ethan. Well, look, this was extremely
+[44:02 2642.1-2644.8] informative for me. And I'm assuming for the people listening.
+[44:05 2645.4-2651.4] If I want to get started with a genetic shopping, where do I find
+[44:11 2651.4-2656.3] scout and you know, what's the best way for me to jump in?
+[44:16 2656.6-2660.8] Yeah, if you go to shop on scout.com, you can join our
+[44:20 2660.8-2665.2] waitlist. You can also just DM me on either Instagram or
+[44:25 2665.2-2669.7] X and I will get you off the wait list.
+[44:29 2669.7-2671.9] If you're like, you're really nice to me.
+[44:31 2671.9-2672.8] Totally.
+[44:32 2672.8-2675.3] Well, thanks for joining us today.
+[44:35 2675.3-2676.8] It was awesome having you.
+[44:36 2676.8-2680.4] And we'll be in touch soon.
+[44:40 2680.4-2680.9] All right?
+[44:40 2680.9-2681.6] Sounds good.
+[44:41 2681.6-2682.7] Thank you, Ethan.
+[44:42 2682.7-2683.1] Thanks, guys.
+[44:43 2683.1-2683.5] Thank you.
+[44:43 2683.5-2685.5] Thanks for having me.

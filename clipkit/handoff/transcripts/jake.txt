@@ -1,0 +1,875 @@
+[0:00 0.0-5.1] All right, everybody, welcome to First Press, a press on ventures podcast.
+[0:05 5.1-8.7] I am particularly excited about this one.
+[0:08 8.7-12.8] Joining us today is Jake Makler, founder and CEO of Beacon.
+[0:13 13.8-18.4] I think probably one of the most notable trends in the whole world of consumer and AI.
+[0:19 19.3-23.5] This year is people using AI to find and buy products.
+[0:23 23.5-27.8] Just yesterday, Jake, I was telling you, I used Fable 5.1 Max
+[0:27 27.8-31.4] to find the correct pool basketball hoop.
+[0:31 31.4-34.4] I don't know if that's overkill, but it is exciting.
+[0:36 36.3-39.7] And, you know, he was some quick stats here.
+[0:39 39.7-43.7] You know, apparently Adobe is telling us that 1,324%
+[0:43 43.7-48.7] there's been a 1,324% increase in AI referred traffic
+[0:48 48.9-52.0] to US retail sites, you know,
+[0:52 52.0-55.0] since it began tracking it in October 2024.
+[0:54 55.0-57.9] So just a marginal uptick.
+[0:57 57.9-62.9] And I'm curious, like, walk me through how you think somebody,
+[1:03 63.2-65.2] you know, what happens when somebody shops
+[1:05 65.2-66.0] for something today?
+[1:06 66.0-67.5] Where is the journey starting?
+[1:07 67.5-70.5] And like, this is no longer a Google-driven world.
+[1:10 70.5-71.9] So, you know, what does it look like
+[1:11 71.9-73.1] from where you're sitting?
+[1:13 73.1-75.4] Yeah, I'm just gonna start with my recurring role here
+[1:15 75.4-76.9] as fact checker.
+[1:16 76.9-80.6] So the 13, 24%, let's talk about the denominator
+[1:20 80.6-81.5] on that one.
+[1:21 81.5-83.6] You can go from a really, really little number
+[1:23 83.6-86.7] a really little number and see thousands of percent increase and call it a day.
+[1:27 88.0-94.5] You know, one thing that's crazy to me about AI is like, it's this super intelligent entity
+[1:34 94.5-100.2] that's out there solving these like novel math equations and curing cancer. But how it searches
+[1:40 100.2-105.4] the internet is actually one of the most primitive parts of it, one of the most important and
+[1:45 105.4-112.4] most primitive parts of it. And so despite you using as many almonds as you did using this
+[1:52 112.4-115.5] this amazing cutting edge model that was just released.
+[1:55 115.5-118.8] All that thing did was went and searched an index
+[1:58 118.8-121.9] that looks a lot like Google, looked at the top results,
+[2:01 121.9-123.8] went to those pages, read the pages,
+[2:03 123.8-126.2] gonna grab some content from them and gave you an answer.
+[2:06 126.2-128.0] And in a way that's very similar
+[2:08 128.0-129.5] to how humans search the internet
+[2:09 129.5-132.2] just at a, I think a slightly different scale.
+[2:12 132.2-133.9] And in many ways, actually has limitations
+[2:13 133.9-134.7] relative to humans,
+[2:14 134.7-137.2] because it can't natively read the images
+[2:17 137.2-139.0] or see any kind of moving content on the page.
+[2:19 139.0-141.7] And so one of the things that's crazy
+[2:21 141.7-148.7] the most adopted use case for AI, which involves internet use, is actually one of the least sophisticated to them.
+[2:28 148.7-159.7] Interesting. So what you're saying is using Fable, I'm actually, I'm underpowering my search, relative to just doing it myself.
+[2:39 159.7-165.7] You used Brave, actually, in the background, which is a browser that Claude uses for searching the internet.
+[2:45 165.7-168.7] open AI uses Bing because Bing is still around.
+[2:48 168.7-170.4] I learned that through this process
+[2:50 170.4-172.7] and Gemini obviously uses the Google index,
+[2:52 172.7-175.3] but they're all just using search
+[2:55 175.3-177.0] in the same way that humans use search.
+[2:56 177.0-180.3] And I think that that kind of speaks to the level of maturity
+[3:00 180.3-181.3] where we are in the market and the fact
+[3:01 181.3-183.7] that there's really no better way today
+[3:03 183.7-186.8] to gather information on the internet than through search.
+[3:06 186.8-189.0] I was gonna say that the distinction here
+[3:09 189.0-191.4] is also that there's just a tremendous amount
+[3:11 191.4-194.3] of trust already in the AI shortlist.
+[3:14 194.3-196.7] I was reading that 74% of the time,
+[3:16 196.7-199.1] the user actually takes the recommendation
+[3:19 199.1-200.9] and buys the first ranked item
+[3:20 200.9-203.3] or clicks on the first ranked item.
+[3:23 203.3-205.3] And I don't think that was the case for Google.
+[3:25 205.3-208.1] I think that was closer to maybe 50% of the time.
+[3:28 208.1-209.5] Probably a lot to do with the fact
+[3:29 209.5-210.8] that they're a sponsored post
+[3:30 210.8-212.6] and it was a little bit difficult to discern
+[3:32 212.6-215.0] what was an ad and what was an organic result.
+[3:35 215.0-218.2] So what do you think about just like the fact that,
+[3:38 218.2-221.6] you know, Josh is already trusting this frontier model
+[3:41 221.6-224.5] with such a really important buying decision
+[3:44 224.5-228.3] as a basketball hoop and why he's picking AI
+[3:48 228.3-230.2] over just traditional search.
+[3:50 230.2-232.3] Yeah, I mean, I think there's like the psychology component
+[3:52 232.3-233.9] of it of being given choices
+[3:53 233.9-236.5] versus being given one authoritative answer.
+[3:56 236.5-237.9] And then I think more importantly,
+[3:57 237.9-241.3] like the part of it is that you have to give them credit
+[4:01 241.3-243.7] for is the context that they bring in.
+[4:03 243.7-246.1] And it wasn't just the Josh's pull query,
+[4:06 246.1-248.5] he asked Fable, it was the thousands of questions
+[4:08 248.5-250.5] before that about the guitar rack that he built
+[4:10 250.5-266.5] the fact that he's a DIY person that it's, it now knows, and the fact that he, he only gets the best basketball hoops that it's kind of discerned through years of working with him that all kind of culminated in a search that wasn't just the Josh question, or wasn't just the question,
+[4:26 266.5-268.0] was the Josh question.
+[4:28 268.0-270.5] Framed in the Josh way, evaluated against the criteria
+[4:30 270.5-272.9] that believes that Josh wants.
+[4:32 272.9-275.3] And then given a single answer that
+[4:35 275.3-279.5] is the culmination of millions of people's R&D
+[4:39 279.5-283.4] to get to the right pool basketball hoop.
+[4:43 283.4-284.5] So interesting.
+[4:44 284.5-288.4] All right, well, let's start with AEO.
+[4:48 288.4-291.1] What is it not?
+[4:51 291.1-292.8] How is it different from SEO?
+[4:52 292.8-294.7] And for somebody who uses like, let's just say,
+[4:54 294.7-297.4] chat GPT every day and has never thought about what's on the other side.
+[4:57 297.6-299.7] How would you characterize this for them?
+[5:00 300.2-301.5] This sort of emerging category.
+[5:01 301.9-306.9] So when I first got involved in this, it was about two and a half years ago,
+[5:06 306.9-310.9] almost three years ago, and it was before any of these acronyms existed.
+[5:11 311.4-317.2] I met a guy, James, the CEO of Perfound, who they were coming out of stealth.
+[5:17 317.7-321.1] They are now a unicorn just killing it in the AO space.
+[5:21 321.1-332.1] And in the early days, he was pitching this concept of marketers need to wake up to the fact that AI is going to be this kind of critical channel for learning about products buying, etc.
+[5:32 332.1-339.1] And marketers were like, what the hell is this? Like, chat GBT writes me high coos. Why would I ever why would this ever be important?
+[5:39 339.1-342.6] And it was this kind of early evangelical pitch of like,
+[5:42 342.6-346.5] this is going to be a thing that I watched over the course of,
+[5:46 346.5-350.8] it was really like 12 months become this like critical
+[5:50 350.8-354.1] business board level priority,
+[5:54 354.1-357.8] where now it's like every single company has at least two
+[5:57 357.8-360.3] of these tools and is comparing them against each other
+[6:00 360.3-362.3] because their answers are so important
+[6:02 362.3-364.1] and also so messy and probabilistic
+[6:04 364.1-366.3] that we need to have high visibility
+[6:06 366.3-367.3] and be able to report to our board
+[6:07 367.3-372.6] when someone searches what's the best X for Y and my brand doesn't show up well at scale.
+[6:12 372.6-374.5] It's actually showing up X percent of the time.
+[6:14 374.5-378.9] Yeah. Yeah. And so the market went through multiple iterations of this.
+[6:18 378.9-383.1] It was GEO, which is Generative Experience Optimization.
+[6:23 383.1-386.3] It was AIO, which is AI Optimization.
+[6:26 386.3-391.0] And I think that the coalescing around and acronyms matter, words matter,
+[6:30 391.0-397.2] answer engine optimization is the idea that these are tools that provide answers.
+[6:37 397.2-404.2] They are engines that provide answers and we need to build a practice and a methodology for optimizing against them.
+[6:44 404.2-409.2] Now, that's why I think it's the most general term that has been agreed upon.
+[6:49 409.2-417.2] My problem with it is that it's kind of being defined in the market as let's take SEO,
+[6:57 417.2-423.2] which is this very, very well-defined practice and kind of create a parallel for AI,
+[7:03 423.2-430.2] I think is the beginning but not the end of how you have to build and manage this new
+[7:10 430.2-436.3] channel that I think will be nearly as if not more important than the web over the coming
+[7:16 436.3-437.3] years.
+[7:17 437.3-443.5] Jake, can I ask, I mean, within SEO there was SEO, which is more like organic results.
+[7:23 443.5-446.7] There was SEM, which also include paid results.
+[7:26 446.7-450.1] And those are generally two different strategies for brands.
+[7:30 450.1-455.1] I know ChatGBT has an ad supported version of how they deliver results.
+[7:35 455.4-459.8] Is there also a distinction within the AI world of like organic surfacing
+[7:39 459.8-461.7] versus advertising surfacing?
+[7:41 461.7-466.5] And like, are those two different strategies also like they were for SEO and SEM?
+[7:47 467.7-469.1] Not yet.
+[7:49 469.3-475.6] I mean, obviously ChatGBT has a paid offering and Google AI overviews has
+[7:55 475.6-480.0] say has sponsored results, but they are being very purposely
+[7:59 480.0-483.7] separated from the AI responses in order to maintain
+[8:03 483.7-486.4] the neutrality of the super intelligence to some degree.
+[8:06 486.4-489.9] And I think that that is a market dictated approach
+[8:09 489.9-493.0] that I don't see changing anytime soon.
+[8:12 493.0-497.2] And so whereas with search, there was this kind of
+[8:17 497.2-500.4] underlying agreement between the consumer and the brand
+[8:20 500.4-503.1] that like it was helpful to get paid results
+[8:23 503.1-504.7] because it meant that I would get something
+[8:24 504.7-507.0] that I wouldn't get otherwise.
+[8:26 507.0-508.5] That was maybe like what I really wanted.
+[8:28 508.5-513.5] But in AI, the consumer really wants a neutral response.
+[8:33 513.6-516.7] And the brand has to kind of operate
+[8:36 516.7-518.5] within this new paradigm.
+[8:38 518.5-520.6] Now it doesn't mean that it's not pay to play.
+[8:40 520.6-522.9] It's just kind of shifted where the pay to play
+[8:42 522.9-524.3] is happening.
+[8:44 524.3-527.8] I think that chat GBT's ad business is doing well.
+[8:47 527.8-531.6] It had a lot of really bad hiccups when it started.
+[8:51 531.6-532.5] But as I understand it,
+[8:52 532.5-535.9] They finally are like, it's not an easy business to build.
+[8:55 535.9-537.6] There are companies like Trade Desk
+[8:57 537.6-540.1] that have put a lot of IP into this
+[9:00 540.1-542.2] and they opened AI was very late to this,
+[9:02 542.2-544.0] but they're coming along,
+[9:04 544.0-546.9] but it's definitely a side business
+[9:06 546.9-550.2] and a kind of alternative bet for them.
+[9:10 550.2-551.7] It's not part of the core experience.
+[9:11 551.7-554.7] It's very purposely kind of extracted and separated.
+[9:14 554.7-557.3] And what's happening instead now
+[9:17 557.3-559.9] is brands are trying to find other ways to pay to play,
+[9:19 559.9-563.6] which becomes like the nerd wallets of the world,
+[9:23 563.6-566.9] these affiliate sites that were considered bottom feeders
+[9:26 566.9-569.7] for a long time, that were creating these listicles
+[9:29 569.7-571.6] that everyone knew were paid to play
+[9:31 571.6-573.0] and weren't that valuable.
+[9:33 573.0-576.2] Those have now become the most critical deciders
+[9:36 576.2-578.1] of who wins and loses in AI.
+[9:38 578.1-580.9] Reddit, which used to be this beautiful,
+[9:40 580.9-582.6] pure representation of humanity,
+[9:42 582.6-584.2] which is really disgusting in many ways,
+[9:44 584.2-589.2] but was at least a reflection of human preferences,
+[9:49 589.2-593.0] has now been, for better use of the word,
+[9:53 593.0-596.3] like perverted into a kind of feeder for AI.
+[9:56 596.3-598.3] So I think that there are many ways
+[9:58 598.3-600.5] that brands are kind of pivoting the energy
+[10:00 600.5-603.5] that they would have put into maybe buying sponsored keywords
+[10:03 603.5-605.4] in AI and they're putting it into other ways
+[10:05 605.4-607.4] to put place content on the internet
+[10:07 607.4-609.6] that will inform these tools.
+[10:09 609.6-610.6] It's so interesting.
+[10:10 610.6-613.4] Like it really does remind me of the wild west
+[10:13 613.4-614.7] of the early days of SEO
+[10:14 614.7-616.8] where there were all of these like hacks,
+[10:16 616.8-620.3] shortcuts or, you know, this is where listicles came from.
+[10:20 620.4-624.0] It's managing the metadata of your page and, you know, pasting a thousand
+[10:24 624.0-627.6] title words in to try to trick Google into like giving your listing priority,
+[10:27 627.8-630.4] trying to emulate domain age, like all of these things.
+[10:30 630.6-633.9] It feels like we're in the early innings of similar type of search engine
+[10:33 633.9-638.2] manipulation. Like I was, I was reading where to your point, Reddit had really
+[10:38 638.2-642.7] been, you know, planting comments in Reddit and subreddits had been like
+[10:42 642.7-647.2] the dominant strategy for influencing and driving AEO
+[10:47 647.2-648.1] initiatives.
+[10:48 648.1-651.1] And now people are finding that that's less effective,
+[10:51 651.1-653.2] even within the last couple of weeks or months.
+[10:53 653.2-657.5] Like in your mind, like how quickly is this moving?
+[10:57 657.5-660.4] Are there interesting anecdotes or examples
+[11:00 660.4-663.2] you can give around sort of brands attempting
+[11:03 663.2-665.5] to manipulate this stuff to better or worse effect?
+[11:05 665.5-667.4] Feel free to anonymize.
+[11:07 667.4-670.8] But just in general, it really has that Wild West quality
+[11:10 670.8-672.1] to it, which makes it fun.
+[11:12 672.1-674.8] but also if you're a brand a little scary, I think.
+[11:14 674.8-677.1] Yeah, without question.
+[11:17 677.1-681.2] An analogy that I heard recently is any steel
+[11:21 681.2-685.6] that was made before the atomic bombs is called pure steel
+[11:25 685.6-687.8] because it's not affected by the radiation of the bombs
+[11:27 687.8-690.1] and so it's like of a higher quality steel.
+[11:30 690.1-694.0] I think any content written before 2022 is pure content
+[11:34 694.0-696.5] that was written for the sake of writing content
+[11:36 696.5-698.4] by a human for a human.
+[11:38 698.4-700.8] Every, any content written 2023 and beyond
+[11:40 700.8-702.5] like is kind of suspect at this point
+[11:42 702.5-706.4] and is at least partially either AI-ridden or written for AI.
+[11:46 706.4-709.6] And that makes the internet a really hard place
+[11:49 709.6-714.1] to draw learnings from and draw intelligence from right now.
+[11:54 714.1-718.5] And so we're at this point where it's this kind of battle
+[11:58 718.5-721.2] similar to the Google and the SEO players
+[12:01 721.2-723.8] of the AI tools need to figure out,
+[12:03 723.8-725.9] they need fresh content, they need human content
+[12:05 725.9-729.3] and they need to be able to provide unbiased answers
+[12:09 729.3-733.1] and it's getting harder and harder in exactly the same way.
+[12:13 733.1-736.1] To your question on kind of how quickly it's changing,
+[12:17 737.2-738.0] it is wild.
+[12:18 738.0-740.7] And so every brand now needs to optimize.
+[12:20 740.7-743.1] It's not just Google search or even like Google and Bing.
+[12:23 743.1-746.6] It's like you have at least four major answer engines
+[12:26 746.6-750.2] at this point that are heavily used by consumers.
+[12:30 750.2-753.2] ChatBT and then the Google products represent
+[12:33 753.2-755.6] together collectively like 70% of the market
+[12:35 755.6-758.4] and that's probably a good place for most brands
+[12:38 758.4-764.5] spend a lot of their energy. Then if they cater to high tech audiences, Claude becomes
+[12:44 764.5-768.5] relevant. If they cater to younger audiences, Grock might become relevant. If they cater
+[12:48 768.5-772.0] to corporate clients, Copilot might become relevant. So there's a number of different
+[12:51 772.0-777.4] like ways you might go from there. But one of the things that we saw recently was that
+[12:57 777.4-783.0] there was a chat release that led to it favoring Reddit a lot less recently, and then
+[13:03 783.0-786.0] and also favoring high authority sources
+[13:06 786.0-788.4] on very specific queries differently.
+[13:08 788.4-791.8] And so basically like non-branded prompts,
+[13:11 791.8-793.2] non-commerce related prompts,
+[13:13 793.2-795.7] it started to trend much more towards
+[13:15 795.7-799.4] scientific papers, edu.org type content.
+[13:19 799.4-801.2] I was working with a brand that was very focused
+[13:21 801.2-802.8] on like learning content
+[13:22 802.8-804.8] and being kind of the authoritative source
+[13:24 804.8-808.1] for like non-branded, non-transactional prompts
+[13:28 808.1-811.4] around learning about a key topic in financial services.
+[13:31 811.4-815.9] They built all of this content around this kind of financial services moment that they
+[13:35 815.9-818.6] were trying to optimize around out of nowhere.
+[13:38 818.6-824.2] It became all IRS content and it became all non branded content and all of the blogs they
+[13:44 824.2-829.0] created, et cetera, just overnight lost any citation, any relevance to AI search.
+[13:49 829.0-831.1] Now that happened overnight.
+[13:51 831.1-832.4] The next night that might change.
+[13:52 832.4-838.0] And so I think that brands need to have a longer term horizon here when they think
+[13:57 838.0-842.2] about building the right content because there are so many models. Each model thinks differently
+[14:02 842.2-847.3] today and the way they think change seems to be changing. It was every 12 months. Now it's every
+[14:07 847.3-857.9] three to six months. Yeah, it's interesting too. It's like I feel like one of the big paradigm shifts
+[14:17 857.9-862.9] that we saw with social media was like all of a sudden brands had to get comfortable with
+[14:22 862.9-865.2] with like a 24 year old just being able to eat,
+[14:25 865.2-868.9] you know, comments out into, you know, the Twitterverse.
+[14:28 868.9-870.2] Madeline, I know I'm speaking directly
+[14:30 870.2-872.9] to your experience here, you know, as a...
+[14:32 872.9-874.2] She was a eater?
+[14:34 874.2-877.1] Yeah, well, she was managing the platform for the eaters.
+[14:37 877.1-879.0] Yeah, she's a Twitterer.
+[14:38 879.0-882.4] You know, and it was like such a shift, right?
+[14:42 882.4-885.3] It's such a profound shift from these brands
+[14:45 885.3-887.9] that were so used to having corporate cultures
+[14:47 887.9-889.1] that reviewed everything,
+[14:49 889.1-891.3] where content cycles were weeks, if not months.
+[14:51 891.3-894.5] Now all of a sudden like Wendy's, you know,
+[14:54 894.5-897.2] Twitter was just like out here taking shots at people
+[14:57 897.2-900.2] in pop culture and like being rewarded for it.
+[15:00 900.2-902.5] And so every brand all of a sudden wanted to emulate that.
+[15:02 902.5-905.4] I can't help but wonder if managing,
+[15:05 905.4-908.7] and tell me if this is how brands are thinking about it,
+[15:08 908.7-912.8] but if managing an AEO program looks a lot more like,
+[15:12 912.8-915.6] we're gonna allocate a big pool of money
+[15:15 915.6-917.7] and a big pool of resource to this
+[15:17 917.7-919.8] and we're gonna engage with partners in technology
+[15:19 919.8-923.9] that is more flexible, that can respond to the moment to moment, week to week, day to
+[15:23 923.9-927.9] day shifts of like how different models are orienting to our stuff and just going to be
+[15:27 927.9-933.5] first to market, you know, with whatever the new optimization is and just accept that
+[15:33 933.5-935.3] that's the new way of doing things.
+[15:35 935.3-936.7] That would be my hypothesis.
+[15:36 936.7-938.9] I don't know if that's actually true though.
+[15:38 938.9-944.2] I think the one place where that breaks right now at least is that brands probably
+[15:44 944.2-949.8] have more money they want to put towards this problem than there is effective or efficient
+[15:49 949.8-953.5] or proven ways to spend that money.
+[15:53 953.5-960.9] And so unlike in search where there is kind of like a, you know, LTV, CAC, model, like
+[16:00 960.9-966.1] MMM kind of model of like, I spend this, I get this, everything about that kind of
+[16:06 966.1-967.1] breaks here.
+[16:07 967.1-970.1] The first thing that breaks is the measurability of it.
+[16:10 970.1-973.2] There's this kind of the rise of what's called a zero click journey, which is someone
+[16:13 973.2-978.2] having a great experience with a brand through one of these tools, learning about them, falling
+[16:18 978.2-984.1] in love with them, deciding to form a long-term partnership with them. And then, god damn it,
+[16:24 984.1-988.8] they go to the website separately and that attribution is broken and that journey that
+[16:28 988.8-993.5] happened that really had a huge impact is effectively immeasurable. Like, hopefully they
+[16:33 993.5-998.2] click from the chat session to the website and then convert on the website. And when the
+[16:38 998.2-1002.5] website says, where did you hear about us? They select the dropdown that says chat GPT
+[16:42 1002.5-1007.2] or whatever, but that just seems to be breaking and especially breaking for brands that have
+[16:47 1007.2-1014.7] nonlinear customer journeys like automotive, electronics, or even channel sellers that like
+[16:54 1014.7-1018.6] brands that have a product that's sold through a marketplace of any sort. So there's a lot
+[16:58 1018.6-1022.2] of places where that's a challenge right now. And so I think attribution is just
+[17:02 1022.2-1026.1] like a huge pain in the butt right now. And you kind of have to bet on the zero
+[17:06 1026.1-1030.4] click journey and prove the zero click journey and drive some sort of correlation against
+[17:10 1030.4-1035.6] that to outcomes. And then the other part of this is just, you know, staying alive and
+[17:15 1035.6-1038.7] avoiding churn risk, avoiding loss here too.
+[17:19 1039.4-1042.8] I'm also curious, Jake, because it's not just about appearing in search results, like
+[17:23 1043.1-1047.7] context matters a ton. And there used to I used to work at Twitter, there was something
+[17:27 1047.7-1052.0] we had called like, I guess, like sentiment analysis to people who were talking about
+[17:31 1052.0-1056.3] your brand, like, let's say your AdvVille, where people tweeting about AdvVille saying
+[17:36 1056.3-1059.6] like saved my headache or were they saying I had a high of
+[17:39 1059.6-1062.9] complications because I took Advil I hate Advil. And so there
+[17:42 1062.9-1065.6] was a sentiment analysis like I mentioned is not necessarily a
+[17:45 1065.6-1068.9] good mention. Is that existing also where people are asking
+[17:48 1068.9-1073.2] it things but you know there's more context behind just here
+[17:53 1073.2-1075.4] I'm talking about you it's actually a good thing or a bad
+[17:55 1075.4-1076.2] thing that I'm saying.
+[17:56 1077.0-1080.5] Yeah, it's it's my world. I'd love to talk more about
+[18:00 1080.5-1085.0] that. So you have to kind of bifurcate the product and
+[18:04 1085.0-1088.9] the intent with the type of experience that it will lead to, with the type of outcome
+[18:08 1088.9-1089.9] it will lead to.
+[18:09 1089.9-1098.3] So, if you are searching for flowers on Mother's Day and you say, I need flowers for this time,
+[18:18 1098.3-1100.4] for this time, what's the best place?
+[18:20 1100.4-1101.4] You're going to get an answer.
+[18:21 1101.4-1106.5] You're probably going to pick the top one or one of the top ones in these tools because
+[18:26 1106.5-1108.6] it's highly undifferentiated.
+[18:28 1108.6-1109.6] You just need it.
+[18:29 1109.6-1110.6] It's somewhat transactional.
+[18:30 1110.6-1112.4] You just need to solve a problem.
+[18:32 1112.4-1119.2] In that case, it looks a lot more like SEO in that it's a high intent prompt, low consideration,
+[18:39 1119.2-1122.0] you need an answer, you're going to go make a purchase.
+[18:42 1122.0-1126.9] First is if you're buying a car, you're going to spend potentially weeks with these tools
+[18:46 1126.9-1134.7] going back and forth, shortlisting a set of competitors based on specific criteria.
+[18:54 1134.7-1139.4] You're going to be providing a ton of context throughout that time about you, your family,
+[18:59 1139.4-1143.2] driving requirements, you know, the weather you're in, etc. You're gonna be getting a
+[19:03 1143.2-1147.9] lot of feedback back around reviews and all these different things. And the culmination
+[19:07 1147.9-1153.1] of all that is gonna be a decision that is a multi-year decision for you and your family.
+[19:13 1153.1-1157.2] And in that case, like, it's all about reputation. It's all about how the brand is positioned.
+[19:17 1157.2-1160.9] It's all about can the brand set up to every single one of these criteria, and only
+[19:20 1160.9-1165.0] if it can will it win that recommendation be the final decided element. And then
+[19:25 1165.0-1169.9] Then you have one step further, which is the agentic stuff.
+[19:29 1169.9-1176.6] For me as a technical CEO, buying software, if Claude Code doesn't recommend me the software,
+[19:36 1176.6-1179.2] I'm not going to procure that software.
+[19:39 1179.2-1183.1] Then if I can't actually just buy it through Claude Code, let my agent go start a free
+[19:43 1183.1-1189.3] trial, I'm going to choose the lowest friction outcome for my agent to go do for me.
+[19:49 1189.3-1194.2] That's the rule we're moving towards is it's not enough to just be mentioned.
+[19:54 1194.2-1197.5] not enough to just win the recommendation and have the right brand perception.
+[19:57 1197.5-1201.4] All that it's like you have to have everything working for you perfectly in
+[20:01 1201.4-1204.8] order for this, you know, truly low touch, agendic transaction app.
+[20:04 1204.8-1208.8] And I think that's like, there's early sparks of that right now in like the tech
+[20:08 1208.8-1210.7] community, but that will be the case.
+[20:10 1211.0-1213.3] I think going forward for a lot of purchases.
+[20:14 1214.2-1215.3] I guess I'm sorry.
+[20:15 1215.3-1215.5] Go ahead.
+[20:15 1215.5-1220.0] Question is like, sorry, my follow up to that, like in the car example, if
+[20:20 1220.0-1223.1] you know, you're between two different car types and like, let's say I,
+[20:23 1223.1-1227.1] I pick a winner because of XYZ quality
+[20:27 1227.1-1229.6] that the other car company doesn't offer.
+[20:29 1229.6-1232.2] Is there a way for the other car company to learn that?
+[20:32 1232.2-1233.7] That like that was my deal breaker
+[20:33 1233.7-1237.2] and that I went with a competitor because of XYZ thing?
+[20:37 1237.2-1239.9] Or is that type of context not really extractable
+[20:39 1239.9-1241.5] like this?
+[20:41 1241.5-1245.3] Yeah, I mean one of the benefits of these tools
+[20:45 1245.3-1247.2] from the perspective of the marketer
+[20:47 1247.2-1251.1] is that it's never been easier to simulate behavior.
+[20:51 1251.1-1253.1] So you can't really simulate human behavior
+[20:53 1253.1-1256.4] or you can survey a thousand humans
+[20:56 1256.4-1257.9] and see which car they would have chosen
+[20:57 1257.9-1258.9] based on different things.
+[20:58 1258.9-1262.9] But in this case, the brain is this thing
+[21:02 1262.9-1265.5] that we can open up and do brain surgery on
+[21:05 1265.5-1268.7] and actually watch the neurons light up
+[21:08 1268.7-1271.9] as you ask that question and see not only
+[21:11 1271.9-1273.5] which one it did choose or didn't choose,
+[21:13 1273.5-1275.8] but what was its exact thought process
+[21:15 1275.8-1277.3] and getting to that decision?
+[21:17 1277.3-1278.8] What was the reasoning it used?
+[21:18 1278.8-1280.5] What was the rationale that it used?
+[21:20 1280.5-1283.3] How did it weigh certain things against other things?
+[21:23 1283.3-1285.6] And through all of that, you can start to learn
+[21:25 1285.6-1288.7] what are the weights that you need to invest in.
+[21:28 1288.7-1292.3] And it's not like Honda's gonna hear this feedback
+[21:32 1292.3-1293.8] and add a fifth tire to their car
+[21:33 1293.8-1296.0] because AI says five tire cars are better
+[21:35 1296.0-1297.5] than four tire cars.
+[21:37 1297.5-1299.7] But a lot of this is perception.
+[21:39 1299.7-1302.2] A lot of this is how the market,
+[21:42 1302.2-1304.5] how humanity talks about these cars,
+[21:44 1304.5-1305.7] which then goes on the internet,
+[21:45 1305.7-1309.2] which then becomes slurped up by these models.
+[21:49 1309.2-1314.4] And so brands have to kind of separate the realities of their business from the perceptions
+[21:54 1314.4-1318.1] of these tools and the kind of the beliefs and the conclusions that these tools are making
+[21:58 1318.1-1323.3] about their business and try to think about what is kind of, what is the line with their
+[22:03 1323.3-1328.3] brand and how can they actually reposition their brand for a market where an AI has
+[22:08 1328.3-1332.4] a certain very transparent buying criteria that it might not be fitting in perfectly
+[22:12 1332.4-1333.4] right now.
+[22:13 1333.4-1336.2] And that's the challenge that we're working with brands on right now.
+[22:16 1336.2-1340.5] To what extent are these frontier labs or model providers
+[22:20 1340.5-1343.4] commercializing these underlying data assets
+[22:23 1343.4-1346.1] about like search and intent and results?
+[22:26 1346.1-1348.2] Like I have, I mean, I don't know,
+[22:28 1348.2-1350.0] but I have to imagine that minimally
+[22:30 1350.0-1351.2] they're thinking about it, right?
+[22:31 1351.2-1353.8] It's like to your point, and it's a good segue,
+[22:33 1353.8-1355.2] after you answer this question,
+[22:35 1355.2-1356.9] maybe to talk a bit more about Beacon specifically,
+[22:36 1356.9-1359.9] but like brands have infinite money to spend on this.
+[22:39 1359.9-1362.9] Like it is the number one consumer boardroom priority.
+[22:42 1362.9-1366.5] Like how do we win the first new marketing channel
+[22:46 1366.5-1370.1] in over a decade, you know, and become dominant?
+[22:50 1370.1-1372.5] And if you're at a frontier lab, you're thinking,
+[22:52 1372.5-1374.4] well, I'd love to sell you the answer to that question,
+[22:54 1374.4-1376.1] you know, in the form of this data asset
+[22:56 1376.1-1378.5] that is like a real-time stream of every question
+[22:58 1378.5-1379.7] that's being asked about your brand
+[22:59 1379.7-1381.2] and where you're ranking and why and so forth.
+[23:01 1381.2-1383.3] Like, do you guys see that happening?
+[23:03 1383.3-1384.1] Is it happening?
+[23:04 1384.1-1385.4] Is it in the early days?
+[23:05 1385.4-1387.3] Are you ingesting those signals?
+[23:07 1387.3-1389.0] Or are you just doing more of what you're saying,
+[23:09 1389.0-1391.2] which is the sort of emulation?
+[23:11 1391.2-1396.2] Yeah, so like Google Analytics came out of that exact problem
+[23:16 1396.6-1399.3] and Google Analytics was free for a reason.
+[23:19 1399.3-1403.0] It was a way to prove the ROI of your paid
+[23:22 1403.0-1404.4] and organic search programs.
+[23:24 1404.4-1408.4] And I hope that that's something like that follows
+[23:28 1408.4-1412.1] with the launch of chat GBT ads especially.
+[23:32 1412.1-1414.2] But as of now, there's no signal
+[23:34 1414.2-1417.2] that they're going to provide what everyone really wants
+[23:37 1417.2-1419.7] which is like, what are people prompting about my brand?
+[23:39 1419.7-1422.9] That's like the number one thing that people need to know right now.
+[23:42 1422.9-1425.7] And there is actually no path for today.
+[23:45 1425.7-1427.9] There's a couple of proposed paths.
+[23:47 1427.9-1431.2] One of them is buying panel data.
+[23:51 1431.2-1434.5] And so there are vendors that will offer you panel data where
+[23:54 1434.5-1437.8] if you installed a VPN Chrome extension that secretly
+[23:57 1437.8-1440.3] monitors all of your chat GPU responses,
+[24:00 1440.3-1444.3] there is a marketplace for that where you can buy real user prompts.
+[24:04 1444.3-1448.1] And that is an incredibly expensive and valuable asset.
+[24:08 1448.1-1452.2] But it's also like given the permutations of ways
+[24:12 1452.2-1453.1] that someone can ask a question,
+[24:13 1453.1-1455.5] like there's no way to, at least today,
+[24:15 1455.5-1458.0] to buy the prompt volumes that you would need
+[24:18 1458.0-1460.5] to get anything relevant about a specific brand.
+[24:20 1460.5-1464.8] And so we're left with a couple of different ways to guess
+[24:24 1464.8-1468.0] and to infer and to use kind of the best options
+[24:28 1468.0-1470.4] we have available to us to make decisions.
+[24:30 1470.4-1473.8] The first and the best one that is available right now
+[24:33 1473.8-1476.8] is the logs of your own website.
+[24:36 1476.8-1479.0] So every brand on their website right now
+[24:39 1479.0-1482.8] is getting crawled by these tools every single day.
+[24:42 1482.8-1485.0] And that is something that's transparent
+[24:44 1485.0-1486.7] and that is variable, and that's data
+[24:46 1486.7-1489.2] that a lot of brands are not using right now.
+[24:49 1489.2-1491.3] And so they should be looking into their own logs,
+[24:51 1491.3-1494.2] using their CDN provider, which natively captures them
+[24:54 1494.2-1496.0] to see which pages these AIs go to.
+[24:56 1496.0-1498.6] Because if you have a pricing page,
+[24:58 1498.6-1501.0] and that is your most crawled page
+[25:01 1501.0-1503.8] on your website from these AI tools,
+[25:03 1503.8-1506.2] that you can infer from that proportionality
+[25:06 1506.2-1507.1] of prompt volumes.
+[25:07 1507.1-1509.1] You can know how many prompts are being asked
+[25:09 1509.1-1512.0] about pricing related queries or at least tangentially
+[25:12 1512.0-1513.8] pricing related queries that are leading to a crawl.
+[25:13 1513.8-1517.0] So that's like the most irrefutable way
+[25:17 1517.0-1521.3] to infer user interest is your own data around crawl volume.
+[25:21 1521.3-1523.8] Aside from that, obviously referral volume
+[25:23 1523.8-1526.9] hearing from users, talking to your users
+[25:26 1526.9-1528.6] are other proxies that you can use,
+[25:28 1528.6-1531.8] but we're all waiting for an API and there is no API.
+[25:31 1531.8-1534.2] And so today what there is is, you know,
+[25:34 1534.2-1536.3] obviously open AI anthropoclip,
+[25:36 1536.3-1539.0] they all have an API that you can use to say,
+[25:39 1539.0-1541.6] you can send the API, what's the best car for me
+[25:41 1541.6-1544.1] with these criteria, and it will send you a response.
+[25:44 1544.1-1547.6] That response is unfortunately not at all reflective
+[25:47 1547.6-1550.4] of what someone that's using chat GBT would experience
+[25:50 1550.4-1553.9] because there is no API for chat GBT.
+[25:53 1553.9-1556.0] And so what Beacon is doing,
+[25:55 1556.0-1558.6] whatever good company in the space is doing
+[25:58 1558.6-1562.9] is basically scraping large scale, scraping browsers
+[26:02 1562.9-1566.4] to emulate users clicking into these tools.
+[26:06 1566.4-1569.7] And that violates the terms and services
+[26:09 1569.7-1570.8] of these model providers.
+[26:10 1570.8-1573.4] So we're in this true Wild West moment
+[26:13 1573.4-1576.3] where the only way to get the data is technically illegal
+[26:16 1576.3-1577.4] but everyone's doing it anyway
+[26:17 1577.4-1579.8] and the model providers are allowing us to do it.
+[26:19 1579.8-1580.8] And we're all just kind of waiting
+[26:20 1580.8-1583.6] for a standard to unfold because like you said,
+[26:23 1583.6-1585.6] if this is as important of a marketing channel
+[26:25 1585.6-1586.4] as it seems to be,
+[26:26 1586.4-1588.4] like there needs to be data availability
+[26:28 1588.4-1591.0] and there is not. So we're stuck in the wild west.
+[26:32 1592.9-1596.0] Yeah, I mean, it's it's yeah, it's I was gonna say it's a quick
+[26:35 1596.0-1600.0] follow up to it's like, you just have it's like the state of play
+[26:39 1600.0-1605.6] is so volatile, and the appetite and the demand to spend is so
+[26:45 1605.6-1609.7] great. How great place to start a business. First of all,
+[26:50 1610.0-1614.6] thank you. Yeah, how do you think about responding to a
+[26:54 1614.6-1618.2] CMO who comes to you and says, I think when we were
+[26:58 1618.2-1621.6] talking yesterday, you mentioned, you're like, a lot of clients will come in because people
+[27:01 1621.6-1625.6] are saying something bad about them, right? Like, or there's something inaccurate, you
+[27:05 1625.6-1630.0] know, in a model's responses that dominates, whether it's a quality issue or an outdated
+[27:10 1630.0-1632.8] issue, you know, I'm not going to cite the specific example we were talking about unless
+[27:12 1632.8-1637.1] you feel comfortable doing so. But like, you know, it's like, you know, our product,
+[27:17 1637.1-1640.0] this product is bad because it breaks in this way. And it's like, well, that was
+[27:19 1640.0-1643.6] true five years ago, but it's not true now. Can you help us correct that? So
+[27:23 1643.6-1646.9] like, there is the tactical entry point, but more broadly, I'm sure you're sitting
+[27:26 1646.9-1650.5] in the room with the marketing leadership that they're like just desperate for you to
+[27:30 1650.5-1656.2] tell them, here's how you spend nine figures to win in the age of AI.
+[27:36 1656.2-1660.8] And then that's happening at the same time as three new models were released this week,
+[27:40 1660.8-1666.7] Fable 5.1, Gemini 3.8, GPT6.
+[27:46 1666.7-1672.6] Within that sort of shifting context, how are you helping your clients focus?
+[27:52 1672.6-1674.5] What does a prioritization session look like?
+[27:54 1674.5-1677.0] How do you calm them and sort of say,
+[27:57 1677.0-1679.2] here's an order of operations that makes sense.
+[27:59 1679.2-1681.6] And this is how you partner with us around that.
+[28:01 1681.6-1683.3] Yeah, it's a great question.
+[28:03 1683.3-1685.0] And I'll just kind of take a step back
+[28:05 1685.0-1689.8] and talk about beacon, I think, because it's relevant for it.
+[28:09 1689.8-1692.8] So I was at IBM before this, consulting,
+[28:12 1692.8-1696.5] working with the largest C-level CMOs in the world.
+[28:16 1696.5-1698.0] And I got lucky.
+[28:17 1698.0-1699.4] It was while this whole thing started.
+[28:19 1699.4-1701.9] And I got to be in the room as these brands went
+[28:21 1701.9-1704.4] from unaware to aware of this problem
+[28:24 1704.4-1709.0] to we need to spend bingo-bango dollars to try to solve it.
+[28:28 1709.0-1713.5] And what I noticed, and it was kind of by virtue
+[28:33 1713.5-1716.9] of my position in IBM and IBM's position in the market
+[28:36 1716.9-1720.3] focusing on the most complex, largest brands in the world,
+[28:40 1720.3-1723.7] was that I kept going to these brands
+[28:43 1723.7-1725.3] that had the same kind of pattern,
+[28:45 1725.3-1728.5] which was relatively high visibility.
+[28:49 1729.5-1733.0] When you asked a non-branded query about their category,
+[28:52 1733.0-1737.5] they were showing up a lot, but they were showing up pretty negatively in many cases
+[28:57 1737.5-1743.8] because these were brands that have existed for 20, 50, 100 years and they over time have
+[29:03 1743.8-1747.6] built a lot of baggage and history and perception in the market.
+[29:07 1747.6-1752.3] So what I kept hearing the same problems was that visibility is not the number one
+[29:12 1752.3-1753.3] thing for me.
+[29:13 1753.3-1759.0] It's actually like someone Madeline said before, like reputation, perception, positioning.
+[29:18 1759.0-1764.0] And these tools, like AI has already made its mind on most of these products, these companies,
+[29:23 1764.0-1765.6] whether they're good or bad.
+[29:25 1765.6-1767.3] And they have a very clear positioning on why.
+[29:27 1767.3-1773.2] And for better or for worse, they will happily tell you why they don't like these brands.
+[29:33 1773.2-1778.0] Sometimes in the first prompt or sometimes in the course of a multi-turn conversation.
+[29:37 1778.0-1782.8] And so we started getting a pull from these brands that viewed that as an existential
+[29:42 1782.8-1787.4] risk where multi-turn was going to be kind of the default way that anyone made a
+[29:47 1787.4-1789.7] buying decision about these brands.
+[29:49 1789.7-1791.9] There was already very clear blockers
+[29:51 1791.9-1794.2] where AI would unprompted bring up
+[29:54 1794.2-1796.6] certain very specific things about the brand
+[29:56 1796.6-1797.8] a certain percentage of the time.
+[29:57 1797.8-1801.4] And I think the craziest thing for at least our first couple
+[30:01 1801.4-1803.7] of customers was in most cases,
+[30:03 1803.7-1805.9] what was coming up was coming up
+[30:05 1805.9-1807.5] sourced from their own website.
+[30:07 1807.5-1809.8] So AI was saying these terrible things about the brand
+[30:09 1809.8-1811.6] and they were citing their own website
+[30:11 1811.6-1813.9] as the justification for saying these terrible things.
+[30:13 1813.9-1816.4] And I think true in the enterprise,
+[30:16 1816.4-1818.1] but also probably true just in the world today.
+[30:18 1818.1-1820.6] Like the web was built for humans.
+[30:20 1820.6-1822.1] It was built by humans for humans.
+[30:22 1822.1-1824.3] And what that meant was multiple teams,
+[30:24 1824.3-1826.8] hand keyboarding, writing content
+[30:26 1826.8-1828.4] that served their particular purpose.
+[30:28 1828.4-1829.8] The lawyers wrote content
+[30:29 1829.8-1832.3] that was really meant to be consumed by other lawyers.
+[30:32 1832.3-1833.8] The support team wrote content
+[30:33 1833.8-1835.2] that was really only meant to be consumed
+[30:35 1835.2-1837.5] in very specific support scenarios.
+[30:37 1837.5-1840.2] And so when you put out some like support response
+[30:40 1840.2-1842.5] to an issue that happened three years ago,
+[30:42 1842.5-1844.0] that just kind of sat out on the internet
+[30:43 1844.0-1845.3] for anyone that experienced that issue
+[30:45 1845.3-1848.0] three years ago to consume, it's still there today.
+[30:47 1848.0-1851.3] And AI views it as part of the internet corpus
+[30:51 1851.3-1852.8] and will answer questions based on it.
+[30:52 1852.8-1856.4] And so one of the big kind of learnings that I've had
+[30:56 1856.4-1859.6] is the internet will have to be rethought for machines.
+[30:59 1859.6-1862.6] Like something that can, that isn't just subject
+[31:02 1862.6-1863.6] to the top through Google results,
+[31:03 1863.6-1866.0] that can look at the top 10,000 Google results,
+[31:05 1866.0-1867.6] read every single one of them and make a decision
+[31:07 1867.6-1871.2] based on the kind of encompassing all of that.
+[31:11 1871.2-1872.7] That is a different kind of internet.
+[31:12 1872.7-1877.8] And that's one where brands need to be very, very in control
+[31:17 1877.8-1881.1] and aware of every piece of content that exists about that brand,
+[31:21 1881.1-1884.1] first and third party, managing that really closely.
+[31:24 1884.1-1887.4] And that requires an alignment between the website team,
+[31:27 1887.4-1891.0] the PR team, the legal team, operations team, in a way
+[31:30 1891.0-1892.3] that just never was needed before,
+[31:32 1892.3-1895.3] because you never had the internet being read as
+[31:35 1895.3-1896.5] extensive as it is.
+[31:36 1896.5-1899.0] We're working with this insurance company that,
+[31:38 1899.0-1903.8] AI was getting like a core attribute of their product wrong,
+[31:43 1903.8-1906.1] like a feature of like what's covered or what's not covered.
+[31:46 1906.1-1909.0] And the reason was there was this like five year old
+[31:49 1909.0-1912.5] internal like portal doc that was just like out there
+[31:52 1912.5-1915.5] on the internet that had something that was not correct
+[31:55 1915.5-1917.9] in it or at least was not correct at the time in it.
+[31:57 1917.9-1920.8] And AI was just like, like this is an authoritative
+[32:00 1920.8-1921.8] doc but it's on their website.
+[32:01 1921.8-1923.2] So this must be real.
+[32:03 1923.2-1926.1] And that sort of kind of breadth of content
+[32:06 1926.1-1928.1] is gonna be a huge challenge for any brand
+[32:08 1928.1-1929.8] that has spent a couple of years
+[32:09 1929.8-1932.8] just kind of spidering out on the internet.
+[32:12 1932.8-1933.7] Totally.
+[32:15 1936.0-1938.9] Like I played to the flip side of that,
+[32:18 1938.9-1940.5] it sounds like being a newcomer
+[32:20 1940.5-1943.8] is actually at this point kind of a strategic advantage
+[32:23 1943.8-1946.0] because you don't have support chats
+[32:26 1946.0-1947.8] and things that already exist on the internet.
+[32:27 1947.8-1950.6] So if you were speaking to a,
+[32:30 1950.6-1953.8] like let's say a brand new direct to consumer startup
+[32:33 1953.8-1955.9] that wanted to sell goods on the internet,
+[32:35 1955.9-1958.5] How would you advise them to get known
+[32:38 1958.5-1960.7] if they were starting from zero?
+[32:40 1960.7-1965.3] Yeah, there's this new term, I don't know,
+[32:45 1965.3-1968.3] that I'm mixed on, but I'm gonna play the bull case on it
+[32:48 1968.3-1970.2] of a marketing engineer.
+[32:50 1970.2-1973.0] And what I like about it is like,
+[32:53 1973.0-1976.3] I think that we've been on this like money ballification
+[32:56 1976.3-1979.3] trend of marketing for like the last 10 years of like,
+[32:59 1979.3-1982.5] marketing is no longer the Don Draper Mad Men game.
+[33:02 1982.5-1985.5] It's this kind of quantitative ROI driven game.
+[33:05 1985.5-1988.2] And I think this is just accelerating that.
+[33:08 1988.2-1990.2] And I think the marketing engineer is a great example
+[33:10 1990.2-1993.0] of like the culmination of that trend
+[33:12 1993.0-1997.0] in that now marketing, like, like there's still like,
+[33:17 1997.0-1998.0] you need to have your brand voice,
+[33:18 1998.0-1999.6] you need to have your content machine, et cetera.
+[33:19 1999.6-2002.0] But you now need to have a way to take all
+[33:22 2002.0-2003.3] of your underlying data, everything you know
+[33:23 2003.3-2005.2] about your customers, everything you know
+[33:25 2005.2-2007.7] about your product offering, et cetera, consolidate that all
+[33:27 2007.7-2009.0] and start to build a machine
+[33:29 2009.0-2014.0] that just produces high quality content, messages,
+[33:34 2014.0-2018.7] touch points for the consumer at a velocity that is only possible now because everything
+[33:38 2018.7-2019.7] can be automated.
+[33:39 2019.7-2025.2] And so every function that used to kind of manually make any kind of decisions around
+[33:45 2025.2-2029.3] the customer in the marketing flow now needs to be highly automated.
+[33:49 2029.3-2033.8] And so if you're a brand starting out like you are unencumbered by what any of your
+[33:53 2033.8-2039.2] competitors are dealing with in terms of org structure, content, sprawl, et cetera.
+[33:59 2039.2-2041.3] And you need to execute a lot faster than them.
+[34:01 2041.3-2048.2] You need to have the answer to every question that AI might be asked somewhere on the internet
+[34:08 2048.2-2052.0] with your best advantaged answer kind of laced into that.
+[34:11 2052.0-2056.8] And that's a really, it's a challenge, but it's an opportunity for any kind of younger
+[34:16 2056.8-2062.0] brand to just like dominate that game.
+[34:21 2062.0-2063.0] So interesting.
+[34:22 2063.0-2067.2] I mean, I think, yeah, obviously we spend a lot of time thinking about, you know,
+[34:27 2067.2-2075.6] brands and you know you also do, given that your wife is one of the founders of one of
+[34:35 2075.6-2080.8] Press On Ventures company's co-fertility. I'm curious like you know when you sit with her
+[34:40 2080.8-2087.2] and think about stuff she's doing to you sort of index appropriately here to take advantage
+[34:47 2087.2-2091.6] of this moment, what are the things sort of building off of what you just shared that have
+[34:51 2091.6-2096.2] been effective, that have been helpful, that are unique considerations relative to a company
+[34:56 2096.2-2100.9] that's small but growing quickly like hers is. Yeah, this is great to get the hands-on
+[35:00 2100.9-2103.2] sort of examples. I thought we weren't going to bring my
+[35:03 2103.2-2107.7] nepotism into this, but if we have to, I will talk about co-fertility and what my wife's
+[35:07 2107.7-2114.4] coming to. Yeah, I love working with younger, with your startups because of how unencumbered
+[35:14 2114.4-2119.2] they are and how fast they can move. And for a company like co-fertility that's
+[35:19 2119.2-2124.8] operating in a category with like a bunch of dinosaurs, there is a huge opportunity.
+[35:24 2124.8-2131.4] And so the way that I think about it is like AI is desperately hungry for context.
+[35:31 2131.4-2134.9] It's desperately hungry for like new incremental information.
+[35:34 2134.9-2138.5] It wants to like, it's like this like, you know, happy child that just like wants to
+[35:38 2138.5-2142.3] bring you this new piece of content and found that no one else knows about.
+[35:42 2142.3-2147.1] And so from the perspective of covertility, they need to feed that hungry child.
+[35:47 2147.1-2151.4] They need to come up with the content that no one else has on the internet that
+[35:51 2151.4-2155.6] that is truly incremental value considered by these tools,
+[35:55 2155.6-2157.6] that then allows them to answer questions
+[35:57 2157.6-2159.3] that cannot be answered anywhere else
+[35:59 2159.3-2161.3] or answer them better than they are currently
+[36:01 2161.3-2162.8] answered elsewhere today.
+[36:02 2162.8-2167.3] And that is a combination of using a tool like Beacon
+[36:07 2167.3-2171.1] to heavily kind of understand the curvature
+[36:11 2171.1-2173.7] of these models and the strength of the underlying
+[36:13 2173.7-2176.0] both web and training data behind them
+[36:16 2176.0-2178.7] and kind of deep crawls of their website,
+[36:18 2178.7-2179.7] of their competitors' websites,
+[36:19 2179.7-2181.4] like deep content comparisons.
+[36:21 2181.4-2185.1] but where I would typically start is thinking about intents,
+[36:25 2185.1-2188.4] like the intent of a user sitting in front of their computer,
+[36:28 2188.4-2190.6] engaging with Gemini, engaging with Cloud, et cetera.
+[36:30 2190.6-2192.5] Like why do they sit down?
+[36:32 2192.5-2194.1] What are they trying to accomplish?
+[36:34 2194.1-2195.8] And what are the top three things
+[36:35 2195.8-2197.3] that they're trying to accomplish
+[36:37 2197.3-2199.5] that you want to actually be the winner on?
+[36:39 2199.5-2203.4] And then for those top three, what are the personas?
+[36:43 2203.4-2204.3] What are the criteria?
+[36:44 2204.3-2207.0] Like what are the geographies?
+[36:47 2207.0-2208.5] Like the different dimensions
+[36:48 2208.5-2211.1] that you would apply to those top three intents
+[36:51 2211.1-2212.9] that you would want to dominate on it.
+[36:52 2212.9-2215.5] And you have to kind of start at some,
+[36:55 2215.5-2217.4] start with some fixed number of intents
+[36:57 2217.4-2219.2] and fixed number of dimensions.
+[36:59 2219.2-2221.8] Do those really well, build automation around that.
+[37:01 2221.8-2223.8] And then only expand the number of intents
+[37:03 2223.8-2225.8] as your practice matures, as your,
+[37:05 2225.8-2226.6] whether it's your team grows
+[37:06 2226.6-2228.1] or you're able to drive the right level automation
+[37:08 2228.1-2232.9] in that, but that's how I would get started today.
+[37:12 2232.9-2234.5] That's awesome.
+[37:14 2234.5-2237.0] Okay, I have a, again, maybe an archaic question.
+[37:17 2237.0-2238.0] I used to work at Twitter
+[37:18 2238.0-2239.6] and so like everything I'm thinking about
+[37:19 2239.6-2244.4] if marketing and advertising is like old world and old guard.
+[37:24 2244.4-2246.4] But there used to be at Twitter,
+[37:26 2246.4-2249.6] and there probably still is in this Elon regime,
+[37:31 2251.1-2253.0] brands would have different objectives
+[37:33 2253.0-2254.1] when they were marketing.
+[37:34 2254.1-2256.1] So there would be like the brand awareness objective
+[37:36 2256.1-2258.7] where they just want people to know about their brand
+[37:38 2258.7-2259.6] and be aware of it.
+[37:39 2259.6-2261.8] But then there were things that like,
+[37:41 2261.8-2264.0] actual transactions and things like that.
+[37:44 2264.0-2266.4] Do brands still have different objectives
+[37:46 2266.4-2269.5] and are they able to optimize in different ways
+[37:49 2269.5-2272.1] by different objective or how is that working?
+[37:53 2273.2-2276.3] Yeah, I mean, in some ways it's a lot.
+[37:56 2276.3-2277.8] That part of us a lot easier now
+[37:57 2277.8-2281.3] because you can just prompt response,
+[38:01 2281.3-2284.3] like in a way that you could never test
+[38:04 2284.3-2286.9] with humans.
+[38:06 2286.9-2290.0] And so, yeah, I think that what we're seeing,
+[38:10 2290.0-2293.8] like I'm working with a jet plane manufacturer
+[38:13 2293.8-2298.8] and no one is buying jet planes through AI chat,
+[38:18 2298.8-2303.3] But they are learning about them and there are a lot of perceptions that are held about them,
+[38:23 2303.3-2308.3] about their safety, about their impact on the environment, etc. And for them, it is a brand
+[38:28 2308.3-2314.6] team that wants the market from like a stock perspective and probably from like the because
+[38:34 2314.6-2319.0] I think there's like 200 people in the world that actually buy airplanes. But then there are
+[38:39 2319.0-2323.0] right the billions of people that fly on them and then the millions of people that
+[38:42 2323.0-2327.9] influence those 200 people. And so for that for a company like that, it's like 100% brand
+[38:47 2327.9-2330.2] For a flower provider, it's 100% transactional.
+[38:50 2330.2-2332.3] And for most brands, it's somewhere in between.
+[38:52 2332.3-2334.0] For financial services, for example,
+[38:53 2334.0-2336.1] you want to be considered safe.
+[38:56 2336.1-2340.0] You want to be considered trustworthy, consumer-focused,
+[38:59 2340.0-2341.3] support-focused, whatever.
+[39:01 2341.3-2344.0] And you also want to have the most competitive rate on X,
+[39:04 2344.0-2346.6] Y, and Z. And so I think most companies today
+[39:06 2346.6-2348.6] fit somewhere in the middle and are definitely
+[39:08 2348.6-2350.0] thinking about both.
+[39:10 2350.0-2354.1] And so Beacon runs on intents.
+[39:14 2354.1-2357.1] That's kind of our core unit of analysis,
+[39:17 2357.1-2359.8] is like the reason someone sits in front of a screen
+[39:19 2359.8-2361.9] and click and sends a prompt in.
+[39:21 2361.9-2364.6] And we are working with both brand teams
+[39:24 2364.6-2367.5] where those intents are very non-branded
+[39:27 2367.5-2371.2] or brand exploratory, as well as the product
+[39:31 2371.2-2374.6] and commerce and growth teams where it's much more
+[39:34 2374.6-2376.4] transactionally oriented.
+[39:36 2376.4-2378.2] Yeah, so interesting.
+[39:38 2378.2-2380.4] I think, look, maybe one more just
+[39:40 2380.4-2381.7] on a personal curiosity level,
+[39:41 2381.7-2383.4] that piece of news that came out
+[39:43 2383.4-2385.1] that made me think of you relative to something
+[39:45 2385.1-2388.0] you were saying earlier, and sort of ties to this.
+[39:47 2388.0-2392.2] So GPT-6 has what's called hidden reasoning.
+[39:52 2392.2-2393.5] Not sure if you've seen this, right?
+[39:53 2393.5-2396.4] Where they're actually concealing train of thought.
+[39:56 2396.4-2398.0] And it's like the reason they're doing it
+[39:57 2398.0-2400.2] has nothing to do with AEO or anything like that.
+[40:00 2400.2-2404.0] It's like recurrent depth facilitates like fewer tokens,
+[40:04 2404.0-2406.8] you know, being consumed to drive deeper thinking.
+[40:06 2406.8-2408.8] And there's all sorts of questions
+[40:08 2408.8-2411.0] about like the cybersecurity implications of this
+[40:11 2411.0-2413.3] and like, you know, what this means in terms of like,
+[40:13 2413.3-2415.1] there's been this sort of historical commitment
+[40:15 2415.1-2417.4] to like maintain explicit train of thought
+[40:17 2417.4-2418.8] and are they diverging from that?
+[40:18 2418.8-2422.3] And we can leave all that to the cybersecurity researchers
+[40:22 2422.3-2423.6] or maybe another podcast.
+[40:23 2423.6-2425.8] But relative to what you were saying before,
+[40:25 2425.8-2430.0] a lot of the value in current AEO approaches
+[40:30 2430.0-2433.8] is being able to see architect, test, reveal,
+[40:33 2433.8-2436.8] and sort of optimize around the explicit train of thought
+[40:36 2436.8-2437.9] these models are giving.
+[40:37 2437.9-2442.0] Obviously there's a lot that you're doing beyond that.
+[40:42 2442.0-2444.2] And I think you've made that really clear.
+[40:44 2444.2-2446.1] I'm just curious if that struck you as notable
+[40:46 2446.1-2447.4] or something you're talking to your clients
+[40:47 2447.4-2449.1] about given how timely it is,
+[40:49 2449.1-2453.4] or is a strategic element that is adjusting
+[40:53 2453.4-2455.7] how you guys are approaching things.
+[40:55 2455.7-2456.6] Yeah, I mean, on the one hand,
+[40:56 2456.6-2459.6] that's like step one in a 17 step process
+[40:59 2459.6-2461.3] to the Terminator.
+[41:01 2461.3-2463.8] And there is something scary about that happening
+[41:03 2463.8-2466.3] in the same time as some of the recent news
+[41:06 2466.3-2469.0] about hacks and communities that these AIs form
+[41:09 2469.0-2470.0] in order to execute the hacks.
+[41:09 2470.0-2474.9] But a lot of that I think is anthropomorphizing
+[41:14 2474.9-2477.6] and trying to apply our primitive brains
+[41:17 2477.6-2480.2] to something that is increasingly getting,
+[41:20 2480.2-2482.2] increasingly just getting harder and harder
+[41:22 2482.2-2483.6] for us to understand in the first place,
+[41:23 2483.6-2486.4] regardless of if reasoning was transparent or not.
+[41:26 2486.4-2489.6] And reasoning has always been an imperfect trace,
+[41:29 2489.6-2492.3] but it was like the best eval we had
+[41:32 2492.3-2495.4] for how these models were thinking.
+[41:35 2495.4-2497.1] The way that I'm viewing this
+[41:37 2497.1-2500.2] and the opportunity that I see from this.
+[41:40 2500.2-2502.6] And also like the risk is that there is this
+[41:42 2502.6-2506.1] just generally a window that seems to be closing
+[41:46 2506.1-2510.0] around how marketers can understand how AI thinks
+[41:50 2510.0-2512.5] in making one of these decisions around
+[41:52 2512.5-2514.9] a pool basketball recommendation.
+[41:54 2514.9-2517.3] And more and more over time,
+[41:57 2517.3-2520.9] that process is going to be more complicated,
+[42:00 2520.9-2522.5] less transparent.
+[42:02 2522.5-2525.9] We're already seeing like citations
+[42:05 2525.9-2528.6] like decline in a lot of cases.
+[42:08 2528.6-2533.1] And if without citations, it's really hard to trace
+[42:13 2533.1-2534.2] how an AI thinks.
+[42:14 2534.2-2535.5] You have to go back to the training data
+[42:15 2535.5-2537.3] and the training data is entirely impervious.
+[42:17 2537.3-2540.5] And so I think that the decision process of these tools
+[42:20 2540.5-2542.7] is going to become less transparent over time.
+[42:22 2542.7-2545.3] At the same time, it's going to become more agentic
+[42:25 2545.3-2548.3] where it will actually lead to an outcome purchase,
+[42:28 2548.3-2550.7] a reservation booked, whatever it might be.
+[42:30 2550.7-2555.2] And so it feels like we are in this short-term window
+[42:35 2555.2-2559.5] where the brain is legitimately on the table for us to kind of look at and
+[42:39 2559.5-2560.7] research and play with.
+[42:41 2561.1-2564.2] And we have to take advantage of that and learn as much about how these models
+[42:44 2564.2-2569.2] think is possible today, because they're only getting smarter to a point where
+[42:49 2569.4-2574.4] it's going to be harder and harder to repeatedly diagnose thought patterns
+[42:54 2574.4-2578.0] as they move, as these things get less transparent and smarter.
+[42:59 2579.1-2579.6] Awesome.
+[43:00 2580.2-2581.5] If no to end on.
+[43:03 2583.3-2584.0] Yeah, it would.
+[43:05 2585.2-2590.4] free. And I, it's really, it's a great visual, but it is kind of haunting me.
+[43:10 2590.4-2595.2] Well, you have to, I think what we've learned is you have to think about these models like
+[43:15 2595.2-2599.3] human brains from, from the lens of a marketer. And so like, we'll do things like
+[43:20 2600.0-2604.0] say incorrect statements to them and see how likely they are to correct us. Because you
+[43:23 2604.0-2607.5] can't just ask AI like what it thinks about a brand or a product. It will just try to please
+[43:27 2607.5-2611.8] you and give you some bullshit answer, but you can use a lot of human psychology tactics
+[43:31 2611.8-2616.0] to find underlying biases and thought processes
+[43:36 2616.0-2617.5] underneath that today.
+[43:37 2617.5-2620.2] And God willing for the next couple of years
+[43:40 2620.2-2621.3] while we build this business,
+[43:41 2621.3-2625.4] but it's scary that it is getting harder and harder.
+[43:45 2625.4-2626.6] Yeah. Well, I think it's great.
+[43:46 2626.6-2628.8] I mean, it's an amazing time to be a company of your scale
+[43:48 2628.8-2630.8] because honestly, if the state of play changes,
+[43:50 2630.8-2631.7] then it changes.
+[43:51 2631.7-2632.5] It's still a surface area
+[43:52 2632.5-2634.7] that brands have infinite money to invest in.
+[43:54 2634.7-2638.7] So it's, you know, whatever the thing is that you can do,
+[43:58 2638.7-2639.7] you know, that's the thing
+[43:59 2639.7-2641.5] that you guys will no doubt be doing.
+[44:01 2641.5-2644.0] And you'll be helping me along the way.
+[44:03 2644.0-2645.0] Truly.
+[44:05 2645.0-2646.8] If only I can get my acronyms right.
+[44:06 2646.8-2648.8] Well, anyway, look, it's Jake.
+[44:08 2648.8-2650.3] It was wonderful to have you on.
+[44:10 2650.3-2651.7] We hope you'll join us again.
+[44:11 2651.7-2656.2] Madeline, as always, thank you for doing this with us,
+[44:16 2656.2-2657.3] for doing this with me.
+[44:17 2657.3-2660.2] And we will see you all next time.

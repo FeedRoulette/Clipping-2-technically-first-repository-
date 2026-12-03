@@ -1,0 +1,156 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 36,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "hook_emoji": "smirk",
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/itrust/itrust.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "emoji_pops": [
+  {
+   "at": 2227.3,
+   "emoji": "smirk"
+  }
+ ],
+ "name": "f5_meme",
+ "words": "/tmp/claude-0/v2/it_emo.aligned.json",
+ "edl": [
+  [
+   2226.05,
+   2227.98
+  ],
+  [
+   2228.3,
+   2233.08
+  ],
+  [
+   2208.56,
+   2209.52
+  ],
+  [
+   2210.49,
+   2211.98
+  ],
+  [
+   2212.64,
+   2213.88
+  ],
+  [
+   2214.24,
+   2215.3
+  ],
+  [
+   2222.3,
+   2225.68
+  ]
+ ],
+ "hook_lines": [
+  [
+   "CRYPTO CEO OWNS",
+   "white"
+  ],
+  [
+   "MEME COINS?!",
+   "black"
+  ]
+ ],
+ "keywords": [
+  "MEME",
+  "COINS",
+  "MAJOR",
+  "TOKENS",
+  "MAG",
+  "SEVEN",
+  "CURIOUS",
+  "BLOCKCHAIN",
+  "RISK",
+  "FARM",
+  "HYBRID"
+ ],
+ "broll": [
+  {
+   "from": 2231.0,
+   "to": 2232.1,
+   "file": "/tmp/claude-0/v2/stock/46991.mp4",
+   "offset": 3.0,
+   "style": "full"
+  },
+  {
+   "from": 2211.0,
+   "to": 2211.9,
+   "file": "/tmp/claude-0/v2/stock/47798.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 2214.4,
+   "to": 2215.2,
+   "file": "/tmp/claude-0/v2/stock/23524.mp4",
+   "offset": 5.0,
+   "style": "card"
+  },
+  {
+   "from": 2224.7,
+   "to": 2225.6,
+   "file": "/tmp/claude-0/v2/stock/45707.mp4",
+   "offset": 4.0,
+   "style": "card"
+  }
+ ],
+ "segments": [
+  [
+   2226.05,
+   2227.98
+  ],
+  [
+   2228.3,
+   2233.08
+  ],
+  [
+   2208.56,
+   2209.52
+  ],
+  [
+   2210.49,
+   2211.98
+  ],
+  [
+   2212.64,
+   2213.88
+  ],
+  [
+   2214.24,
+   2215.3
+  ],
+  [
+   2222.3,
+   2225.68
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out31/05_crypto_ceo_owns_meme_coins.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "lock_edges": [],
+ "grade": [
+  1.12,
+  8,
+  0.88,
+  1.18
+ ]
+}

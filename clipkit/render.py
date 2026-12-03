@@ -111,8 +111,7 @@ def compose_fit(fr, shot, zf):
         return M.compose(fr, shot, max(zf, 1.0) if shot["mode"] != "split" else zf)
     H, W = fr.shape[:2]
     cw = min(W, H * OW / OH / zf)
-    sh = int(round(OH * (cw * OH / OW) / H)) if cw < W else int(round(OW * H / W))
-    sh = min(OH, int(round(OH * zf)))
+    sh = min(OH, int(round(OW * H / cw)))          # KEEP ASPECT (the old 'OH*zf' squashed webcam panels = 'smushed' jitter)
     cx = min(max(shot["x"] * W, cw / 2), W - cw / 2)
     small = M.warp(fr, cx, H / 2, cw, H, OW, sh)
     bg = cv2.resize(cv2.GaussianBlur(cv2.resize(small, (OW // 12, sh // 12)), (0, 0), 2.0), (OW, OH))

@@ -1,0 +1,177 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 36,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "hook_emoji": "eyes",
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/itrust/itrust.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "emoji_pops": [
+  {
+   "at": 1824.0,
+   "emoji": "exploding"
+  }
+ ],
+ "name": "f4_kids",
+ "words": "/tmp/claude-0/v2/it_tril.aligned.json",
+ "edl": [
+  [
+   1846.38,
+   1849.96
+  ],
+  [
+   1823.22,
+   1825.02
+  ],
+  [
+   1825.76,
+   1830.22
+  ],
+  [
+   1830.92,
+   1836.38
+  ],
+  [
+   1850.41,
+   1854.86
+  ],
+  [
+   1898.78,
+   1903.34
+  ],
+  [
+   1903.88,
+   1907.28
+  ]
+ ],
+ "hook_lines": [
+  [
+   "\"MY KIDS WANT CRYPTO\"",
+   "white"
+  ],
+  [
+   "ADVISORS DON'T GET IT",
+   "black"
+  ]
+ ],
+ "keywords": [
+  "HUNDRED",
+  "TRILLION",
+  "ALLOWED",
+  "RECOMMEND",
+  "CRYPTO",
+  "FAMILIES",
+  "KIDS",
+  "NEED",
+  "COMFORTABLE",
+  "UNDERSTAND",
+  "60",
+  "70",
+  "MILLION",
+  "AMERICANS"
+ ],
+ "broll": [
+  {
+   "from": 1832.9,
+   "to": 1834.1,
+   "file": "/tmp/claude-0/v2/stock/25595.mp4",
+   "offset": 5.0,
+   "style": "card"
+  },
+  {
+   "from": 1843.8,
+   "to": 1844.9,
+   "file": "/tmp/claude-0/v2/stock/45976.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 1847.7,
+   "to": 1848.6,
+   "file": "/tmp/claude-0/v2/stock/51395.mp4",
+   "offset": 8.0,
+   "style": "card"
+  },
+  {
+   "from": 1853.4,
+   "to": 1854.8,
+   "file": "/tmp/claude-0/v2/stock/4701.mp4",
+   "offset": 12.0,
+   "style": "card"
+  },
+  {
+   "from": 1899.1,
+   "to": 1901.5,
+   "file": "/tmp/claude-0/v2/stock/46991.mp4",
+   "offset": 6.0,
+   "style": "full"
+  },
+  {
+   "from": 1904.9,
+   "to": 1906.5,
+   "file": "/tmp/claude-0/v2/stock/45704.mp4",
+   "offset": 3.0,
+   "style": "card"
+  }
+ ],
+ "segments": [
+  [
+   1846.38,
+   1849.96
+  ],
+  [
+   1823.22,
+   1825.02
+  ],
+  [
+   1825.76,
+   1830.22
+  ],
+  [
+   1830.92,
+   1836.38
+  ],
+  [
+   1850.41,
+   1854.86
+  ],
+  [
+   1898.78,
+   1903.34
+  ],
+  [
+   1903.88,
+   1907.28
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out31/04_my_kids_want_crypto_advisors_dont_get_it.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "lock_edges": [
+  1846.38,
+  1823.22,
+  1836.38
+ ],
+ "grade": [
+  1.12,
+  8,
+  0.88,
+  1.18
+ ]
+}

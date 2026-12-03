@@ -1,0 +1,172 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 36,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "hook_emoji": "scream",
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/itrust/itrust.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "emoji_pops": [
+  {
+   "at": 546.4,
+   "emoji": "scream"
+  },
+  {
+   "at": 528.5,
+   "emoji": "eyes"
+  }
+ ],
+ "name": "f3_bday",
+ "words": "/tmp/claude-0/v2/it_etf.aligned.json",
+ "edl": [
+  [
+   539.4,
+   543.24
+  ],
+  [
+   543.7,
+   547.3
+  ],
+  [
+   551.38,
+   551.98
+  ],
+  [
+   552.1,
+   556.06
+  ],
+  [
+   513.12,
+   520.32
+  ],
+  [
+   520.77,
+   525.4
+  ],
+  [
+   525.85,
+   529.72
+  ]
+ ],
+ "hook_lines": [
+  [
+   "CLIENTS LEAVE THEIR KID'S",
+   "white"
+  ],
+  [
+   "BIRTHDAY FOR THIS",
+   "black"
+  ]
+ ],
+ "keywords": [
+  "80",
+  "HOURS",
+  "BIRTHDAY",
+  "PARTY",
+  "BLACK",
+  "SWAN",
+  "VOLATILE",
+  "ETF",
+  "24",
+  "7",
+  "MARKET"
+ ],
+ "broll": [
+  {
+   "from": 544.38,
+   "to": 545.3,
+   "file": "/tmp/claude-0/v2/stock/5111.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 546.1,
+   "to": 546.9,
+   "file": "/tmp/claude-0/v2/stock/47012.mp4",
+   "offset": 4.0,
+   "style": "full"
+  },
+  {
+   "from": 513.7,
+   "to": 514.9,
+   "file": "/tmp/claude-0/v2/stock/9607.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 522.1,
+   "to": 522.75,
+   "file": "/tmp/claude-0/v2/stock/47016.mp4",
+   "offset": 5.0,
+   "style": "card"
+  },
+  {
+   "from": 526.6,
+   "to": 527.5,
+   "file": "/tmp/claude-0/v2/stock/28886.mp4",
+   "offset": 2.0,
+   "style": "full"
+  }
+ ],
+ "segments": [
+  [
+   539.4,
+   543.24
+  ],
+  [
+   543.7,
+   547.3
+  ],
+  [
+   551.38,
+   551.98
+  ],
+  [
+   552.1,
+   556.06
+  ],
+  [
+   513.12,
+   520.32
+  ],
+  [
+   520.77,
+   525.4
+  ],
+  [
+   525.85,
+   529.72
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out31/03_clients_leave_their_kids_birthday_for_this.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "lock_edges": [
+  539.4,
+  551.38,
+  551.98,
+  552.1
+ ],
+ "grade": [
+  1.12,
+  8,
+  0.88,
+  1.18
+ ]
+}

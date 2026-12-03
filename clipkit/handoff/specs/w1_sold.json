@@ -1,0 +1,210 @@
+{
+ "theme": {
+  "accent": [
+   64,
+   156,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/willie_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "w1_sold",
+ "words": "/tmp/claude-0/v2/w_sold.aligned.json",
+ "edl": [
+  [
+   222.59,
+   223.93
+  ],
+  [
+   224.33,
+   226.97
+  ],
+  [
+   227.35,
+   228.53
+  ],
+  [
+   236.23,
+   241.39
+  ],
+  [
+   246.05,
+   250.21
+  ],
+  [
+   158.36,
+   159.48
+  ],
+  [
+   196.03,
+   198.39
+  ],
+  [
+   205.95,
+   209.29
+  ],
+  [
+   266.21,
+   267.17
+  ],
+  [
+   268.06,
+   268.94
+  ],
+  [
+   269.47,
+   272.17
+  ],
+  [
+   301.6,
+   302.76
+  ],
+  [
+   303.08,
+   305.48
+  ]
+ ],
+ "hook_lines": [
+  [
+   "SOLD HIS STARTUP FOR $20M+",
+   "white"
+  ],
+  [
+   "STILL CAN'T RETIRE IN LA",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   222.59,
+   223.93
+  ],
+  [
+   224.33,
+   226.97
+  ],
+  [
+   227.35,
+   228.53
+  ],
+  [
+   236.23,
+   241.39
+  ],
+  [
+   246.05,
+   250.21
+  ],
+  [
+   158.36,
+   159.48
+  ],
+  [
+   196.03,
+   198.39
+  ],
+  [
+   205.95,
+   209.29
+  ],
+  [
+   266.21,
+   267.17
+  ],
+  [
+   268.06,
+   268.94
+  ],
+  [
+   269.47,
+   272.17
+  ],
+  [
+   301.6,
+   302.76
+  ],
+  [
+   303.08,
+   305.48
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out32/willie_1_sold_for_20m_still_cant_retire_in_la_v2.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  222.59,
+  223.93,
+  224.33
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "NEVER",
+  "SELL",
+  "PHONE",
+  "RINGING",
+  "MILLIONS",
+  "70%",
+  "24",
+  "LEMONADE",
+  "PAYROLL",
+  "PTSD",
+  "RETIRE",
+  "ANGELES"
+ ],
+ "broll": [
+  {
+   "from": 237.1,
+   "to": 238.4,
+   "file": "/tmp/claude-0/v2/stock/18249.mp4",
+   "offset": 2.0,
+   "style": "full"
+  },
+  {
+   "from": 208.0,
+   "to": 209.3,
+   "file": "/tmp/claude-0/v2/stock/23524.mp4",
+   "offset": 3.0,
+   "style": "card"
+  },
+  {
+   "from": 269.9,
+   "to": 271.6,
+   "file": "/tmp/claude-0/v2/stock/5601.mp4",
+   "offset": 3.0,
+   "style": "card"
+  },
+  {
+   "from": 304.4,
+   "to": 305.45,
+   "file": "/tmp/claude-0/v2/stock/26872.mp4",
+   "offset": 2.0,
+   "style": "full"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 238.0,
+   "emoji": "exploding"
+  }
+ ],
+ "min_fit": 0.55
+}
