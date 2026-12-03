@@ -125,7 +125,7 @@
    1815.04
   ]
  ],
- "out": "/tmp/claude-0/v2/out32/lauren_2_she_grabbed_the_needle_from_his_hand.mp4",
+ "out": "/tmp/claude-0/v2/out33/lauren_2_she_grabbed_the_needle_from_his_hand.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -179,5 +179,6 @@
    "at": 1798.3,
    "emoji": "flushed"
   }
- ]
+ ],
+ "min_fit": 0.55
 }

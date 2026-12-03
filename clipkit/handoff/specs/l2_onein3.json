@@ -1,0 +1,200 @@
+{
+ "theme": {
+  "accent": [
+   180,
+   110,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "jump_zoom": 1.12,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/ep4/lauren_R.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "l2_onein3",
+ "words": "/tmp/claude-0/v2/l_onein3.aligned.json",
+ "edl": [
+  [
+   1540.34,
+   1544.61
+  ],
+  [
+   1545.01,
+   1546.17
+  ],
+  [
+   1546.51,
+   1547.59
+  ],
+  [
+   1529.6,
+   1532.06
+  ],
+  [
+   1532.48,
+   1536.6
+  ],
+  [
+   1548.17,
+   1550.01
+  ],
+  [
+   1552.15,
+   1554.15
+  ],
+  [
+   1555.83,
+   1557.19
+  ],
+  [
+   1557.55,
+   1559.89
+  ],
+  [
+   1559.91,
+   1560.69
+  ],
+  [
+   1560.71,
+   1561.95
+  ],
+  [
+   1562.41,
+   1563.95
+  ],
+  [
+   1566.51,
+   1570.35
+  ]
+ ],
+ "hook_lines": [
+  [
+   "1 IN 3 WOMEN OVER 40",
+   "white"
+  ],
+  [
+   "SECRETLY USE A DONOR",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1540.34,
+   1544.61
+  ],
+  [
+   1545.01,
+   1546.17
+  ],
+  [
+   1546.51,
+   1547.59
+  ],
+  [
+   1529.6,
+   1532.06
+  ],
+  [
+   1532.48,
+   1536.6
+  ],
+  [
+   1548.17,
+   1550.01
+  ],
+  [
+   1552.15,
+   1554.15
+  ],
+  [
+   1555.83,
+   1557.19
+  ],
+  [
+   1557.55,
+   1559.89
+  ],
+  [
+   1559.91,
+   1560.69
+  ],
+  [
+   1560.71,
+   1561.95
+  ],
+  [
+   1562.41,
+   1563.95
+  ],
+  [
+   1566.51,
+   1570.35
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out33/lauren_3_1_in_3_women_over_40_use_an_egg_donor.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "lock_edges": [
+  1540.34
+ ],
+ "min_fit": 0.55,
+ "hook_emoji": "flushed",
+ "keywords": [
+  "ONE",
+  "THREE",
+  "40",
+  "IVF",
+  "DONOR",
+  "JAW",
+  "DROPS",
+  "ONLY",
+  "COMMON",
+  "CELEBRITIES",
+  "TWINS"
+ ],
+ "broll": [
+  {
+   "from": 1548.7,
+   "to": 1549.2,
+   "file": "/tmp/claude-0/v2/stock/17497.mp4",
+   "offset": 4.0,
+   "style": "card"
+  },
+  {
+   "from": 1556.5,
+   "to": 1558.1,
+   "file": "/tmp/claude-0/v2/stock/8575.mp4",
+   "offset": 2.0,
+   "style": "card"
+  },
+  {
+   "from": 1567.5,
+   "to": 1568.9,
+   "file": "/tmp/claude-0/v2/stock/49974.mp4",
+   "offset": 2.0,
+   "style": "full"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1545.6,
+   "emoji": "exploding"
+  }
+ ]
+}

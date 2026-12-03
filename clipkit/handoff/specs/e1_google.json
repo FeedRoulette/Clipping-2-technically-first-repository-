@@ -205,7 +205,7 @@
    583.75
   ]
  ],
- "out": "/tmp/claude-0/v2/out32/ethan_1_3_person_startup_vs_google_v2.mp4",
+ "out": "/tmp/claude-0/v2/out33/ethan_1_3_person_startup_vs_google.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -265,6 +265,7 @@
    "emoji": "skull"
   }
  ],
- "fix_edges": false,
- "min_fit": 0.55
+ "fix_edges": true,
+ "min_fit": 0.55,
+ "fix_reach": 0.08
 }

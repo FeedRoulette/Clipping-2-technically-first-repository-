@@ -21,7 +21,7 @@ CAP_Y, CAP_Y_SPLIT = 1010, 960
 CALM = True              # no shakes, no zoom creep, no caption bounce/tilt, no wobbling cards (user: 'too jittery')
 TAG_T0, TAG_DUR = 0.45, 0.55   # name tag typewriter reveal
 CAP_FLOOR = 1600          # lowest caption bottom edge (user: captions were drifting to the very bottom)
-CAP_GOAL = 1220          # caption centre: just under the chin, nearer the middle of the screen
+CAP_GOAL = 1080          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
 HOOK_TOP_Y = 205          # just below TikTok/Shorts top bar
@@ -333,7 +333,7 @@ def main(spec_path):
         _e = spec["edl"]
         if spec.get("fix_edges", True):                 # never start/stop a piece while a word is still sounding
             import edl2
-            _e, _ch = edl2.fix_edges(_e, M._energy(), locked=spec.get("lock_edges", []), words=words)
+            _e, _ch = edl2.fix_edges(_e, M._energy(), reach=float(spec.get("fix_reach", 0.25)), locked=spec.get("lock_edges", []), words=words)
             print("  edges moved off speech:", _ch, flush=True)
         edl = [[a, a + max(1, round((b - a) * FPS)) / FPS] for a, b in _e]
         # captions = exactly the words heard inside the hand-picked pieces (aligner midpoint), nothing cut, nothing missing

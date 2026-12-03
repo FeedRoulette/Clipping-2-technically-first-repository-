@@ -125,7 +125,7 @@
    1577.42
   ]
  ],
- "out": "/tmp/claude-0/v2/out32/jake_2_your_chatgpt_prompts_are_for_sale_v2.mp4",
+ "out": "/tmp/claude-0/v2/out33/jake_2_your_chatgpt_prompts_are_for_sale.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -183,5 +183,6 @@
    "at": 1576.0,
    "emoji": "police"
   }
- ]
+ ],
+ "min_fit": 0.55
 }
