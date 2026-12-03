@@ -1,0 +1,5 @@
+# Your Facebook login session - never commit this
+browser-profile/
+config.json
+seen.json
+__pycache__/

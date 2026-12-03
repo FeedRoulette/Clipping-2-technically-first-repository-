@@ -1,0 +1,48 @@
+{
+  "ntfy_topic": "CHANGE-ME-to-something-long-and-random-8f3k2",
+  "ntfy_server": "https://ntfy.sh",
+
+  "location": "chicago",
+  "radius_km": 40,
+
+  "check_every_minutes": 4,
+  "headless": false,
+  "quiet_hours": [1, 7],
+
+  "only_condition_new": true,
+  "days_since_listed": 1,
+
+  "exclude_words": [
+    "controller", "box only", "empty box", "broken", "parts", "for parts",
+    "not working", "read description", "trade", "wtb", "looking for",
+    "repair", "skin", "stand", "headset", "case only", "cover"
+  ],
+  "require_any_words": [],
+
+  "searches": [
+    {
+      "name": "Xbox Series X",
+      "query": "xbox series x",
+      "max_price": 450,
+      "title_must_include_any": ["series x", "seriesx", "xsx"]
+    },
+    {
+      "name": "Xbox Series S",
+      "query": "xbox series s",
+      "max_price": 300,
+      "title_must_include_any": ["series s", "seriess", "xss"]
+    },
+    {
+      "name": "PlayStation 5",
+      "query": "ps5 console",
+      "max_price": 450,
+      "title_must_include_any": ["ps5", "playstation 5", "playstation5", "ps 5"]
+    },
+    {
+      "name": "PlayStation 5",
+      "query": "playstation 5",
+      "max_price": 450,
+      "title_must_include_any": ["ps5", "playstation 5", "playstation5", "ps 5"]
+    }
+  ]
+}
