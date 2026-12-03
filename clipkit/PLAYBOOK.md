@@ -1,3 +1,16 @@
+# >>> USER PREFERENCES — READ FIRST (summary of every session so far, Dec 3) <<<
+- Quality over quantity, but find EVERY strong moment. Clips 20–40 s MAX. Open ON the biggest moment (no build-up),
+  fast pace, end on the payoff/reaction. Emotional/explosive moments win. Don't censor violence in films.
+- ZERO clipped words — the user's hardest rule. Every cut: pauses.py (real silence) + probe.py (listen) ;
+  rework if any first/last word comes back mangled. Never cut mid-shot: snap to camera cuts (scenedetect).
+- Captions mid-screen (never low). Title near the top. Widescreen sources: "layout": "movie" (whole frame, blurred
+  fill, never hard-crop faces). Vertical sources with burned-in captions: full-frame, "captions": false.
+- NO slow-motion replays. No B-roll for films. Sound: impacts/risers for drama; soft for feel-good campaigns.
+- ROTATE the look every batch (YouTube spam/zero-view jail): see "Batch log" at the bottom. Unused so far: neon, comic.
+- Campaign briefs: follow them, only provided footage, only true facts in titles.
+- YouTube downloads are blocked from the cloud: ask for a Google Drive link. User is on iPad/phone.
+- Check frames at 8–12 fps around every edit, not 1 fps. Can't hear audio: tell the user to listen.
+
 # ClipKit playbook — VLOG crazy moments (instructions for Claude)
 
 You are the editor. The user sends a vlog (usually a Google Drive link) and wants short vertical clips of the
