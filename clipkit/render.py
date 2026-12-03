@@ -351,6 +351,19 @@ def main(spec_path):
     for a_, b_, *_ in sorted(spec["segments"]):                     # only scan the pieces we use
         plan += M.analyze(a_ - 0.3, b_ + 0.4)
     plan.sort(key=lambda p: p["t0"])
+    # ONE horizontal position for the whole clip (user: 'so jittery'): per-shot face x made the picture slide up to
+    # ~250 px sideways at every cut. Use the duration-weighted median x of the speaker's single shots.
+    _sg = [p for p in plan if p.get("mode") == "single"]
+    if _sg and spec.get("lock_x", True):
+        _xs = sorted((p["x"], p["t1"] - p["t0"]) for p in _sg)
+        _half, _acc, _X = sum(d for _, d in _xs) / 2, 0.0, _xs[0][0]
+        for _x, _d in _xs:
+            _acc += _d
+            if _acc >= _half:
+                _X = _x; break
+        for p in _sg:
+            p["x"] = _X
+        print(f"  locked x = {_X:.3f}", flush=True)
     # SNAP CUTS TO CAMERA SWITCHES: the podcast's own editors switch cameras on the same pauses we cut on, so a piece that
     # starts/ends a few frames away from their camera switch shows a 1-5 frame sliver of the other camera = stutter.
     # Move the piece edge onto the camera switch whenever that only trims/extends silence (never a word).
@@ -704,7 +717,10 @@ def main(spec_path):
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
                                                         for fx0, fy0, fx1, fy1 in _cap_faces)
-                if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
+                if shot["mode"] != "split" and _lay_cap_y is not None and spec.get("fixed_caps", True) and not _br_full:
+                    _cap_ci, _cap_target, _hit = ci, float(_lay_cap_y), False   # ONE caption height for the whole clip: no jumping
+                    s, rot = 1.0, 0.0                                            # no grow-in either
+                elif ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
                     _floor = min(cap_hi, CAP_FLOOR)            # never down at the very bottom of the screen
                     for fx0, fy0, fx1, fy1 in _cap_faces:
