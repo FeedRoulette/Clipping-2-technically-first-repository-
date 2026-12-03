@@ -322,7 +322,7 @@ def main(spec_path):
     wd.mkdir(exist_ok=True)
     words = []
     for w in json.load(open(spec["words"])):
-        if words and (w["w"].startswith(("-", ".", "%")) and w["w"][:2] != ". ") and w["s"] - words[-1]["e"] < 0.6:
+        if words and (w["w"].startswith(("-", ".", "%", ",")) and w["w"][:2] != ". ") and w["s"] - words[-1]["e"] < 0.6:
             words[-1] = dict(words[-1], w=words[-1]["w"] + w["w"], e=w["e"])
         else:
             words.append(w)
@@ -367,12 +367,12 @@ def main(spec_path):
         for c_ in cam_cuts:
             if a_ < c_ <= a_ + 0.22 and _quiet(a_, c_):            # sliver at the start: trim it
                 a_ = c_; moved += 1; break
-            if a_ - 0.22 <= c_ < a_ and _quiet(c_, a_):            # switch just before: start on it
+            if False and a_ - 0.22 <= c_ < a_ and _quiet(c_, a_):  # never EXTEND a piece: unaligned fillers ('you know') leak in
                 a_ = c_; moved += 1; break
         for c_ in reversed(cam_cuts):
             if b_ - 0.22 <= c_ < b_ and _quiet(c_, b_):            # sliver at the end: trim it
                 b_ = c_; moved += 1; break
-            if b_ < c_ <= b_ + 0.22 and _quiet(b_, c_):            # switch just after: run to it
+            if False and b_ < c_ <= b_ + 0.22 and _quiet(b_, c_):  # never EXTEND a piece (same reason)
                 b_ = c_; moved += 1; break
         edl[k_] = [a_, a_ + max(1, round((b_ - a_) * FPS)) / FPS]
     mp = M.Map(edl)
