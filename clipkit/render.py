@@ -24,7 +24,7 @@ CAP_FLOOR = 1600          # lowest caption bottom edge (user: captions were drif
 CAP_GOAL = 1080          # caption centre: just under the chin, nearer the middle of the screen
 HOOK_TOP = 300
 HOOK_CY = None            # None = hook at the top (user preference)
-HOOK_TOP_Y = 205          # just below TikTok/Shorts top bar
+HOOK_TOP_Y = 180          # just below TikTok/Shorts top bar
 HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
@@ -529,7 +529,7 @@ def main(spec_path):
                 pass                                     # 2nd change within 0.25 s: never toggle the zoom twice (stutter)
             elif prev_key is not None and prev_key[0] == si:
                 jumps += 1
-                if spec.get("jump_zoom"):                  # alternate punch-in on same-camera cuts: hides the head jump
+                if False and spec.get("jump_zoom"):                  # alternate punch-in on same-camera cuts: hides the head jump
                     base_z = float(spec["jump_zoom"]) if jumps % 2 else 1.0
                 else:
                     base_z = 1.0 if spec.get("edit") == "v3" else (1.06 if jumps % 2 else 1.0)
@@ -551,11 +551,11 @@ def main(spec_path):
             ch_p = min(Hs * 0.62, shot["fh"] * Hs * 3.2)
             img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
         else:
-            lk = (si, piece, shot["mode"])
+            lk = ("clip", shot["mode"])   # ONE framing for the whole clip: no size/position change at cuts (user: jitter, awkward zooms)
             img = compose_fit(fr, shot, (z * _layout[lk][0]) if (lk in _layout and shot["mode"] != "split") else (z if shot["mode"] != "split" else 1.0 + pz))
         # LAYOUT LOCKED PER SHOT (no per-frame re-framing = no wobble): pull back a little if needed so the face sits
         # just under the title and the caption fits right under the chin, nearer the centre
-        lk = (si, piece, shot["mode"])
+        lk = ("clip", shot["mode"])   # ONE framing for the whole clip: no size/position change at cuts (user: jitter, awkward zooms)
         fb0 = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)
         if not _br_on and shot["mode"] != "split":
@@ -573,11 +573,11 @@ def main(spec_path):
                     img = compose_fit(fr, shot, z * f_)
                     fb0 = face_boxes(img) or fb0
                     top_ = min(b[1] for b in fb0)
-                _layout[lk] = [f_, max(-400.0, min(760.0, hook_bottom + 20 - top_)), max(b[3] for b in fb0), 0]
+                _layout[lk] = [f_, max(-400.0, min(760.0, hook_bottom + 8 - top_)), max(b[3] for b in fb0), 0]
             else:                                               # safety: only if he leans under the title for 6+ frames
                 L_ = _layout[lk]
                 L_[3] = L_[3] + 1 if top_ + L_[1] < hook_bottom - 40 else 0
-                if L_[3] >= 6:                                  # re-frame target; GLIDE there (a 1-frame snap reads as a glitch)
+                if False and L_[3] >= 6:                                  # re-frame target; GLIDE there (a 1-frame snap reads as a glitch)
                     L_.append(max(-400.0, min(760.0, hook_bottom + 20 - top_))) if len(L_) < 5 else L_.__setitem__(4, max(-400.0, min(760.0, hook_bottom + 20 - top_)))
                     L_[3] = 0
                     print(f"  re-frame under title @ {t:.2f}s -> {L_[4]:.0f}", flush=True)
@@ -586,7 +586,7 @@ def main(spec_path):
             _cur_lay = _layout[lk]
         if _cur_lay is not None:
             _need_drop = _cur_lay[1]
-            _lay_cap_y = min(cap_hi - 110, max(CAP_GOAL - 60, _cur_lay[2] + _cur_lay[1] + 118))
+            _lay_cap_y = min(cap_hi - 110, _cur_lay[2] + _cur_lay[1] + 48)   # caption top TOUCHES the chin
         _first = False
         hk_k = 1.0
         if t < hook_end + 0.45:
@@ -709,7 +709,7 @@ def main(spec_path):
                     _floor = min(cap_hi, CAP_FLOOR)            # never down at the very bottom of the screen
                     for fx0, fy0, fx1, fy1 in _cap_faces:
                         if fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1:
-                            below, above = fy1 + h2 + 10, fy0 - h2 - 10
+                            below, above = fy1 + h2 - 4, fy0 - h2 - 10
                             if below + h2 < _floor:
                                 _cap_target = below
                             elif above - h2 > hook_bottom + 10:
@@ -758,7 +758,7 @@ def main(spec_path):
                 paste(img, logo[0], OW / 2, logo[1])
         # v3: soften same-camera jump cuts with a 3-frame blend from the last frame before the cut
         if spec.get("edit") == "v3":
-            if prev_key is not None and jumps and not spec.get("jump_zoom") and key_start <= t < key_start + 3 / FPS and _last is not None:
+            if False and prev_key is not None and jumps and not spec.get("jump_zoom") and key_start <= t < key_start + 3 / FPS and _last is not None:
                 k = (t - key_start) * FPS
                 a_ = [0.6, 0.3, 0.1][min(2, int(round(k)))]
                 img = cv2.addWeighted(_last, a_, img, 1 - a_, 0)
