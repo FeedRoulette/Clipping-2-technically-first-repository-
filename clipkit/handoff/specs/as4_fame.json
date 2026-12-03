@@ -1,0 +1,157 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   214,
+   0
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "as4_fame",
+ "words": "/tmp/claude-0/v2/a_fame.aligned.json",
+ "edl": [
+  [
+   1084.54,
+   1085.55
+  ],
+  [
+   1086.05,
+   1087.655
+  ],
+  [
+   1088.0,
+   1089.685
+  ],
+  [
+   1090.31,
+   1091.24
+  ],
+  [
+   1092.08,
+   1095.97
+  ],
+  [
+   1096.675,
+   1098.3
+  ],
+  [
+   1099.0,
+   1101.2
+  ],
+  [
+   1109.335,
+   1111.38
+  ],
+  [
+   1116.78,
+   1118.735
+  ]
+ ],
+ "hook_lines": [
+  [
+   "SPEED CAN'T EVEN",
+   "white"
+  ],
+  [
+   "BUY A PACK OF GUM",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1084.54,
+   1085.55
+  ],
+  [
+   1086.05,
+   1087.655
+  ],
+  [
+   1088.0,
+   1089.685
+  ],
+  [
+   1090.31,
+   1091.24
+  ],
+  [
+   1092.08,
+   1095.97
+  ],
+  [
+   1096.675,
+   1098.3
+  ],
+  [
+   1099.0,
+   1101.2
+  ],
+  [
+   1109.335,
+   1111.38
+  ],
+  [
+   1116.78,
+   1118.735
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out40/aspire_04_speed_cant_even_buy_gum.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "skull",
+ "keywords": [
+  "DELI",
+  "GUM",
+  "MALL",
+  "RESTAURANT",
+  "FAMILY",
+  "ONE",
+  "PERSON",
+  "SPEED",
+  "EARTH",
+  "EVERYWHERE",
+  "WORLDWIDE"
+ ],
+ "broll": [
+  {
+   "from": 1116.8,
+   "to": 1118.7,
+   "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+   "offset": 539.0,
+   "style": "full"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 1100.4,
+   "emoji": "eyes"
+  }
+ ],
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

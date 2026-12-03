@@ -351,19 +351,34 @@ def main(spec_path):
     for a_, b_, *_ in sorted(spec["segments"]):                     # only scan the pieces we use
         plan += M.analyze(a_ - 0.3, b_ + 0.4)
     plan.sort(key=lambda p: p["t0"])
-    # ONE horizontal position for the whole clip (user: 'so jittery'): per-shot face x made the picture slide up to
-    # ~250 px sideways at every cut. Use the duration-weighted median x of the speaker's single shots.
+    # ONE framing per CAMERA (user: 'so jittery'): per-shot face x made the picture slide up to ~250 px sideways at every
+    # cut. Shots of the same camera (similar face size + position) are grouped; each group gets its duration-weighted
+    # median x/y/fh. A webcam source = one group = one framing for the whole clip.
     _sg = [p for p in plan if p.get("mode") == "single"]
     if _sg and spec.get("lock_x", True):
-        _xs = sorted((p["x"], p["t1"] - p["t0"]) for p in _sg)
-        _half, _acc, _X = sum(d for _, d in _xs) / 2, 0.0, _xs[0][0]
-        for _x, _d in _xs:
-            _acc += _d
-            if _acc >= _half:
-                _X = _x; break
-        for p in _sg:
-            p["x"] = _X
-        print(f"  locked x = {_X:.3f}", flush=True)
+        _groups = []
+        for p in sorted(_sg, key=lambda q: q["t0"]):
+            for g in _groups:
+                r = g[0]
+                if abs(p["fh"] - r["fh"]) < 0.25 * max(p["fh"], r["fh"]) and abs(p["x"] - r["x"]) < 0.16 and abs(p.get("y", 0.5) - r.get("y", 0.5)) < 0.15:
+                    g.append(p)
+                    break
+            else:
+                _groups.append([p])
+
+        def _wmed(ps, k):
+            xs = sorted((q.get(k, 0.5), q["t1"] - q["t0"]) for q in ps)
+            half, acc = sum(d for _, d in xs) / 2, 0.0
+            for v, d in xs:
+                acc += d
+                if acc >= half:
+                    return v
+            return xs[-1][0]
+        for gi, g in enumerate(_groups):
+            X, Y, F = _wmed(g, "x"), _wmed(g, "y"), _wmed(g, "fh")
+            for p in g:
+                p["x"], p["y"], p["fh"], p["cam"] = X, Y, F, gi
+            print(f"  camera {gi}: {len(g)} shots locked x={X:.3f} y={Y:.3f} fh={F:.3f}", flush=True)
     # SNAP CUTS TO CAMERA SWITCHES: the podcast's own editors switch cameras on the same pauses we cut on, so a piece that
     # starts/ends a few frames away from their camera switch shows a 1-5 frame sliver of the other camera = stutter.
     # Move the piece edge onto the camera switch whenever that only trims/extends silence (never a word).
@@ -564,11 +579,11 @@ def main(spec_path):
             ch_p = min(Hs * 0.62, shot["fh"] * Hs * 3.2)
             img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
         else:
-            lk = ("clip", shot["mode"])   # ONE framing for the whole clip: no size/position change at cuts (user: jitter, awkward zooms)
+            lk = ("clip", shot["mode"], shot.get("cam", 0))   # ONE framing per camera for the whole clip (user: jitter)
             img = compose_fit(fr, shot, (z * _layout[lk][0]) if (lk in _layout and shot["mode"] != "split") else (z if shot["mode"] != "split" else 1.0 + pz))
         # LAYOUT LOCKED PER SHOT (no per-frame re-framing = no wobble): pull back a little if needed so the face sits
         # just under the title and the caption fits right under the chin, nearer the centre
-        lk = ("clip", shot["mode"])   # ONE framing for the whole clip: no size/position change at cuts (user: jitter, awkward zooms)
+        lk = ("clip", shot["mode"], shot.get("cam", 0))
         fb0 = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)
         if not _br_on and shot["mode"] != "split":

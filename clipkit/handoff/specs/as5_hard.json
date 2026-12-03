@@ -1,0 +1,123 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   90,
+   60
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "as5_hard",
+ "words": "/tmp/claude-0/v2/a_hard.aligned.json",
+ "edl": [
+  [
+   1795.445,
+   1798.455
+  ],
+  [
+   1800.255,
+   1801.56
+  ],
+  [
+   1803.74,
+   1806.02
+  ],
+  [
+   1807.95,
+   1812.065
+  ],
+  [
+   1813.935,
+   1814.935
+  ],
+  [
+   1816.12,
+   1819.02
+  ],
+  [
+   1820.49,
+   1821.575
+  ]
+ ],
+ "hook_lines": [
+  [
+   "200M FOLLOWERS",
+   "white"
+  ],
+  [
+   "HE CAN'T SLOW DOWN",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1795.445,
+   1798.455
+  ],
+  [
+   1800.255,
+   1801.56
+  ],
+  [
+   1803.74,
+   1806.02
+  ],
+  [
+   1807.95,
+   1812.065
+  ],
+  [
+   1813.935,
+   1814.935
+  ],
+  [
+   1816.12,
+   1819.02
+  ],
+  [
+   1820.49,
+   1821.575
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out40/aspire_05_200m_followers_cant_slow_down.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "fire",
+ "keywords": [
+  "EASY",
+  "HARDEST",
+  "MAINTENANCE",
+  "200",
+  "MILLION",
+  "GROW",
+  "SLOW",
+  "BUSINESS"
+ ],
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

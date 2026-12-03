@@ -1,0 +1,149 @@
+{
+ "theme": {
+  "accent": [
+   0,
+   230,
+   118
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "name": "as3_money",
+ "words": "/tmp/claude-0/v2/a_money.aligned.json",
+ "edl": [
+  [
+   2300.755,
+   2303.25
+  ],
+  [
+   2305.97,
+   2307.45
+  ],
+  [
+   2314.505,
+   2319.17
+  ],
+  [
+   2339.08,
+   2341.12
+  ],
+  [
+   2352.055,
+   2355.255
+  ],
+  [
+   2385.73,
+   2387.0
+  ],
+  [
+   2387.4,
+   2388.785
+  ],
+  [
+   2410.405,
+   2412.625
+  ],
+  [
+   2425.71,
+   2426.965
+  ]
+ ],
+ "hook_lines": [
+  [
+   "6 FIGURES AT 15",
+   "white"
+  ],
+  [
+   "HE ONLY BOUGHT 2 CARS",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   2300.755,
+   2303.25
+  ],
+  [
+   2305.97,
+   2307.45
+  ],
+  [
+   2314.505,
+   2319.17
+  ],
+  [
+   2339.08,
+   2341.12
+  ],
+  [
+   2352.055,
+   2355.255
+  ],
+  [
+   2385.73,
+   2387.0
+  ],
+  [
+   2387.4,
+   2388.785
+  ],
+  [
+   2410.405,
+   2412.625
+  ],
+  [
+   2425.71,
+   2426.965
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out40/aspire_03_six_figures_at_15_only_two_cars.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "eyes",
+ "keywords": [
+  "15",
+  "SIX",
+  "FIGURES",
+  "PC",
+  "INVESTING",
+  "TWO",
+  "CARS",
+  "CONTENT",
+  "MOM",
+  "HOUSE",
+  "JEWELRY",
+  "MONEY"
+ ],
+ "emoji_pops": [
+  {
+   "at": 2387.9,
+   "emoji": "party"
+  }
+ ],
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

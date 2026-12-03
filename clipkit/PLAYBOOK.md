@@ -334,3 +334,21 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Moments: "wide bar, not a loose bar". Scan the WHOLE episode for anything a stranger would stop for: a surprising
   story with a payoff, a hot take with a number, useful advice people relate to, a big money figure plus a founder's
   fix. The bar for quality stays the same; still drop anything without stakes for a general viewer.
+
+## Leaks found by verify (Dec 3, batch 2)
+- The camera-switch snap used to EXTEND pieces up to 0.22s into "silence". The aligner had missed a mumbled "you know", so it leaked in. Pieces are now only ever trimmed, never extended.
+- An aligner "I think" at a start was really "like, like". Always audition the first piece and start on a word after a real pause.
+- Numbers split into tokens ("$20" + ",000") rendered as "$20". Comma tokens are now merged into the previous word.
+- A mumbled "you know" glued onto the next word ("know|some", no gap) is missed by both the aligner and audition-of-the-piece. Only verify.py on the full render catches it. Fix: find the 10 ms energy dip just before the real word and cut there (Willie 1617.23 → 1617.38).
+
+## JITTER root cause (Dec 3, user: "unwatchable")
+- Video: every piece got its own face-centred x from the shot analysis (Willie 0.46/0.41/0.54/0.47). Webcam panels are cropped (min_fit), so the picture slid sideways up to ~250 px at every cut. Now one x for the whole clip (duration-weighted median, `lock_x`).
+- Captions: re-placed per chunk by the face dodge and grown in 0.94→1. Now one fixed caption height for the whole clip, touching the chin from the locked layout, with no grow-in (`fixed_caps`). The dodge only runs during full-screen b-roll.
+- Still to avoid: cutting tiny breaths (<0.4 s). Every cut is a head jump, so only cut real dead air, fillers or stutters, and merge contiguous pieces.
+
+## Campaign briefs (Google Doc) + multi-camera studio (Dec 3, Aspire / IShowSpeed)
+- Read the brief first: `curl -sL "https://docs.google.com/document/d/<ID>/export?format=txt"` (use format=html to get the link targets: logo Dropbox, content folder).
+- Aspire brief: ONLY footage from the episode. No stock B-roll; use the episode's own inserts (stream crowd footage, PC shots). Aspire logo on every clip (`logo` spec, white version). Music allowed but never louder than the voice. Hooks must be true, with no exaggeration.
+- Multi-camera: map every camera switch (frame-diff > 18 on a 96x54 grey frame), thumbnail each shot, and never keep a listener cutaway under the speaker's words. Drop the line or end before it.
+- The framing lock is now PER CAMERA (shots grouped by face size and position). One fixed framing per angle, so cuts never slide.
+- `jittercheck.py OUT.mp4` tracks the face per frame. DRIFT (the face slides >25px with no picture cut) must be 0 before sending.

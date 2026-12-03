@@ -1,0 +1,106 @@
+{
+ "theme": {
+  "accent": [
+   80,
+   170,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "as2_lonely",
+ "words": "/tmp/claude-0/v2/a_lonely.aligned.json",
+ "edl": [
+  [
+   1154.36,
+   1157.145
+  ],
+  [
+   1160.675,
+   1165.07
+  ],
+  [
+   1165.7,
+   1167.85
+  ],
+  [
+   1172.72,
+   1180.87
+  ]
+ ],
+ "hook_lines": [
+  [
+   "MILLIONS WATCH HIM",
+   "white"
+  ],
+  [
+   "THEN IT'S JUST HIM",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1154.36,
+   1157.145
+  ],
+  [
+   1160.675,
+   1165.07
+  ],
+  [
+   1165.7,
+   1167.85
+  ],
+  [
+   1172.72,
+   1180.87
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out40/aspire_02_millions_watch_him_then_its_just_him.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "cry",
+ "keywords": [
+  "MILLIONS",
+  "INDONESIA",
+  "HOTEL",
+  "HUMAN",
+  "LONELY",
+  "EMOTIONS"
+ ],
+ "broll": [
+  {
+   "from": 1161.3,
+   "to": 1163.6,
+   "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+   "offset": 534.3,
+   "style": "full"
+  }
+ ],
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

@@ -1,0 +1,153 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   105,
+   180
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "as1_mom",
+ "words": "/tmp/claude-0/v2/a_mom.aligned.json",
+ "edl": [
+  [
+   883.715,
+   885.935
+  ],
+  [
+   887.28,
+   889.935
+  ],
+  [
+   890.165,
+   893.24
+  ],
+  [
+   908.345,
+   915.265
+  ],
+  [
+   951.1,
+   952.95
+  ],
+  [
+   952.95,
+   953.78
+  ],
+  [
+   954.7,
+   955.45
+  ],
+  [
+   956.06,
+   957.16
+  ],
+  [
+   942.08,
+   943.05
+  ],
+  [
+   943.375,
+   944.115
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HIS MOM DIDN'T GET IT",
+   "white"
+  ],
+  [
+   "SO HE MOVED TO DAD'S",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   883.715,
+   885.935
+  ],
+  [
+   887.28,
+   889.935
+  ],
+  [
+   890.165,
+   893.24
+  ],
+  [
+   908.345,
+   915.265
+  ],
+  [
+   951.1,
+   952.95
+  ],
+  [
+   952.95,
+   953.78
+  ],
+  [
+   954.7,
+   955.45
+  ],
+  [
+   956.06,
+   957.16
+  ],
+  [
+   942.08,
+   943.05
+  ],
+  [
+   943.375,
+   944.115
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out40/aspire_01_his_mom_didnt_get_streaming.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "cry",
+ "keywords": [
+  "MOM",
+  "YOUTUBE",
+  "INTERNET",
+  "$20",
+  "PAYCHECK",
+  "HOUSE",
+  "DAD'S",
+  "REASON"
+ ],
+ "emoji_pops": [
+  {
+   "at": 891.3,
+   "emoji": "scream"
+  }
+ ],
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}
