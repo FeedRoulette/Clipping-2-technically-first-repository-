@@ -352,3 +352,4 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Multi-camera: map every camera switch (frame-diff > 18 on a 96x54 grey frame), thumbnail each shot, and never keep a listener cutaway under the speaker's words. Drop the line or end before it.
 - The framing lock is now PER CAMERA (shots grouped by face size and position). One fixed framing per angle, so cuts never slide.
 - `jittercheck.py OUT.mp4` tracks the face per frame. DRIFT (the face slides >25px with no picture cut) must be 0 before sending.
+- Studio cameras (not webcams): use `fit` 0.6 (one size for every camera, so the box never changes at camera switches), `head_gap` 110 (hair clears the title) and `chin_off` 75 (here the YuNet box ends AT the chin; the webcam value was -30). Always do a 4 s test render with one piece per camera and look at it before the full renders. The renderer prints `layout ...` per camera.

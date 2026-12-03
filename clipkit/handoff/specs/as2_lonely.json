@@ -102,5 +102,8 @@
   "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
   "width": 520,
   "cy": 1560
- }
+ },
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75
 }
