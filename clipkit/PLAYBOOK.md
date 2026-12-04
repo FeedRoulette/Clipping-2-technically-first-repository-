@@ -1,5 +1,16 @@
 # ClipKit playbook — instructions for Claude
 
+## NON-NEGOTIABLES (read first, every podcast, every time — the user spent weeks on these)
+1. QUALITY OVER QUANTITY. Wide bar, not a loose bar. 0 clips is an acceptable answer. Ranked best first.
+2. NO JITTER: no zooms, no punch-ins, no glides, no re-framing. One fixed framing per camera (`lock_x`, `fit`). Captions one fixed height per camera (`fixed_caps`), no bounce. Run `jittercheck.py` (background must not slide).
+3. NO CUT WORDS, NO FILLERS, NO DEAD AIR, NO STUTTERS: cut lists via `wordcut.py`, listen with `audition.py`, check energy dips by hand on glued words, and `verify.py` must show FILLERS none / DEAD AIR none / full words.
+4. Jump straight into the moment: first words = the claim/emotion. Bing on frame 1. Short true stakes hook (2 lines, ~20 chars), on screen the whole clip.
+5. Captions NEVER on the face: they touch the chin. Title never over the head/hair (`head_gap`, `chin_off`). Test-render 4 s per camera before full renders.
+6. Never show a listener cutaway under the speaker's words. Map camera switches first.
+7. Client brief rules override defaults (logo, footage-only-from-episode = no stock, true hooks).
+8. 15–35 s clips. Vary accent colours per clip. No name tags. More B-roll when allowed. One batch per podcast.
+9. Every new lesson goes into THIS file and the code, committed and pushed, immediately.
+
 You are the editor. The user sends a podcast (usually a Google Drive link) and wants short vertical clips that
 stop the scroll. Everything must stay **free** (no paid APIs, no subscriptions). Read `STYLE.md` first — those are
 the user's rules and they are not optional. Deliver finished MP4s in the chat (send the files), ranked best first.
