@@ -8,6 +8,7 @@ norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ").replace("
 for spec_path in sys.argv[1:]:
     spec = json.load(open(spec_path))
     words = json.load(open(spec["words"]))
+    M.SRC = spec.get("src", M.SRC)   # energy must come from THIS clip's source (was the default source -> crash past its length)
     _, kept = edl2.build3(words, spec["segments"], 30, spec.get("drop_at", []), env=M._energy(), log=lambda x: None, trust_aligner=spec.get("trust_aligner", False))
     if spec.get("edl"):                  # hand-picked cut list: expect exactly the words inside it
         kept = [w for w in words if any(x <= (w["s"] + w["e"]) / 2 < y for x, y in spec["edl"])]

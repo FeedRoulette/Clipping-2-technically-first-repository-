@@ -25,6 +25,10 @@
  "edl": [
   [
    726.295,
+   728.32
+  ],
+  [
+   728.7,
    731.83
   ],
   [
@@ -49,6 +53,10 @@
  "segments": [
   [
    726.295,
+   728.32
+  ],
+  [
+   728.7,
    731.83
   ],
   [
@@ -60,7 +68,7 @@
    748.185
   ]
  ],
- "out": "/tmp/claude-0/v2/out46/aspire_13_two_hour_stream_in_his_head.mp4",
+ "out": "/tmp/claude-0/v2/out47/aspire_13_two_hour_stream_in_his_head.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [

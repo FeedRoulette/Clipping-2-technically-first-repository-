@@ -108,7 +108,7 @@
    1497.16
   ]
  ],
- "out": "/tmp/claude-0/v2/out46/aspire_12_doesnt_stream_as_much_anymore.mp4",
+ "out": "/tmp/claude-0/v2/out47/aspire_12_doesnt_stream_as_much_anymore.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -141,5 +141,15 @@
   "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
   "width": 520,
   "cy": 1560
- }
+ },
+ "broll": [
+  {
+   "from": 1473.4,
+   "to": 1475.85,
+   "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+   "offset": 395.9,
+   "style": "full"
+  }
+ ],
+ "broll_min_t": 1.5
 }

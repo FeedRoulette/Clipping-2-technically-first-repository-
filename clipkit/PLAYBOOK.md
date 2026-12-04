@@ -380,3 +380,9 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   in v2 because of this; verify can't tell (it sees Emma's face as "speaker visible"). Set `broll_min_t` in the spec
   when a cover must start early, and ALWAYS look at a 1 fps contact sheet for listener faces.
 - Full-screen b-roll is now static by default (the old snap-zoom + push broke "no zooms"; `broll_zoom: true` to re-enable).
+- verify.py used the DEFAULT source's audio energy for every spec (crashed past that file's length). Fixed: it sets
+  `M.SRC = spec["src"]`. If verify prints nothing for a clip, it crashed: rerun and read the traceback.
+- A captioned "CAN CAN" in the contact sheet = a repeat the audition merged. Read the caption strip word by word.
+- When the speaker's first word starts under the previous shot (listener on screen), cover the whole opening line with
+  same-episode footage that matches the words (old stream footage under "I don't stream as much"), with `broll_min_t`.
+- Wait loops: never put `exit` inside an `until` condition; use a function that returns 1.
