@@ -32,10 +32,6 @@
    2307.45
   ],
   [
-   2314.505,
-   2319.17
-  ],
-  [
    2339.08,
    2341.12
   ],
@@ -80,10 +76,6 @@
    2307.45
   ],
   [
-   2314.505,
-   2319.17
-  ],
-  [
    2339.08,
    2341.12
   ],
@@ -108,7 +100,7 @@
    2426.965
   ]
  ],
- "out": "/tmp/claude-0/v2/out40/aspire_03_six_figures_at_15_only_two_cars.mp4",
+ "out": "/tmp/claude-0/v2/out41/aspire_03_six_figures_at_15_only_two_cars.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -125,8 +117,6 @@
   "15",
   "SIX",
   "FIGURES",
-  "PC",
-  "INVESTING",
   "TWO",
   "CARS",
   "CONTENT",
