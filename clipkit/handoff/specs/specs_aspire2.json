@@ -1,0 +1,162 @@
+[
+ {
+  "name": "as6_fifa",
+  "outname": "aspire_06_fifa_his_first_thought_wasnt_money",
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "words": "a_fifa",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "theme": {
+   "accent": [
+    170,
+    110,
+    255
+   ]
+  },
+  "music": 595,
+  "hook_lines": [
+   [
+    "FIFA LET HIM STREAM GAMES",
+    "white"
+   ],
+   [
+    "HE WASN'T THINKING ABOUT MONEY",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "eyes",
+  "keywords": [
+   "BROADCASTERS",
+   "TRADITIONAL",
+   "TV",
+   "CRAZY",
+   "STREAM",
+   "GAMES",
+   "MONEY",
+   "SATISFYING",
+   "PEOPLE",
+   "NUMBER",
+   "ONE",
+   "RULE",
+   "CONTENT"
+  ],
+  "edl": [
+   [
+    1663.68,
+    1667.3
+   ],
+   [
+    1672.845,
+    1673.88
+   ],
+   [
+    1677.74,
+    1681.27
+   ],
+   [
+    1694.765,
+    1696.65
+   ],
+   [
+    1698.84,
+    1700.025
+   ],
+   [
+    1711.965,
+    1713.94
+   ],
+   [
+    1713.94,
+    1716.29
+   ],
+   [
+    1719.875,
+    1721.67
+   ],
+   [
+    1722.75,
+    1723.4
+   ],
+   [
+    1724.44,
+    1725.44
+   ]
+  ]
+ },
+ {
+  "name": "as7_school",
+  "outname": "aspire_07_back_to_school_nobody_would_talk_to_him",
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "words": "a_school",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "theme": {
+   "accent": [
+    0,
+    220,
+    220
+   ]
+  },
+  "music": 22,
+  "hook_lines": [
+   [
+    "HE TRIED GOING BACK TO SCHOOL",
+    "white"
+   ],
+   [
+    "NOBODY WOULD TALK TO HIM",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "cry",
+  "keywords": [
+   "NORMAL",
+   "TEENAGE",
+   "SCHOOL",
+   "16",
+   "KICKED",
+   "REGULAR",
+   "KID",
+   "ISOLATED",
+   "NOBODY",
+   "FRIENDS"
+  ],
+  "edl": [
+   [
+    335.025,
+    337.18
+   ],
+   [
+    337.435,
+    341.91
+   ],
+   [
+    344.61,
+    347.425
+   ],
+   [
+    349.16,
+    351.62
+   ],
+   [
+    351.66,
+    352.56
+   ],
+   [
+    353.28,
+    355.46
+   ]
+  ],
+  "broll": [
+   {
+    "from": 337.25,
+    "to": 339.02,
+    "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+    "offset": 541.5,
+    "style": "full"
+   }
+  ]
+ }
+]

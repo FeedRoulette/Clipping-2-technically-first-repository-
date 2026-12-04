@@ -1,0 +1,129 @@
+{
+ "theme": {
+  "accent": [
+   0,
+   220,
+   220
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "as7_school",
+ "words": "/tmp/claude-0/v2/a_school.aligned.json",
+ "edl": [
+  [
+   335.025,
+   337.18
+  ],
+  [
+   337.435,
+   341.91
+  ],
+  [
+   344.61,
+   347.425
+  ],
+  [
+   349.16,
+   351.62
+  ],
+  [
+   351.66,
+   352.56
+  ],
+  [
+   353.28,
+   355.46
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE TRIED GOING BACK TO SCHOOL",
+   "white"
+  ],
+  [
+   "NOBODY WOULD TALK TO HIM",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   335.025,
+   337.18
+  ],
+  [
+   337.435,
+   341.91
+  ],
+  [
+   344.61,
+   347.425
+  ],
+  [
+   349.16,
+   351.62
+  ],
+  [
+   351.66,
+   352.56
+  ],
+  [
+   353.28,
+   355.46
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out42/aspire_07_back_to_school_nobody_would_talk_to_him.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "cry",
+ "keywords": [
+  "NORMAL",
+  "TEENAGE",
+  "SCHOOL",
+  "16",
+  "KICKED",
+  "REGULAR",
+  "KID",
+  "ISOLATED",
+  "NOBODY",
+  "FRIENDS"
+ ],
+ "broll": [
+  {
+   "from": 337.25,
+   "to": 339.02,
+   "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+   "offset": 541.5,
+   "style": "full"
+  }
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

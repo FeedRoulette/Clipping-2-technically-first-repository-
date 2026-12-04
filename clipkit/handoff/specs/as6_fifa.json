@@ -1,0 +1,155 @@
+{
+ "theme": {
+  "accent": [
+   170,
+   110,
+   255
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "name": "as6_fifa",
+ "words": "/tmp/claude-0/v2/a_fifa.aligned.json",
+ "edl": [
+  [
+   1663.68,
+   1667.3
+  ],
+  [
+   1672.845,
+   1673.88
+  ],
+  [
+   1677.74,
+   1681.27
+  ],
+  [
+   1694.765,
+   1696.65
+  ],
+  [
+   1698.84,
+   1700.025
+  ],
+  [
+   1711.965,
+   1713.94
+  ],
+  [
+   1713.94,
+   1716.29
+  ],
+  [
+   1719.875,
+   1721.67
+  ],
+  [
+   1722.75,
+   1723.4
+  ],
+  [
+   1724.44,
+   1725.44
+  ]
+ ],
+ "hook_lines": [
+  [
+   "FIFA LET HIM STREAM GAMES",
+   "white"
+  ],
+  [
+   "HE WASN'T THINKING ABOUT MONEY",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1663.68,
+   1667.3
+  ],
+  [
+   1672.845,
+   1673.88
+  ],
+  [
+   1677.74,
+   1681.27
+  ],
+  [
+   1694.765,
+   1696.65
+  ],
+  [
+   1698.84,
+   1700.025
+  ],
+  [
+   1711.965,
+   1713.94
+  ],
+  [
+   1713.94,
+   1716.29
+  ],
+  [
+   1719.875,
+   1721.67
+  ],
+  [
+   1722.75,
+   1723.4
+  ],
+  [
+   1724.44,
+   1725.44
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out42/aspire_06_fifa_his_first_thought_wasnt_money.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "eyes",
+ "keywords": [
+  "BROADCASTERS",
+  "TRADITIONAL",
+  "TV",
+  "CRAZY",
+  "STREAM",
+  "GAMES",
+  "MONEY",
+  "SATISFYING",
+  "PEOPLE",
+  "NUMBER",
+  "ONE",
+  "RULE",
+  "CONTENT"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}
