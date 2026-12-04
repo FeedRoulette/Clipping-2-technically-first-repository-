@@ -1,0 +1,139 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   140,
+   0
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "as8_disc",
+ "words": "/tmp/claude-0/v2/a_disc.aligned.json",
+ "edl": [
+  [
+   394.38,
+   395.73
+  ],
+  [
+   399.26,
+   401.58
+  ],
+  [
+   402.1,
+   403.12
+  ],
+  [
+   403.26,
+   409.17
+  ],
+  [
+   409.425,
+   411.55
+  ],
+  [
+   485.645,
+   491.545
+  ],
+  [
+   493.235,
+   494.77
+  ]
+ ],
+ "hook_lines": [
+  [
+   "8 YEARS OF STREAMING",
+   "white"
+  ],
+  [
+   "LONGEST BREAK: 1 MONTH",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   394.38,
+   395.73
+  ],
+  [
+   399.26,
+   401.58
+  ],
+  [
+   402.1,
+   403.12
+  ],
+  [
+   403.26,
+   409.17
+  ],
+  [
+   409.425,
+   411.55
+  ],
+  [
+   485.645,
+   491.545
+  ],
+  [
+   493.235,
+   494.77
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out46/aspire_08_longest_break_one_month.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "fire",
+ "keywords": [
+  "DISCIPLINED",
+  "EVERY",
+  "DAY",
+  "SINGLE",
+  "TENNESSEE",
+  "GATLINBURG",
+  "SETUP",
+  "STREAM",
+  "BREAK",
+  "ONE",
+  "MONTH",
+  "13"
+ ],
+ "broll": [
+  {
+   "from": 409.04,
+   "to": 410.68,
+   "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+   "offset": 395.8,
+   "style": "full"
+  }
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   0,
+   170
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "as11_persist",
+ "words": "/tmp/claude-0/v2/a_persist.aligned.json",
+ "edl": [
+  [
+   3226.135,
+   3228.73
+  ],
+  [
+   3229.81,
+   3231.675
+  ],
+  [
+   3233.09,
+   3234.82
+  ],
+  [
+   3240.37,
+   3245.065
+  ],
+  [
+   3247.05,
+   3250.085
+  ],
+  [
+   3251.06,
+   3252.48
+  ],
+  [
+   3254.505,
+   3256.09
+  ]
+ ],
+ "hook_lines": [
+  [
+   "WHAT IF HIS BRAND FAILS?",
+   "white"
+  ],
+  [
+   "SPEED ISN'T SCARED",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   3226.135,
+   3228.73
+  ],
+  [
+   3229.81,
+   3231.675
+  ],
+  [
+   3233.09,
+   3234.82
+  ],
+  [
+   3240.37,
+   3245.065
+  ],
+  [
+   3247.05,
+   3250.085
+  ],
+  [
+   3251.06,
+   3252.48
+  ],
+  [
+   3254.505,
+   3256.09
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out46/aspire_11_not_scared_of_nothing.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "fire",
+ "keywords": [
+  "CONCERNED",
+  "NOTHING",
+  "WRONG",
+  "CONSISTENT",
+  "PERSISTENT",
+  "SUCCESSFUL",
+  "MENTAL",
+  "FAILING",
+  "KEEP",
+  "GOING",
+  "GOOD",
+  "SCARED"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

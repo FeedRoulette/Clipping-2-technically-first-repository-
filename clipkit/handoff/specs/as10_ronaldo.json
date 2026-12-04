@@ -1,0 +1,130 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   45,
+   85
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "name": "as10_ronaldo",
+ "words": "/tmp/claude-0/v2/a_ronaldo.aligned.json",
+ "edl": [
+  [
+   3377.8,
+   3380.16
+  ],
+  [
+   3380.98,
+   3385.155
+  ],
+  [
+   3386.625,
+   3389.87
+  ],
+  [
+   3390.575,
+   3392.48
+  ],
+  [
+   3393.18,
+   3394.755
+  ],
+  [
+   3395.235,
+   3398.04
+  ],
+  [
+   3402.625,
+   3406.74
+  ]
+ ],
+ "hook_lines": [
+  [
+   "WHO SPEED WANTS TO BE",
+   "white"
+  ],
+  [
+   "SOMEBODY LIKE RONALDO",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   3377.8,
+   3380.16
+  ],
+  [
+   3380.98,
+   3385.155
+  ],
+  [
+   3386.625,
+   3389.87
+  ],
+  [
+   3390.575,
+   3392.48
+  ],
+  [
+   3393.18,
+   3394.755
+  ],
+  [
+   3395.235,
+   3398.04
+  ],
+  [
+   3402.625,
+   3406.74
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out46/aspire_10_somebody_like_ronaldo.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "fire",
+ "keywords": [
+  "FIRST",
+  "STEP",
+  "RONALDO",
+  "DISCIPLINED",
+  "HARDWORKING",
+  "EXPLORE",
+  "GRIND",
+  "PLAY",
+  "KIDS",
+  "INSPIRED",
+  "ASPIRATION",
+  "ASPIRE"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

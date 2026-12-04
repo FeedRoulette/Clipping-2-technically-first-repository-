@@ -1,0 +1,96 @@
+{
+ "theme": {
+  "accent": [
+   255,
+   120,
+   90
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "as13_brain",
+ "words": "/tmp/claude-0/v2/a_brain.aligned.json",
+ "edl": [
+  [
+   726.295,
+   731.83
+  ],
+  [
+   734.68,
+   743.115
+  ],
+  [
+   743.265,
+   748.185
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE CAN PLAN A 2-HOUR STREAM",
+   "white"
+  ],
+  [
+   "IN HIS HEAD",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   726.295,
+   731.83
+  ],
+  [
+   734.68,
+   743.115
+  ],
+  [
+   743.265,
+   748.185
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out46/aspire_13_two_hour_stream_in_his_head.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "hook_emoji": "scream",
+ "keywords": [
+  "BRAIN",
+  "NOBODY",
+  "GOOD",
+  "ITINERARY",
+  "SCRIPT",
+  "VISUALIZE",
+  "TWO",
+  "STREAM",
+  "REPS",
+  "HEAD"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

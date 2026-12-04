@@ -1,0 +1,512 @@
+[
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as8_disc",
+  "outname": "aspire_08_longest_break_one_month",
+  "words": "a_disc",
+  "theme": {
+   "accent": [
+    255,
+    140,
+    0
+   ]
+  },
+  "music": 122,
+  "hook_lines": [
+   [
+    "8 YEARS OF STREAMING",
+    "white"
+   ],
+   [
+    "LONGEST BREAK: 1 MONTH",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "fire",
+  "keywords": [
+   "DISCIPLINED",
+   "EVERY",
+   "DAY",
+   "SINGLE",
+   "TENNESSEE",
+   "GATLINBURG",
+   "SETUP",
+   "STREAM",
+   "BREAK",
+   "ONE",
+   "MONTH",
+   "13"
+  ],
+  "edl": [
+   [
+    394.38,
+    395.73
+   ],
+   [
+    399.26,
+    401.58
+   ],
+   [
+    402.1,
+    403.12
+   ],
+   [
+    403.26,
+    409.17
+   ],
+   [
+    409.425,
+    411.55
+   ],
+   [
+    485.645,
+    491.545
+   ],
+   [
+    493.235,
+    494.77
+   ]
+  ],
+  "broll": [
+   {
+    "from": 409.04,
+    "to": 410.68,
+    "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+    "offset": 395.8,
+    "style": "full"
+   }
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as9_bark",
+  "outname": "aspire_09_barking_since_he_was_11",
+  "words": "a_bark",
+  "theme": {
+   "accent": [
+    160,
+    255,
+    40
+   ]
+  },
+  "music": 587,
+  "hook_lines": [
+   [
+    "HE'S BEEN BARKING",
+    "white"
+   ],
+   [
+    "SINCE HE WAS 11",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "skull",
+  "keywords": [
+   "NAME",
+   "FAST",
+   "FOOTBALL",
+   "SPEED",
+   "PERSONALITY",
+   "SAME",
+   "KID",
+   "BARKING",
+   "VIDEOS",
+   "11",
+   "EXPRESSIVE",
+   "DANCING",
+   "LAUGHING"
+  ],
+  "edl": [
+   [
+    797.045,
+    799.64
+   ],
+   [
+    800.23,
+    801.595
+   ],
+   [
+    804.305,
+    806.87
+   ],
+   [
+    815.6,
+    820.965
+   ],
+   [
+    821.635,
+    822.39
+   ],
+   [
+    827.345,
+    828.285
+   ],
+   [
+    828.93,
+    833.68
+   ]
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as10_ronaldo",
+  "outname": "aspire_10_somebody_like_ronaldo",
+  "words": "a_ronaldo",
+  "theme": {
+   "accent": [
+    255,
+    45,
+    85
+   ]
+  },
+  "music": 595,
+  "hook_lines": [
+   [
+    "WHO SPEED WANTS TO BE",
+    "white"
+   ],
+   [
+    "SOMEBODY LIKE RONALDO",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "fire",
+  "keywords": [
+   "FIRST",
+   "STEP",
+   "RONALDO",
+   "DISCIPLINED",
+   "HARDWORKING",
+   "EXPLORE",
+   "GRIND",
+   "PLAY",
+   "KIDS",
+   "INSPIRED",
+   "ASPIRATION",
+   "ASPIRE"
+  ],
+  "edl": [
+   [
+    3377.8,
+    3380.16
+   ],
+   [
+    3380.98,
+    3385.155
+   ],
+   [
+    3386.625,
+    3389.87
+   ],
+   [
+    3390.575,
+    3392.48
+   ],
+   [
+    3393.18,
+    3394.755
+   ],
+   [
+    3395.235,
+    3398.04
+   ],
+   [
+    3402.625,
+    3406.74
+   ]
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as11_persist",
+  "outname": "aspire_11_not_scared_of_nothing",
+  "words": "a_persist",
+  "theme": {
+   "accent": [
+    255,
+    0,
+    170
+   ]
+  },
+  "music": 22,
+  "hook_lines": [
+   [
+    "WHAT IF HIS BRAND FAILS?",
+    "white"
+   ],
+   [
+    "SPEED ISN'T SCARED",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "fire",
+  "keywords": [
+   "CONCERNED",
+   "NOTHING",
+   "WRONG",
+   "CONSISTENT",
+   "PERSISTENT",
+   "SUCCESSFUL",
+   "MENTAL",
+   "FAILING",
+   "KEEP",
+   "GOING",
+   "GOOD",
+   "SCARED"
+  ],
+  "edl": [
+   [
+    3226.135,
+    3228.73
+   ],
+   [
+    3229.81,
+    3231.675
+   ],
+   [
+    3233.09,
+    3234.82
+   ],
+   [
+    3240.37,
+    3245.065
+   ],
+   [
+    3247.05,
+    3250.085
+   ],
+   [
+    3251.06,
+    3252.48
+   ],
+   [
+    3254.505,
+    3256.09
+   ]
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as12_worried",
+  "outname": "aspire_12_doesnt_stream_as_much_anymore",
+  "words": "a_worried",
+  "theme": {
+   "accent": [
+    60,
+    255,
+    170
+   ]
+  },
+  "music": 22,
+  "hook_lines": [
+   [
+    "SPEED DOESN'T STREAM",
+    "white"
+   ],
+   [
+    "AS MUCH ANYMORE",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "eyes",
+  "keywords": [
+   "STREAM",
+   "ANYMORE",
+   "BUSINESS",
+   "24/7",
+   "WORRIED",
+   "THREE",
+   "FOUR",
+   "WEEK",
+   "FANS",
+   "QUALITY",
+   "TIME"
+  ],
+  "edl": [
+   [
+    1466.8,
+    1469.55
+   ],
+   [
+    1473.485,
+    1475.8
+   ],
+   [
+    1477.995,
+    1485.085
+   ],
+   [
+    1485.48,
+    1486.565
+   ],
+   [
+    1486.91,
+    1488.485
+   ],
+   [
+    1489.47,
+    1490.845
+   ],
+   [
+    1491.355,
+    1492.715
+   ],
+   [
+    1493.24,
+    1495.285
+   ],
+   [
+    1495.895,
+    1497.16
+   ]
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as13_brain",
+  "outname": "aspire_13_two_hour_stream_in_his_head",
+  "words": "a_brain",
+  "theme": {
+   "accent": [
+    255,
+    120,
+    90
+   ]
+  },
+  "music": 587,
+  "hook_lines": [
+   [
+    "HE CAN PLAN A 2-HOUR STREAM",
+    "white"
+   ],
+   [
+    "IN HIS HEAD",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "scream",
+  "keywords": [
+   "BRAIN",
+   "NOBODY",
+   "GOOD",
+   "ITINERARY",
+   "SCRIPT",
+   "VISUALIZE",
+   "TWO",
+   "STREAM",
+   "REPS",
+   "HEAD"
+  ],
+  "edl": [
+   [
+    726.295,
+    731.83
+   ],
+   [
+    734.68,
+    743.115
+   ],
+   [
+    743.265,
+    748.185
+   ]
+  ]
+ },
+ {
+  "src": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
+  "sr": true,
+  "fix_edges": false,
+  "min_fit": 0.72,
+  "name": "as14_classical",
+  "outname": "aspire_14_workout_music_is_classical",
+  "words": "a_classical",
+  "theme": {
+   "accent": [
+    255,
+    185,
+    0
+   ]
+  },
+  "music": 595,
+  "hook_lines": [
+   [
+    "SPEED'S WORKOUT MUSIC?",
+    "white"
+   ],
+   [
+    "CLASSICAL",
+    "accent"
+   ]
+  ],
+  "hook_emoji": "skull",
+  "keywords": [
+   "WORKOUT",
+   "SPRINTING",
+   "SURPRISED",
+   "CLASSICAL",
+   "MUSIC",
+   "COMPOSERS",
+   "WORKING"
+  ],
+  "edl": [
+   [
+    3466.9,
+    3468.2
+   ],
+   [
+    3469.2,
+    3470.7
+   ],
+   [
+    3471.1,
+    3471.75
+   ],
+   [
+    3472.75,
+    3473.35
+   ],
+   [
+    3473.6,
+    3477.0
+   ],
+   [
+    3477.7,
+    3479.9
+   ],
+   [
+    3480.5,
+    3480.85
+   ],
+   [
+    3483.75,
+    3484.6
+   ],
+   [
+    3485.1,
+    3487.18
+   ],
+   [
+    3487.68,
+    3489.95
+   ]
+  ]
+ }
+]
