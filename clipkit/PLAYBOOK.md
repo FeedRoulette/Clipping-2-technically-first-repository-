@@ -364,3 +364,15 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - The framing lock is now PER CAMERA (shots grouped by face size and position). One fixed framing per angle, so cuts never slide.
 - `jittercheck.py OUT.mp4` tracks the face per frame. DRIFT (the face slides >25px with no picture cut) must be 0 before sending.
 - Studio cameras (not webcams): use `fit` 0.6 (one size for every camera, so the box never changes at camera switches), `head_gap` 110 (hair clears the title) and `chin_off` 75 (here the YuNet box ends AT the chin; the webcam value was -30). Always do a 4 s test render with one piece per camera and look at it before the full renders. The renderer prints `layout ...` per camera.
+
+## Rescan lessons (Dec 4, Aspire clips 06-07)
+- Read the render log's `camera N: k shots locked` lines. A camera group with **1 shot** whose x/y differs from the
+  big group of the SAME camera means the picture re-frames on that piece (jittercheck showed DRIFT 100-158 px at the
+  end of the FIFA clip). Drop or swap that piece; don't ship a re-frame.
+- verify's verbatim pass catches repeats that the aligned words hide ("That's the, that's the number one rule" showed
+  up only in verify). Fix by starting on the energy dip before the SECOND copy (audition each candidate start).
+- verify DEAD AIR inside one piece (a 0.6 s pause before "got kicked out"): split the piece at the silence.
+- Removing a pause can push a clip under 15 s: add the next adjacent true line, never padding.
+- Captions read from the aligned words: fix ASR brand misspellings there ("ISO speed" -> "IShowSpeed.") before rendering.
+- Listener cutaway on a key line: cover it with a full-screen b-roll insert from the SAME episode (brief: no stock).
+- Skip moments where people talk over each other or that end on a listener shot (the "1M subs in a week" bit).
