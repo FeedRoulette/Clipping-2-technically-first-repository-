@@ -358,9 +358,8 @@ def main(spec_path):
     if _sg and spec.get("lock_x", True):
         _groups = []
         for p in sorted(_sg, key=lambda q: q["t0"]):
-            for g in _groups:
-                r = g[0]
-                if abs(p["fh"] - r["fh"]) < 0.25 * max(p["fh"], r["fh"]) and abs(p["x"] - r["x"]) < 0.16 and abs(p.get("y", 0.5) - r.get("y", 0.5)) < 0.15:
+            for g in _groups:   # single-linkage: close to ANY shot already in the group (comparing to g[0] only split one camera in two)
+                if any(abs(p["fh"] - r["fh"]) < 0.25 * max(p["fh"], r["fh"]) and abs(p["x"] - r["x"]) < 0.16 and abs(p.get("y", 0.5) - r.get("y", 0.5)) < 0.15 for r in g):
                     g.append(p)
                     break
             else:
