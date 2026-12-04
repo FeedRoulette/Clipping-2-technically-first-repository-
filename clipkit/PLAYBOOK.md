@@ -376,3 +376,7 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Captions read from the aligned words: fix ASR brand misspellings there ("ISO speed" -> "IShowSpeed.") before rendering.
 - Listener cutaway on a key line: cover it with a full-screen b-roll insert from the SAME episode (brief: no stock).
 - Skip moments where people talk over each other or that end on a listener shot (the "1M subs in a week" bit).
+- B-roll that starts before ~4 s is SILENTLY SKIPPED (hook protection). The school clip shipped Emma under Speed's words
+  in v2 because of this; verify can't tell (it sees Emma's face as "speaker visible"). Set `broll_min_t` in the spec
+  when a cover must start early, and ALWAYS look at a 1 fps contact sheet for listener faces.
+- Full-screen b-roll is now static by default (the old snap-zoom + push broke "no zooms"; `broll_zoom: true` to re-enable).

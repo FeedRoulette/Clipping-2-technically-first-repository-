@@ -444,7 +444,7 @@ def main(spec_path):
     brolls = []
     for b in spec.get("broll", []):
         t0, t1 = mp.out(b["from"]), mp.out(b["to"])
-        if t0 < spec.get("hook_seconds", 3.6) + 0.4:        # never cover the hook with b-roll
+        if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
             continue
         cap = cv2.VideoCapture(b["file"])
         cap.set(cv2.CAP_PROP_POS_MSEC, b.get("offset", 1.0) * 1000)
@@ -686,7 +686,7 @@ def main(spec_path):
                 # full-screen cutaway: snap-zoom in, slow push, quick out
                 fb = bfr[min(len(bfr) - 1, int((t - t0) * bfps))]
                 u = (t - t0) / 0.14
-                zz = (1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)
+                zz = ((1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)) if spec.get("broll_zoom", False) else 1.0   # NO zoom by default (user: no zooms/punch-ins)
                 full = M.cover(fb, OW, OH, zz)
                 a = min(1.0, (t1 - t) / 0.08)
                 img = full if a >= 1 else cv2.addWeighted(full, a, img, 1 - a, 0)

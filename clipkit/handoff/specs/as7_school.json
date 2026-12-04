@@ -29,10 +29,14 @@
   ],
   [
    337.435,
+   340.46
+  ],
+  [
+   341.03,
    341.91
   ],
   [
-   344.61,
+   343.7,
    347.425
   ],
   [
@@ -65,10 +69,14 @@
   ],
   [
    337.435,
+   340.46
+  ],
+  [
+   341.03,
    341.91
   ],
   [
-   344.61,
+   343.7,
    347.425
   ],
   [
@@ -84,7 +92,7 @@
    355.46
   ]
  ],
- "out": "/tmp/claude-0/v2/out42/aspire_07_back_to_school_nobody_would_talk_to_him.mp4",
+ "out": "/tmp/claude-0/v2/out44/aspire_07_back_to_school_nobody_would_talk_to_him.mp4",
  "hook_max": 150,
  "pause": 0.4,
  "grade": [
@@ -111,8 +119,8 @@
  ],
  "broll": [
   {
-   "from": 337.25,
-   "to": 339.02,
+   "from": 337.2,
+   "to": 339.05,
    "file": "/tmp/claude-0/drive_dl/aspire/pod.mp4",
    "offset": 541.5,
    "style": "full"
@@ -125,5 +133,6 @@
   "file": "/tmp/claude-0/drive_dl/aspire/logo/logo1.png",
   "width": 520,
   "cy": 1560
- }
+ },
+ "broll_min_t": 1.5
 }
