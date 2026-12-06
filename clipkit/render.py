@@ -1,4 +1,7 @@
-"""Renderer: turns a clip spec (JSON) into a finished 1080x1920 clip. usage: python3 render.py spec.json"""
+"""v3 renderer: huge poppy captions (1-2 words, bouncing highlight boxes), bigger lower hook with drop-in,
+B-roll as animated pop-in cards, emoji stickers with wiggle, punchline impacts (zoom punch, flash, shake, stamp),
+sound effects. usage: python3 make3.py spec.json
+"""
 import bisect, json, math, re, subprocess, sys
 from pathlib import Path
 import cv2
@@ -6,14 +9,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
-import editor as M
+import make as M
 
-CODE = Path(__file__).resolve().parent
-ASSETS = CODE / "assets"
-CAP_FONT = str(ASSETS / "fonts" / "Montserrat-Black.ttf")
-HOOK_FONT = str(ASSETS / "fonts" / "Anton-Regular.ttf")
-EMOJI = ASSETS / "emoji"
-SFX = ASSETS / "sfx"
+CODE = Path(__file__).parent
+CAP_FONT = str(CODE / "fonts" / "Montserrat-Black.ttf")
+HOOK_FONT = str(CODE / "fonts" / "Anton-Regular.ttf")
+EMOJI = CODE / "emoji"
+SFX = Path("/tmp/claude-0/v2/sfx")
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
 _grade_lut = None
@@ -137,7 +139,7 @@ def face_boxes(img):
     """speaker faces in a 1080x1920 frame as (x0, y0, x1, y1), padded to include forehead and chin"""
     global _fdet
     if _fdet is None:
-        _fdet = cv2.FaceDetectorYN.create(str(M.ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (270, 480), 0.6, 0.3, 50)
+        _fdet = cv2.FaceDetectorYN.create(str(M.CODE / "yunet.onnx"), "", (270, 480), 0.6, 0.3, 50)
     _fdet.setInputSize((270, 480))
     d = _fdet.detect(cv2.resize(img, (270, 480)))[1]
     out = []
@@ -282,14 +284,6 @@ def stamp(text, color):
 # ------------------------------------------------------------------ main
 def main(spec_path):
     spec = json.load(open(spec_path))
-    def res(p):
-        q = Path(p)
-        return str(q if q.is_absolute() or q.exists() else ASSETS / q)
-    spec["music"] = res(spec["music"])
-    for b in spec.get("broll", []):
-        b["file"] = res(b["file"])
-    if spec.get("logo"):
-        spec["logo"]["file"] = res(spec["logo"]["file"])
     THEME["accent"] = spec.get("theme", {}).get("accent")
     _cc.clear()
     if spec.get("src"):
@@ -304,7 +298,7 @@ def main(spec_path):
         _orig_warp = getattr(M, "_orig_warp", M.warp)
         M._orig_warp = _orig_warp
         _sr = cv2.dnn_superres.DnnSuperResImpl_create()
-        _sr.readModel(str(ASSETS / "sr" / "FSRCNN_x3.pb")); _sr.setModel("fsrcnn", 3)
+        _sr.readModel(str(Path(__file__).parent / "sr" / "FSRCNN_x3.pb")); _sr.setModel("fsrcnn", 3)
 
         def warp_sr(fr, cx, cy, cw, ch, w, h):
             Hh, Ww = fr.shape[:2]
@@ -318,7 +312,7 @@ def main(spec_path):
             return _orig_warp(up, (cx - x0) * 3, (cy - y0) * 3, cw * 3, ch * 3, w, h)
         M.warp = warp_sr
     name = spec["name"]
-    wd = Path(spec.get("work_dir", Path(spec_path).parent)) / f"build_{name}"
+    wd = Path(spec_path).parent / f"build4_{name}"
     wd.mkdir(exist_ok=True)
     words = []
     for w in json.load(open(spec["words"])):
@@ -471,7 +465,7 @@ def main(spec_path):
         if logo:                                         # name tag types itself in: typewriter ticks
             sfx += [(TAG_T0 + k * TAG_DUR / 8 - 0.107, "1125", 0.32) for k in range(8)]
         sfx.append((-0.30, "1489", 0.30))                # whoosh into the first frame (pairs with the blur-in)
-    if spec.get("start_bing"):                           # bright "bing" on frame 1: grabs the ear before the first word
+    if spec.get("start_bing"):                           # "snap into place" hit on frame 1 (user-picked snapD = 1125 crack + 2182 thump): grabs the ear before the first word
         sfx.append((0.0, str(spec["start_bing"]), float(spec.get("start_bing_vol", 0.45))))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
                           "-f", "f32le", "-"], capture_output=True).stdout
@@ -484,7 +478,7 @@ def main(spec_path):
           f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
           f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,"
           (f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]" if not spec.get("outro") else "anull[mu]"),   # outro: music runs on into the tail
-          f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get('duck_ratio', 4)}:attack=30:release=450[md]"]
+          f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get("duck_ratio", 4)}:attack=30:release=450[md]"]
     labs = ["[v]", "[md]"]
     for k, (t, sid, vol) in enumerate(sfx):
         inputs += ["-i", str(SFX / f"{sid}.mp3")]
@@ -643,7 +637,7 @@ def main(spec_path):
                 if spec.get("edit") == "v3" and t >= hook_end:
                     a_ = min(1.0, (t - hook_end) / 0.3)
                     img = cv2.addWeighted(full_img, a_, img, 1 - a_, 0)
-        bf = int(spec.get("bottom_fade", 420))           # hide set branding / sponsor logos on the desk at the bottom edge
+        bf = int(spec.get("bottom_fade", 420))             # hide set branding / sponsor logos on the desk at the bottom edge
         if bf:
             global _bf_mask
             if _bf_mask is None or _bf_mask.shape[0] != bf:
@@ -666,7 +660,7 @@ def main(spec_path):
             if prev_key is not None and t - key_start < 3 / FPS and _held is not None and i not in _hold_frames:
                 global _fdet
                 if _fdet is None:
-                    _fdet = cv2.FaceDetectorYN.create(str(M.ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (270, 480), 0.6, 0.3, 50)
+                    _fdet = cv2.FaceDetectorYN.create(str(M.CODE / "yunet.onnx"), "", (270, 480), 0.6, 0.3, 50)
                 _sm = cv2.resize(img, (270, 480))
                 if _fdet.detect(_sm)[1] is None:          # mid-dissolve / empty frame: keep the last good picture
                     _hold_frames.add(i)

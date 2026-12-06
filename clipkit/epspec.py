@@ -6,7 +6,7 @@ for o in json.load(open(sys.argv[1])):
     d = json.load(open(V + "v4_n1_conf.json"))
     for k in ("lock_edges", "logo", "broll", "emoji_pops", "keywords", "hook_emoji"):
         d.pop(k, None)
-    d.update({"grade": [1.06, 4, 0.95, 1.1], "hook_max": 150, "start_bing": "586", "edit": "v3", "max_len": 38})
+    d.update({"grade": [1.06, 4, 0.95, 1.1], "hook_max": 150, "start_bing": "snapD", "edit": "v3", "max_len": 38})
     d.update(o)
     d["segments"] = d["edl"]
     for b in d.get("broll", []):

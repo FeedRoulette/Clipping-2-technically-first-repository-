@@ -9,7 +9,8 @@ UA = {"User-Agent": "Mozilla/5.0"}
 MUSIC = {122: "Slow Rain (moody beat)", 349: "Basketball Training (energetic)", 587: "Discover (uplifting)",
          595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)"}
 SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)",
-       2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)"}
+       2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)",
+       2182: "low thump (layered into snapD start hit)"}
 STOCK = {  # id: what it shows
     46991: "bitcoin stack", 38731: "golden bitcoins", 47799: "bitcoin circuit", 45704: "bitcoin + cash + chart",
     18305: "banknotes falling", 18249: "$100 bills rotating", 47005: "pile of cash", 9520: "dollars falling",
@@ -45,3 +46,11 @@ for i in list(STOCK) + [int(x) for x in sys.argv[1:]]:
     ok = get(f"https://assets.mixkit.co/videos/{i}/{i}-1080.mp4", A / "stock" / f"{i}.mp4") or \
          get(f"https://assets.mixkit.co/videos/{i}/{i}-720.mp4", A / "stock" / f"{i}.mp4")
     print("stock", i, STOCK.get(i, "extra"), ok)
+
+# user-picked opening "snap into place" hit (Dec 6): 1125 crack + 2182 thump at 0.7 -> sfx/snapD.mp3 (spec start_bing "snapD")
+import subprocess
+if (A / "sfx" / "1125.mp3").exists() and (A / "sfx" / "2182.mp3").exists():
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(A / "sfx" / "1125.mp3"), "-i", str(A / "sfx" / "2182.mp3"),
+                    "-filter_complex", "[0]volume=1.0[a];[1]volume=0.7[b];[a][b]amix=inputs=2:normalize=0",
+                    "-ar", "48000", "-ac", "2", "-b:a", "192k", str(A / "sfx" / "snapD.mp3")], check=True)
+    print("sfx snapD built")

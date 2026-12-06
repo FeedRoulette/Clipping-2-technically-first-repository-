@@ -13,7 +13,7 @@ spec = json.load(open(sys.argv[1]))
 o = spec.get("outro") or {}
 out = Path(spec["out"])
 meta = json.load(open(str(out) + ".meta.json"))
-SECS = float(o.get("secs", 2.0))
+SECS = float(o.get("secs", 0.75))   # user: "you see it and it's gone" -- under a second, long enough to read 4 words
 OW, OH = 1080, 1920
 fr = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=r_frame_rate",
                      "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
@@ -72,11 +72,11 @@ enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_f
                        stdin=subprocess.PIPE)
 for i in range(N):
     t = i / FPS
-    k = ss(t / 0.45)
+    k = ss(t / 0.10)                                             # near-instant blur cut
     desat = blurred * 0.55 + gray * 0.45                        # calm, slightly desaturated
     bg = last * (1 - k * band) + (desat * 0.42) * (k * band)   # blur + darken only the middle band
     img = Image.fromarray(cv2.cvtColor(np.clip(bg, 0, 255).astype(np.uint8), cv2.COLOR_BGR2RGB)).convert("RGBA")
-    a = ss((t - 0.25) / 0.45)
+    a = ss((t - 0.04) / 0.10)
     if a > 0:
         arr = np.asarray(img).astype(np.float32)
         sa = (sh_a * a / 255.0)[:, :, None]
@@ -84,7 +84,7 @@ for i in range(N):
         ta = (TXT[:, :, 3:4] / 255.0) * a
         arr[:, :, :3] = arr[:, :, :3] * (1 - ta) + TXT[:, :, :3] * ta
         img = Image.fromarray(arr.astype(np.uint8))
-    r = ss((t - 0.35) / 0.55)
+    r = ss((t - 0.06) / 0.18)
     if r > 0:
         dr = ImageDraw.Draw(img)
         hw = RULE_W * r
@@ -101,7 +101,7 @@ mdb = spec.get("music_db", -25)
 aud = out.with_suffix(".tail.m4a")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{meta['mstart'] + meta['tot']:.3f}", "-stream_loop", "-1", "-i", meta["music"],
                 "-t", f"{SECS:.3f}", "-af", f"aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={mdb}:TP=-6,"
-                f"afade=t=in:d=0.08,afade=t=out:st={SECS - 1.1:.3f}:d=1.1", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
+                f"afade=t=in:d=0.04,afade=t=out:st={max(0, SECS - 0.35):.3f}:d=0.35", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
 final = out.with_suffix(".outro.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(tail), "-i", str(aud), "-filter_complex",
                 "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a][2:a]concat=n=2:v=0:a=1[a]", "-map", "[v]", "-map", "[a]",

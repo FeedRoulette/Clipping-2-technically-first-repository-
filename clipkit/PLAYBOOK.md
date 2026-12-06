@@ -397,3 +397,13 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   A partial blur band left hard seams — blur the whole frame.
 - Drive "Quota exceeded / too many downloads" on gdown: anonymous quota. Retry every 10 min in the background, or
   download through the user's connected Google Drive (Composio GOOGLEDRIVE_DOWNLOAD_FILE).
+
+## Dec 6 — snap + end-card speed (user feedback)
+- Opening sound: user wants a "down to earth snap into place" (NOT a finger snap, NOT a ding). `start_bing` now defaults to `snapD`
+  (1125 crack + 2182 thump, built by fetch_assets.py) until the user picks a final one from the audition (F–L candidates in progress).
+- End card ("LIKE FOR MORE insights"): must be gone almost instantly — the user says even ~1 s kills retention. Default `secs` 0.75:
+  blur cut in 0.10 s, text up by ~0.14 s, readable ~0.6 s, then the clip ends. Full-frame blur + sharp handle logo is approved.
+- Watermark = the correct podcast's handle logo for each platform version, visible for the WHOLE clip including the end card.
+- ffmpeg gotcha: `adelay` followed by `apad=whole_dur` + `atrim` silently SHORTENS audio (an audition went silent halfway through).
+  Pad first (`asetpts=N/SR/TB,apad=whole_dur=X`), then `adelay`, and join segments with the concat FILTER, never `-c copy`.
+  Always decode the finished file and check every segment has its peak before sending.
