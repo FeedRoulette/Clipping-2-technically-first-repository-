@@ -407,3 +407,9 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - ffmpeg gotcha: `adelay` followed by `apad=whole_dur` + `atrim` silently SHORTENS audio (an audition went silent halfway through).
   Pad first (`asetpts=N/SR/TB,apad=whole_dur=X`), then `adelay`, and join segments with the concat FILTER, never `-c copy`.
   Always decode the finished file and check every segment has its peak before sending.
+- `outro: {}` (empty dict) is FALSY in Python — the end card was silently skipped. Renderer now checks `spec.get("outro") is not None`.
+  Also fixed a missing `+` in the music filter string that crashed every outro clip. Always look at the last second of a test render.
+- Long-chunk align.py (13 min audio) gets OOM-killed. Transcribe long, then align only each candidate window (±5 s).
+- Inside Deal ep (Ryan Serhant): single camera holds per speaker. A camera switch mid-quote is not always a listener cutaway — check
+  whose mouth is moving: at 2974–2983 the HOST says the "your 20s" line (cold open confirms: editors cut to him for it).
+- Old money look: no hook emoji, calm accents (tan, sage, camel, khaki, sand, light olive, cream), music 122/22/587.
