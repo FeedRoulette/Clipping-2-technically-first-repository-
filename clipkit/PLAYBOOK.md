@@ -413,3 +413,9 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Inside Deal ep (Ryan Serhant): single camera holds per speaker. A camera switch mid-quote is not always a listener cutaway — check
   whose mouth is moving: at 2974–2983 the HOST says the "your 20s" line (cold open confirms: editors cut to him for it).
 - Old money look: no hook emoji, calm accents (tan, sage, camel, khaki, sand, light olive, cream), music 122/22/587.
+- The renderer does NOT remove pauses inside a piece (output length == EDL length). verify caught 0.7–1.1 s dead air in
+  3 of 7 Inside Deal clips. ALWAYS run `desilence.py SRC EDL 0.3` after wordcut and render the split EDL.
+- Whisper (with a vocab prompt) silently DROPS disfluencies ("I don't, I don't", "was, was", "um", "it's not a, it's not a").
+  verify's verbatim pass hears them. To locate them, re-transcribe the window with a disfluent initial_prompt
+  ("Umm, so, uh, I- I don't, I don't know, like, you know...") and read 20 ms energy for dips between words.
+- When a filler is glued to a key word with no dip (e.g. "a valuation-um"), restructure the clip and re-hook rather than force a cut.
