@@ -97,11 +97,16 @@ for i in range(N):
 enc.stdin.close(); enc.wait()
 
 # audio tail: the same music, continuing where the clip's music was, fading out
-mdb = spec.get("music_db", -25)
 aud = out.with_suffix(".tail.m4a")
-subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{meta['mstart'] + meta['tot']:.3f}", "-stream_loop", "-1", "-i", meta["music"],
-                "-t", f"{SECS:.3f}", "-af", f"aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={mdb}:TP=-6,"
-                f"afade=t=in:d=0.04,afade=t=out:st={max(0, SECS - 0.35):.3f}:d=0.35", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
+tm = Path(str(out) + ".tailmusic.wav")
+if tm.exists():      # renderer wrote the continuous music bed's end-card part (+4 dB ramp already applied)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tm), "-t", f"{SECS:.3f}", "-af",
+                    f"apad=whole_dur={SECS:.3f},afade=t=out:st={max(0, SECS - 0.25):.3f}:d=0.25", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
+else:
+    mdb = spec.get("music_db", -25)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{meta['mstart'] + meta['tot']:.3f}", "-stream_loop", "-1", "-i", meta["music"],
+                    "-t", f"{SECS:.3f}", "-af", f"aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={mdb}:TP=-6,"
+                    f"afade=t=in:d=0.04,afade=t=out:st={max(0, SECS - 0.35):.3f}:d=0.35", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
 final = out.with_suffix(".outro.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(tail), "-i", str(aud), "-filter_complex",
                 "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a][2:a]concat=n=2:v=0:a=1[a]", "-map", "[v]", "-map", "[a]",

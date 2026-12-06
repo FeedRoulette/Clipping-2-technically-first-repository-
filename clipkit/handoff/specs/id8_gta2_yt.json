@@ -1,0 +1,153 @@
+{
+ "theme": {
+  "accent": [
+   189,
+   176,
+   136
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "id8_gta2_yt",
+ "words": "/tmp/claude-0/v2/i_gta.aligned.json",
+ "edl": [
+  [
+   2094.11,
+   2095.61
+  ],
+  [
+   2095.85,
+   2099.855
+  ],
+  [
+   2104.98,
+   2110.915
+  ],
+  [
+   2122.9,
+   2125.02
+  ],
+  [
+   2125.88,
+   2128.6
+  ],
+  [
+   2178.32,
+   2180.425
+  ],
+  [
+   2181.6,
+   2182.19
+  ],
+  [
+   2186.035,
+   2188.855
+  ],
+  [
+   2189.115,
+   2190.895
+  ],
+  [
+   2191.095,
+   2194.455
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE BET HIS OFFICE",
+   "white"
+  ],
+  [
+   "ON GTA 6",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   2094.11,
+   2095.61
+  ],
+  [
+   2095.85,
+   2099.855
+  ],
+  [
+   2104.98,
+   2110.915
+  ],
+  [
+   2122.9,
+   2125.02
+  ],
+  [
+   2125.88,
+   2128.6
+  ],
+  [
+   2178.32,
+   2180.425
+  ],
+  [
+   2181.6,
+   2182.19
+  ],
+  [
+   2186.035,
+   2188.855
+  ],
+  [
+   2189.115,
+   2190.895
+  ],
+  [
+   2191.095,
+   2194.455
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out53/insidedeal_01_he_bet_his_office_on_gta_6_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "GTA",
+  "400,000",
+  "1.5",
+  "MILLION",
+  "GEN",
+  "Z",
+  "VIDEO",
+  "GAME.",
+  "AMAZING.",
+  "10",
+  "TIMES"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

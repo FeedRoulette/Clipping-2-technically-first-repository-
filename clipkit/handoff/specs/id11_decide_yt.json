@@ -1,0 +1,175 @@
+{
+ "theme": {
+  "accent": [
+   168,
+   182,
+   150
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "id11_decide_yt",
+ "words": "/tmp/claude-0/v2/i_decide.aligned.json",
+ "edl": [
+  [
+   2322.82,
+   2324.845
+  ],
+  [
+   2325.72,
+   2327.32
+  ],
+  [
+   2327.8,
+   2329.39
+  ],
+  [
+   2337.635,
+   2340.33
+  ],
+  [
+   2342.285,
+   2347.495
+  ],
+  [
+   2347.91,
+   2349.07
+  ],
+  [
+   2349.31,
+   2351.28
+  ],
+  [
+   2373.8,
+   2374.67
+  ],
+  [
+   2377.04,
+   2378.025
+  ],
+  [
+   2378.735,
+   2380.355
+  ],
+  [
+   2380.675,
+   2383.355
+  ],
+  [
+   2383.635,
+   2385.895
+  ],
+  [
+   2386.055,
+   2386.66
+  ]
+ ],
+ "hook_lines": [
+  [
+   "MAKE THE DECISION.",
+   "white"
+  ],
+  [
+   "THEN MAKE IT RIGHT",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   2322.82,
+   2324.845
+  ],
+  [
+   2325.72,
+   2327.32
+  ],
+  [
+   2327.8,
+   2329.39
+  ],
+  [
+   2337.635,
+   2340.33
+  ],
+  [
+   2342.285,
+   2347.495
+  ],
+  [
+   2347.91,
+   2349.07
+  ],
+  [
+   2349.31,
+   2351.28
+  ],
+  [
+   2373.8,
+   2374.67
+  ],
+  [
+   2377.04,
+   2378.025
+  ],
+  [
+   2378.735,
+   2380.355
+  ],
+  [
+   2380.675,
+   2383.355
+  ],
+  [
+   2383.635,
+   2385.895
+  ],
+  [
+   2386.055,
+   2386.66
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out53/insidedeal_04_make_the_decision_then_make_it_right_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "DECISIONS",
+  "HARDER",
+  "AWFUL.",
+  "WEIGHT",
+  "WORLD.",
+  "DECISION",
+  "RIGHT.",
+  "CHOICE",
+  "RIGHT"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

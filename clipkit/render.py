@@ -473,12 +473,25 @@ def main(spec_path):
     env = np.sqrt(np.convolve(ma ** 2, np.ones(8000 * 6) / (8000 * 6), "valid"))[::800]
     mstart = spec.get("music_start", float(np.argmax(env) * 0.1))
     inputs = ["-i", str(cutp), "-ss", f"{mstart:.2f}", "-stream_loop", "-1", "-i", spec["music"]]
+    # music: with an end card the bed is CONSTANT (no ducking -- ducking made it vanish under the last lines, user Dec 6)
+    # and is rendered as ONE continuous stream covering clip + end card; the end-card part is written to OUT.tailmusic.wav
+    # and comes up +4 dB there (outro.py). Without an end card the old ducked bed + fade-out is kept.
+    has_outro = spec.get("outro") is not None
+    osecs = float((spec.get("outro") or {}).get("secs", 0.75)) if has_outro else 0.0
+    mlen = tot + osecs
     fc = [f"[0:a]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
-          f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]",
-          f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
-          f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,"
-          + (f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]" if spec.get("outro") is None else "anull[mu]"),   # outro: music runs on into the tail
-          f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get("duck_ratio", 4)}:attack=30:release=450[md]"]
+          f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]"]
+    if has_outro:
+        mdb = spec.get("music_const_db", -26)
+        fc += [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{mlen:.3f},loudnorm=I={mdb}:TP=-6,"
+               f"aresample=48000,asplit=2[m0][m1]",
+               f"[m0]atrim=0:{tot:.3f}[md]",
+               f"[m1]atrim=start={tot:.3f},asetpts=PTS-STARTPTS,volume='min(1.585,1+0.585*t/0.15)':eval=frame[mtail]",
+               "[sc]anullsink"]
+    else:
+        fc += [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
+               f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]",
+               f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get('duck_ratio', 4)}:attack=30:release=450[md]"]
     labs = ["[v]", "[md]"]
     for k, (t, sid, vol) in enumerate(sfx):
         inputs += ["-i", str(SFX / f"{sid}.mp3")]
@@ -489,8 +502,10 @@ def main(spec_path):
     fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.89[out]")
     mix = wd / "mix.m4a"
     json.dump({"mstart": float(mstart), "music": str(spec["music"]), "tot": float(tot)}, open(str(spec["out"]) + ".meta.json", "w"))
+    extra = (["-map", "[mtail]", "-t", f"{osecs:.3f}", "-c:a", "pcm_s16le", str(spec["out"]) + ".tailmusic.wav"]
+             if has_outro else [])
     M.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[out]",
-           "-t", f"{tot:.3f}", "-c:a", "aac", "-b:a", "192k", mix])
+           "-t", f"{tot:.3f}", "-c:a", "aac", "-b:a", "192k", mix, *extra])
 
     # ---- video
     info = json.loads(M.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",

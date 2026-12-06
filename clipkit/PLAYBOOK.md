@@ -421,3 +421,15 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - When a filler is glued to a key word with no dip (e.g. "a valuation-um"), restructure the clip and re-hook rather than force a cut.
 - Inside Deal delivered (Dec 6): 7 clips x (YouTube, Instagram), ranked: 14M house, GTA office bet, good vs great leader, PTO,
   targeting 14-year-olds, advice for your 20s, valuation prison. Final specs in handoff/specs/id*_yt.json (ig = same + IG logo).
+
+## Dec 6 (later) — user feedback on the Inside Deal batch
+- #1 (13-year-old / $14M house) was "boring": a famous number alone is not a moment. #2 GTA and #7 valuation were good
+  moments "articulated incorrectly": tighten the story to setup -> turn -> payoff, cut side tangents, re-hook to what is SAID.
+- Cut-off words: delivered #7 had dangling "and"s at piece ends. ALWAYS run `earcheck.py SRC EDL` on the final (desilenced) EDL:
+  it transcribes the concatenated audio with a disfluent prompt and marks cuts `||` and low-confidence words `?x?`.
+  Any `?word?`, dangling and/so/you know, or a half word at a `||` must be fixed before rendering.
+  A `you know` glued mid-sentence can often be removed by splitting on the 20 ms energy dips (envat.py) around it;
+  if a filler is glued to the next word with no dip, start the piece on the word after it (e.g. "There's" not "and there's").
+- MUSIC (new rule): the bed stays CONSTANT under the whole clip (no ducking to silence near the end) and continues straight into
+  the end card, ~+4 dB louder there. Renderer: `music_const_db` (default -26 LUFS) when `outro` is set; tail written to
+  OUT.tailmusic.wav and used by outro.py. Don't re-render delivered clips just for this.
