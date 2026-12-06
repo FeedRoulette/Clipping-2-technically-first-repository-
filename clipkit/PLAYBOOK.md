@@ -399,8 +399,8 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   download through the user's connected Google Drive (Composio GOOGLEDRIVE_DOWNLOAD_FILE).
 
 ## Dec 6 — snap + end-card speed (user feedback)
-- Opening sound: user wants a "down to earth snap into place" (NOT a finger snap, NOT a ding). `start_bing` now defaults to `snapD`
-  (1125 crack + 2182 thump, built by fetch_assets.py) until the user picks a final one from the audition (F–L candidates in progress).
+- Opening sound: user asked about a "snap into place" hit, auditioned A–L (snapD etc.), liked none -> DECIDED: keep the original
+  ding (`start_bing` "586"). Don't change it again unless the user asks.
 - End card ("LIKE FOR MORE insights"): must be gone almost instantly — the user says even ~1 s kills retention. Default `secs` 0.75:
   blur cut in 0.10 s, text up by ~0.14 s, readable ~0.6 s, then the clip ends. Full-frame blur + sharp handle logo is approved.
 - Watermark = the correct podcast's handle logo for each platform version, visible for the WHOLE clip including the end card.
