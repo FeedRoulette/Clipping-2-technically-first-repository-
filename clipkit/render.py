@@ -477,7 +477,7 @@ def main(spec_path):
           f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]",
           f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
           f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,"
-          (f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]" if not spec.get("outro") else "anull[mu]"),   # outro: music runs on into the tail
+          + (f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]" if not spec.get("outro") else "anull[mu]"),   # outro: music runs on into the tail
           f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get("duck_ratio", 4)}:attack=30:release=450[md]"]
     labs = ["[v]", "[md]"]
     for k, (t, sid, vol) in enumerate(sfx):
