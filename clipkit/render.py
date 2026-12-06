@@ -483,7 +483,7 @@ def main(spec_path):
           f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]",
           f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
           f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,"
-          f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]",
+          (f"afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]" if not spec.get("outro") else "anull[mu]"),   # outro: music runs on into the tail
           f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get('duck_ratio', 4)}:attack=30:release=450[md]"]
     labs = ["[v]", "[md]"]
     for k, (t, sid, vol) in enumerate(sfx):
@@ -494,6 +494,7 @@ def main(spec_path):
         labs.append(f"[s{k}]")
     fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.89[out]")
     mix = wd / "mix.m4a"
+    json.dump({"mstart": float(mstart), "music": str(spec["music"]), "tot": float(tot)}, open(str(spec["out"]) + ".meta.json", "w"))
     M.run(["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex", ";".join(fc), "-map", "[out]",
            "-t", f"{tot:.3f}", "-c:a", "aac", "-b:a", "192k", mix])
 
@@ -798,7 +799,7 @@ def main(spec_path):
             _last = img.copy() if t >= key_start + 2 / FPS or _last is None else _last
         if i == 0:
             _first_out = img.copy()
-        LOOP = float(spec.get("loop", 0.45))                 # seamless loop: last frames dissolve into frame 1
+        LOOP = float(spec.get("loop", 0.0 if spec.get("outro") else 0.45))   # seamless loop dissolve (off when an outro tail follows)
         if LOOP > 0 and t > tot - LOOP and i > 0:
             a_ = min(1.0, (t - (tot - LOOP)) / LOOP)
             a_ = a_ * a_ * (3 - 2 * a_)
@@ -826,6 +827,8 @@ def main(spec_path):
     json.dump([[float(a), float(b)] for a, b, *_ in edl], open(str(spec["out"]) + ".edl.json", "w"))   # final cut list (for the cut-edge check)
     json.dump(face_log, open(str(spec["out"]) + ".faces.json", "w"))
     print(f"   face visible {face_log['face_frames']}/{face_log['frames']} frames | caption on face: {len(face_log['caption_on_face'])} | hook on face: {len(face_log['hook_on_face'])}", flush=True)
+    if spec.get("outro"):                         # calm end card AFTER the last word (never over the clip)
+        subprocess.run([sys.executable, str(Path(__file__).parent / "outro.py"), str(spec_path)], check=True)
     print("done", spec["out"], round(i / FPS / sp, 1), "s", flush=True)
 
 

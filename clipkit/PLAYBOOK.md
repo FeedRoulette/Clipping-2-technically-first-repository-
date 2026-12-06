@@ -386,3 +386,14 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - When the speaker's first word starts under the previous shot (listener on screen), cover the whole opening line with
   same-episode footage that matches the words (old stream footage under "I don't stream as much"), with `broll_min_t`.
 - Wait loops: never put `exit` inside an `until` condition; use a function that returns 1.
+
+## Inside Deal brief (Dec 6) — "old money"
+- Two versions per clip: YouTube logo + Instagram logo (handle pills in the Drive folder; NOT TikTok). Logo spot = same
+  as Aspire: centered, `{"width": 520, "cy": 1560}` — not too low, never in a corner.
+- Calm palette only: black/white, tan, olive, cream, sand, sage, camel. No bright purple/pink/blue.
+- End card: `spec["outro"] = {}` -> outro.py APPENDS ~2 s after the last word (never over the clip): last frame blurs
+  + darkens, serif card "LIKE FOR MORE / insights" (EB Garamond, cream + tan) fades in, thin rules draw outward,
+  logo re-placed sharp, music continues (renderer writes OUT.meta.json with mstart) and fades. Loop dissolve is off.
+  A partial blur band left hard seams — blur the whole frame.
+- Drive "Quota exceeded / too many downloads" on gdown: anonymous quota. Retry every 10 min in the background, or
+  download through the user's connected Google Drive (Composio GOOGLEDRIVE_DOWNLOAD_FILE).
