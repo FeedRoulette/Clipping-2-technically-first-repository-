@@ -1,0 +1,88 @@
+{
+ "theme": {
+  "accent": [
+   232,
+   220,
+   196
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "id7_regret_yt",
+ "words": "/tmp/claude-0/v2/i_regret.aligned.json",
+ "edl": [
+  [
+   2958.91,
+   2969.955
+  ],
+  [
+   2976.885,
+   2983.225
+  ]
+ ],
+ "hook_lines": [
+  [
+   "THE BEST ADVICE",
+   "white"
+  ],
+  [
+   "FOR YOUR 20s",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   2958.91,
+   2969.955
+  ],
+  [
+   2976.885,
+   2983.225
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out50/insidedeal_07_best_advice_for_your_20s_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "REGRET",
+  "NEVER",
+  "TRIED.",
+  "ADVICE",
+  "24.",
+  "MATTER",
+  "DIDN'T",
+  "KNOWLEDGE",
+  "RELATIONSHIPS",
+  "SUCCEED"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

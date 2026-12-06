@@ -1,0 +1,144 @@
+{
+ "theme": {
+  "accent": [
+   196,
+   164,
+   120
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "id1_daughter_yt",
+ "words": "/tmp/claude-0/v2/i_daughter.aligned.json",
+ "edl": [
+  [
+   1743.0,
+   1746.75
+  ],
+  [
+   1755.765,
+   1758.28
+  ],
+  [
+   1759.6,
+   1760.13
+  ],
+  [
+   1760.915,
+   1763.455
+  ],
+  [
+   1765.65,
+   1766.46
+  ],
+  [
+   1767.91,
+   1770.18
+  ],
+  [
+   1770.46,
+   1772.18
+  ],
+  [
+   1794.32,
+   1798.395
+  ],
+  [
+   1798.54,
+   1801.635
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HIS YOUTUBE VIDEO SOLD",
+   "white"
+  ],
+  [
+   "A $14M TOWNHOUSE",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1743.0,
+   1746.75
+  ],
+  [
+   1755.765,
+   1758.28
+  ],
+  [
+   1759.6,
+   1760.13
+  ],
+  [
+   1760.915,
+   1763.455
+  ],
+  [
+   1765.65,
+   1766.46
+  ],
+  [
+   1767.91,
+   1770.18
+  ],
+  [
+   1770.46,
+   1772.18
+  ],
+  [
+   1794.32,
+   1798.395
+  ],
+  [
+   1798.54,
+   1801.635
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out50/insidedeal_01_13_year_old_found_14m_house_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "DAUGHTER",
+  "VIDEO",
+  "MOM",
+  "UPSET",
+  "AGENT",
+  "YOUTUBE",
+  "BUYER",
+  "$14",
+  "MILLION",
+  "13-YEAR-OLD"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

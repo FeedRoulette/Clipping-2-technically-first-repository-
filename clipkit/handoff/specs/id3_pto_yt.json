@@ -1,0 +1,183 @@
+{
+ "theme": {
+  "accent": [
+   193,
+   154,
+   107
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "name": "id3_pto_yt",
+ "words": "/tmp/claude-0/v2/i_pto.aligned.json",
+ "edl": [
+  [
+   952.48,
+   953.84
+  ],
+  [
+   954.06,
+   956.435
+  ],
+  [
+   958.0,
+   959.68
+  ],
+  [
+   960.02,
+   962.135
+  ],
+  [
+   963.3,
+   964.82
+  ],
+  [
+   965.08,
+   966.34
+  ],
+  [
+   967.28,
+   969.0
+  ],
+  [
+   969.72,
+   970.82
+  ],
+  [
+   971.0,
+   971.98
+  ],
+  [
+   979.27,
+   981.63
+  ],
+  [
+   982.23,
+   983.27
+  ],
+  [
+   983.81,
+   985.71
+  ],
+  [
+   986.09,
+   986.845
+  ],
+  [
+   993.4,
+   994.205
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE DIDN'T KNOW",
+   "white"
+  ],
+  [
+   "WHAT PTO WAS",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   952.48,
+   953.84
+  ],
+  [
+   954.06,
+   956.435
+  ],
+  [
+   958.0,
+   959.68
+  ],
+  [
+   960.02,
+   962.135
+  ],
+  [
+   963.3,
+   964.82
+  ],
+  [
+   965.08,
+   966.34
+  ],
+  [
+   967.28,
+   969.0
+  ],
+  [
+   969.72,
+   970.82
+  ],
+  [
+   971.0,
+   971.98
+  ],
+  [
+   979.27,
+   981.63
+  ],
+  [
+   982.23,
+   983.27
+  ],
+  [
+   983.81,
+   985.71
+  ],
+  [
+   986.09,
+   986.845
+  ],
+  [
+   993.4,
+   994.205
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out51/insidedeal_03_he_didnt_know_what_pto_was_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "PTO",
+  "PAY",
+  "NOT",
+  "WORK",
+  "PAID",
+  "SICK",
+  "DAYS",
+  "KILL",
+  "DON'T"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "theme": {
+  "accent": [
+   214,
+   196,
+   164
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "id5_teen_yt",
+ "words": "/tmp/claude-0/v2/i_teen.aligned.json",
+ "edl": [
+  [
+   1979.405,
+   1982.515
+  ],
+  [
+   1983.815,
+   1984.82
+  ],
+  [
+   1985.365,
+   1990.81
+  ],
+  [
+   1991.295,
+   1992.7
+  ],
+  [
+   1994.87,
+   2000.885
+  ]
+ ],
+ "hook_lines": [
+  [
+   "HE SELLS HOMES",
+   "white"
+  ],
+  [
+   "TO 14-YEAR-OLDS",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1979.405,
+   1982.515
+  ],
+  [
+   1983.815,
+   1984.82
+  ],
+  [
+   1985.365,
+   1990.81
+  ],
+  [
+   1991.295,
+   1992.7
+  ],
+  [
+   1994.87,
+   2000.885
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out50/insidedeal_05_hes_targeting_your_kids_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "TARGETING",
+  "14",
+  "15",
+  "16",
+  "INFLUENCE",
+  "MOM",
+  "DAD",
+  "PHONE",
+  "RANG",
+  "20",
+  "HIGHER"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}

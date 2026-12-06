@@ -419,3 +419,5 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   verify's verbatim pass hears them. To locate them, re-transcribe the window with a disfluent initial_prompt
   ("Umm, so, uh, I- I don't, I don't know, like, you know...") and read 20 ms energy for dips between words.
 - When a filler is glued to a key word with no dip (e.g. "a valuation-um"), restructure the clip and re-hook rather than force a cut.
+- Inside Deal delivered (Dec 6): 7 clips x (YouTube, Instagram), ranked: 14M house, GTA office bet, good vs great leader, PTO,
+  targeting 14-year-olds, advice for your 20s, valuation prison. Final specs in handoff/specs/id*_yt.json (ig = same + IG logo).

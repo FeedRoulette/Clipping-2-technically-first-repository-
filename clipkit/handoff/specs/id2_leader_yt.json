@@ -1,0 +1,184 @@
+{
+ "theme": {
+  "accent": [
+   168,
+   182,
+   150
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/22.mp3",
+ "name": "id2_leader_yt",
+ "words": "/tmp/claude-0/v2/i_leader.aligned.json",
+ "edl": [
+  [
+   2557.75,
+   2559.55
+  ],
+  [
+   2560.695,
+   2563.975
+  ],
+  [
+   2565.33,
+   2565.95
+  ],
+  [
+   2567.05,
+   2570.81
+  ],
+  [
+   2571.17,
+   2572.43
+  ],
+  [
+   2573.17,
+   2574.08
+  ],
+  [
+   2577.005,
+   2577.825
+  ],
+  [
+   2578.94,
+   2579.625
+  ],
+  [
+   2579.885,
+   2580.405
+  ],
+  [
+   2581.025,
+   2582.225
+  ],
+  [
+   2582.805,
+   2584.145
+  ],
+  [
+   2584.425,
+   2585.875
+  ],
+  [
+   2586.45,
+   2588.23
+  ],
+  [
+   2588.61,
+   2591.54
+  ]
+ ],
+ "hook_lines": [
+  [
+   "A GOOD LEADER",
+   "white"
+  ],
+  [
+   "VS A GREAT LEADER",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   2557.75,
+   2559.55
+  ],
+  [
+   2560.695,
+   2563.975
+  ],
+  [
+   2565.33,
+   2565.95
+  ],
+  [
+   2567.05,
+   2570.81
+  ],
+  [
+   2571.17,
+   2572.43
+  ],
+  [
+   2573.17,
+   2574.08
+  ],
+  [
+   2577.005,
+   2577.825
+  ],
+  [
+   2578.94,
+   2579.625
+  ],
+  [
+   2579.885,
+   2580.405
+  ],
+  [
+   2581.025,
+   2582.225
+  ],
+  [
+   2582.805,
+   2584.145
+  ],
+  [
+   2584.425,
+   2585.875
+  ],
+  [
+   2586.45,
+   2588.23
+  ],
+  [
+   2588.61,
+   2591.54
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out52/insidedeal_02_good_leader_vs_great_leader_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "$300",
+  "MILLION",
+  "REALITY",
+  "CEO",
+  "GOOD",
+  "GREAT",
+  "LEADER",
+  "YOURSELF",
+  "BELIEVE",
+  "YEAR"
+ ],
+ "fit": 0.6,
+ "head_gap": 110,
+ "chin_off": 75,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ }
+}
