@@ -460,3 +460,10 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   head_gap 70 (was 110), chin_off 60 (was 75), fit 0.56 (was 0.6). Captions moved up ~100 px (to ~y 1195), still under the chin.
 - The aerial "Midtown Manhattan" Commons video has many distinct NYC looks (Times Square t~84, towers t~180/240, golden skyline t~300-348):
   one download covers New York / office / sales / CEO / developers moments.
+- REAL b-roll jitter root cause (Dec 7): renderer picked b-roll frames with int((t - t0) * fps); when t0*fps lands within float error
+  of an integer, floor() flips -> frames 7,7,9,10,10,12 (a repeat + a skip every few frames). Fixed with +1e-3. ALWAYS check b-roll
+  windows by matching output frames to source frames / scanning for exactly-repeated frames (diff < 0.05) before delivery.
+- Some SOURCE footage has uneven cadence baked in (edited 30->24 fps, speed ramps): e.g. the Midtown aerial at t~84 and t~300.
+  Scan candidates with per-frame diff (coefficient of variation < 0.1 over 3 s, no cut) and use only smooth stretches
+  (aerial smooth: 115-129, 181-197, 235-264, 302-311, 322-341 s).
+- verify.py's JITTER band is fixed screen rows: after raising the captions, caption word changes inflate it (false alarm).

@@ -1,0 +1,141 @@
+{
+ "theme": {
+  "accent": [
+   150,
+   152,
+   96
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "r54_id9_prize2_yt",
+ "words": "/tmp/claude-0/v2/i_prize.aligned.json",
+ "edl": [
+  [
+   1191.91,
+   1197.355
+  ],
+  [
+   1197.875,
+   1201.075
+  ],
+  [
+   1201.915,
+   1203.9
+  ],
+  [
+   1204.52,
+   1205.94
+  ],
+  [
+   1206.3,
+   1208.68
+  ],
+  [
+   1209.1,
+   1209.91
+  ]
+ ],
+ "hook_lines": [
+  [
+   "THE WRONG PRICE",
+   "white"
+  ],
+  [
+   "IS A PRISON",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1191.91,
+   1197.355
+  ],
+  [
+   1197.875,
+   1201.075
+  ],
+  [
+   1201.915,
+   1203.9
+  ],
+  [
+   1204.52,
+   1205.94
+  ],
+  [
+   1206.3,
+   1208.68
+  ],
+  [
+   1209.1,
+   1209.91
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out54/05_the_wrong_price_is_a_prison_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "PRICE",
+  "PRICE,",
+  "PRICE.",
+  "PROMISE.",
+  "PRISON",
+  "PRISON,",
+  "PRISON.",
+  "PRIZE."
+ ],
+ "fit": 0.56,
+ "head_gap": 70,
+ "chin_off": 60,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ },
+ "hook_top": 150,
+ "broll_sfx": {
+  "in": "click",
+  "out": "swoosh",
+  "in_vol": 0.8,
+  "out_vol": 0.4
+ },
+ "broll": [
+  {
+   "from": 1199.8,
+   "to": 1201.07,
+   "file": "/tmp/claude-0/broll/v_prison.mp4",
+   "offset": 0.15,
+   "style": "full"
+  },
+  {
+   "from": 1204.54,
+   "to": 1205.94,
+   "file": "/tmp/claude-0/broll/v_dev.mp4",
+   "offset": 0.15,
+   "style": "full"
+  }
+ ]
+}

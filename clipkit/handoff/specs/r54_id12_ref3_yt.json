@@ -1,0 +1,165 @@
+{
+ "theme": {
+  "accent": [
+   196,
+   164,
+   120
+  ]
+ },
+ "music_db": -17,
+ "duck_ratio": 2.5,
+ "speed": 1.0,
+ "bottom_fade": 420,
+ "max_len": 38,
+ "min_len": 10,
+ "edit": "v3",
+ "drop_at": [],
+ "fixes": [],
+ "punch": [],
+ "src": "/tmp/claude-0/drive_dl/oldmoney2/pod.mp4",
+ "start_bing": "586",
+ "start_bing_vol": 0.45,
+ "music": "/tmp/claude-0/v2/music/122.mp3",
+ "name": "r54_id12_ref3_yt",
+ "words": "/tmp/claude-0/v2/i_ref3.aligned.json",
+ "edl": [
+  [
+   1531.65,
+   1535.55
+  ],
+  [
+   1543.845,
+   1545.685
+  ],
+  [
+   1546.605,
+   1548.205
+  ],
+  [
+   1548.465,
+   1550.265
+  ],
+  [
+   1550.825,
+   1553.34
+  ],
+  [
+   1554.51,
+   1556.41
+  ],
+  [
+   1556.63,
+   1558.1
+  ],
+  [
+   1559.27,
+   1561.87
+  ],
+  [
+   1568.16,
+   1571.71
+  ],
+  [
+   1573.885,
+   1577.0
+  ]
+ ],
+ "hook_lines": [
+  [
+   "3 PEOPLE MUST",
+   "white"
+  ],
+  [
+   "VOUCH FOR YOU",
+   "accent"
+  ]
+ ],
+ "segments": [
+  [
+   1531.65,
+   1535.55
+  ],
+  [
+   1543.845,
+   1545.685
+  ],
+  [
+   1546.605,
+   1548.205
+  ],
+  [
+   1548.465,
+   1550.265
+  ],
+  [
+   1550.825,
+   1553.34
+  ],
+  [
+   1554.51,
+   1556.41
+  ],
+  [
+   1556.63,
+   1558.1
+  ],
+  [
+   1559.27,
+   1561.87
+  ],
+  [
+   1568.16,
+   1571.71
+  ],
+  [
+   1573.885,
+   1577.0
+  ]
+ ],
+ "out": "/tmp/claude-0/v2/out54/04_3_people_must_vouch_for_you_yt.mp4",
+ "hook_max": 150,
+ "pause": 0.4,
+ "grade": [
+  1.06,
+  4,
+  0.95,
+  1.1
+ ],
+ "keywords": [
+  "10",
+  "MILLION",
+  "THREE",
+  "WEIRD.",
+  "WEIRD.",
+  "POISON",
+  "RATTLESNAKE."
+ ],
+ "fit": 0.56,
+ "head_gap": 70,
+ "chin_off": 60,
+ "sr": true,
+ "fix_edges": false,
+ "min_fit": 0.72,
+ "outro": {},
+ "logo": {
+  "file": "/tmp/claude-0/drive_dl/oldmoney/logos/YouTube-The-Inside-Deal.png",
+  "width": 520,
+  "cy": 1560
+ },
+ "hook_top": 150,
+ "broll_sfx": {
+  "in": "click",
+  "out": "swoosh",
+  "in_vol": 0.8,
+  "out_vol": 0.4
+ },
+ "broll": [
+  {
+   "from": 1559.27,
+   "to": 1561.3,
+   "file": "/tmp/claude-0/broll/v_sales.mp4",
+   "offset": 0.15,
+   "style": "full"
+  }
+ ]
+}

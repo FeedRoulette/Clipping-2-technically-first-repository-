@@ -700,7 +700,7 @@ def main(spec_path):
         for t0, t1, bfr, bfps, style in brolls:
             if t0 <= t < t1 and bfr and style == "full":
                 # full-screen cutaway: snap-zoom in, slow push, quick out
-                fb = bfr[min(len(bfr) - 1, int((t - t0) * bfps))]
+                fb = bfr[min(len(bfr) - 1, int((t - t0) * bfps + 1e-3))]   # +1e-3: float error made floor() flip (frames 7,7,9 = b-roll judder, Dec 7)
                 u = (t - t0) / 0.14
                 zz = ((1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)) if spec.get("broll_zoom", False) else 1.0   # NO zoom by default (user: no zooms/punch-ins)
                 full = M.cover(fb, OW, OH, zz)
@@ -710,7 +710,7 @@ def main(spec_path):
                 img = np.ascontiguousarray(img)
                 continue
             if t0 <= t < t1 and bfr:
-                c = card(bfr[min(len(bfr) - 1, int((t - t0) * bfps))])
+                c = card(bfr[min(len(bfr) - 1, int((t - t0) * bfps + 1e-3))])
                 u_in, u_out = (t - t0) / 0.28, (t1 - t) / 0.2
                 s = ease_back(u_in) if u_in < 1 else (0.9 + 0.1 * max(0.0, u_out) if u_out < 1 else 1.0)   # exit: slight shrink + FADE (no tiny box left on the face)
                 rot = 0.0 if CALM else -4 + 2 * math.sin((t - t0) * 2.2) + (1 - min(1, u_in)) * -10
