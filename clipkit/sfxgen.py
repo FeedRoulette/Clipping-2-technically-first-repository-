@@ -29,9 +29,11 @@ def shutter():
     return b
 
 def click():
-    b = np.zeros(int(0.14 * SR))
-    place(b, tick(0.04, 2400, 0.004, 1.0, 0.3), 0.003)                    # press
-    place(b, tick(0.04, 3100, 0.003, 0.7, 0.1) * 0.5, 0.075)               # release
+    """BIG clicky mouse click (user Dec 7): chunky plastic press with body + a crisp release"""
+    b = np.zeros(int(0.16 * SR))
+    press = tick(0.06, 1700, 0.009, 1.4, 1.2) + 0.6 * tick(0.06, 3900, 0.004, 0.8, 0.0)
+    place(b, press, 0.002)                                                  # press: low-mid plastic body + snap
+    place(b, (tick(0.05, 2300, 0.006, 1.0, 0.6) + 0.4 * tick(0.05, 4400, 0.003, 0.6, 0)) * 0.7, 0.068)   # release
     return b
 
 def swoosh(d=0.42):

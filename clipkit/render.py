@@ -540,7 +540,8 @@ def main(spec_path):
                     _hold_frames.update(range(run_start, fi))
                 run_start = fi
     _need_drop, _cap_target, _cap_ci = float(HOOK_DROP), None, -1
-    hook_bottom = HOOK_TOP_Y + opaque_rows(hook)[1]          # bottom of the visible title box
+    _HT = float(spec.get("hook_top", HOOK_TOP_Y))           # title top edge (Dec 7: user wants everything a bit higher -> 150)
+    hook_bottom = _HT + opaque_rows(hook)[1]          # bottom of the visible title box
     cap_hi = (logo[1] - np.asarray(logo[0]).shape[0] / 2 - 12) if logo else OH - 90     # captions stop above the brand logo
     _first = True
     _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
@@ -703,10 +704,8 @@ def main(spec_path):
                 u = (t - t0) / 0.14
                 zz = ((1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)) if spec.get("broll_zoom", False) else 1.0   # NO zoom by default (user: no zooms/punch-ins)
                 full = M.cover(fb, OW, OH, zz)
-                if spec.get("broll_sfx") and t1 - t < 0.12:     # swoosh back: b-roll smears sideways into the cut
-                    _k = int(9 + 90 * (1 - (t1 - t) / 0.12)) | 1
-                    full = cv2.blur(full, (_k, 1))
-                a = min(1.0, (t1 - t) / 0.08)
+                # click/swoosh style = HARD cuts both ways (Dec 7: the sideways smear + 80 ms crossfade read as jitter)
+                a = 1.0 if spec.get("broll_sfx") else min(1.0, (t1 - t) / 0.08)
                 img = full if a >= 1 else cv2.addWeighted(full, a, img, 1 - a, 0)
                 img = np.ascontiguousarray(img)
                 continue
@@ -798,7 +797,7 @@ def main(spec_path):
                 k = (t - hook_end) / 0.2
                 yoff, hk = 0, fade(scale_img(hook, 1 + 0.25 * k), 1 - k)
             if hk is not None:
-                cy_h = HOOK_CY if HOOK_CY else HOOK_TOP_Y + hook.height / 2
+                cy_h = HOOK_CY if HOOK_CY else _HT + hook.height / 2
                 paste(img, hk, OW / 2, cy_h + yoff)
         if logo and t >= TAG_T0:                      # brand/name tag: types itself in, then stays on top every frame
             if t < TAG_T0 + TAG_DUR:

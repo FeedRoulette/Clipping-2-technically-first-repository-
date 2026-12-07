@@ -448,3 +448,15 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   Low-res (480p) b-roll upscaled to 1920 tall looks bad: prefer 1080p+. Pre-crop wide footage to a vertical file so the subject sits mid-frame.
 - Used here: NYC drone shot "Aerial views of Midtown Manhattan" (Wikimedia Commons, 1080p transcode, t=336) and "4K Free Stock Footage:
   Early Night Forest Fire (Portugal)" (archive.org, CC BY 3.0, t=9-13) -> credit in the post description if a b-roll version is posted.
+
+## Dec 7 (later) — B-roll becomes standard for Inside Deal + layout raised
+- User verdict on the experiment: KEEP THE DING at frame 1 (not the shutter). B-roll on every clip, with a BIG clicky mouse click on the
+  cut in (sfxgen click = chunky 1.7 kHz body + snap, in_vol 0.8) and the swoosh on the cut back (liked as is).
+- "More jittery" with b-roll. Causes found and fixed: (1) my sideways smear + 80 ms crossfade on the exit gave 2-3 ghost frames -> click/
+  swoosh mode now uses HARD cuts both ways; (2) 30 fps footage sampled into a 24 fps render judders -> pre-render every b-roll as a
+  vertical 1080x1920 24 fps file (`crop=ih*9/16:ih,scale=1080:1920,fps=24`; 30 fps sources retimed frame-for-frame with setpts=PTS*30/24);
+  (3) never put two b-rolls < ~1 s apart: the speaker flashes for a few frames between them. Prefer steady shots (drone/tripod).
+- LAYOUT (user: "bring everything up a bit, captions closer to the middle, never on the face"): spec `hook_top` 150 (was 180),
+  head_gap 70 (was 110), chin_off 60 (was 75), fit 0.56 (was 0.6). Captions moved up ~100 px (to ~y 1195), still under the chin.
+- The aerial "Midtown Manhattan" Commons video has many distinct NYC looks (Times Square t~84, towers t~180/240, golden skyline t~300-348):
+  one download covers New York / office / sales / CEO / developers moments.
