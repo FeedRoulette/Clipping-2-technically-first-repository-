@@ -8,7 +8,7 @@ CAM_TL = [0.0, 0.0, 0.31, 0.31]          # Lacy facecam, top-left (Discord / lob
 CAM_ML = [0.0, 0.36, 0.28, 0.64]         # Lacy facecam, left-middle (1v1 gameplay layout)
 base = {"edit": "raw", "layout": "movie", "look": LOOK, "work_dir": "v2", "max_len": 41, "trim_dead": 0,
         "hook_top": 150, "movie_top": 400, "cap_below": True, "stack_gap": 150, "loop": 0.0}
-OPEN = [{"at_out": 0.02, "id": "2951", "vol": 0.45, "align": "peak", "dur": 1.5}]
+OPEN = [{"at_out": 0.0, "id": "931", "vol": 0.7}]          # user: a small bell ding on the first frame
 def hit(t, v=0.6): return [{"at": t, "id": "1143", "vol": v, "align": "peak", "dur": 2.0}]
 def zoom(t, v=0.55): return [{"at": t, "id": "772", "vol": v, "align": "peak"}]
 C = {}
@@ -35,7 +35,7 @@ C["c3_nub"] = dict(src="nub.mp4", words="nub.words.json", out="out/c3_girlfriend
     punch=[{"at": 111.54, "fx": True}, {"at": 135.62, "fx": True}], sfx=OPEN + zoom(111.54) + hit(135.62),
     emoji_pops=[{"at": 13.9, "emoji": "flushed"}, {"at": 130.0, "emoji": "skull"}, {"at": 137.6, "emoji": "rofl"}])
 C["c4_clix"] = dict(src="clix.mp4", words="clix.words.json", out="out/c4_im_not_clix.mp4",
-    stack_at=[[0, 100, [CAM_TL, [0.47, 0.25, 0.73, 0.53]]], [100, 300, [CAM_TL, [0.32, 0.15, 0.87, 0.78]]]],
+    stack_at=[[0, 100, [CAM_TL, [0.47, 0.14, 0.73, 0.47]]], [100, 300, [CAM_TL, [0.32, 0.15, 0.87, 0.78]]]],
     segments=[[7.8, 10.6, "exact"], [13.6, 21.5, "exact"], [23.3, 31.2, "exact"], [160.33, 163.61, "exact"], [203.94, 209.8, "exact"], [216.47, 218.33, "exact"]],
     hook_lines=[["HE SAID HE BEAT CLIX", "white"], ["SO LACY 1V1'D HIM", "red"]], hook_emoji="eyes",
     keywords=["CLIX", "1V1", "KILL", "NEWS", "WALL", "LEVELS", "BETTER"],
@@ -62,20 +62,35 @@ C["c7_backpack"] = dict(src="backpack.mp4", words="backpack.words.json", out="ou
     keywords=["BACKPACK", "CRIME", "GROWN", "HUNDRED", "THOUSAND", "CASH", "100K", "MONEY", "DUFFEL", "EASIER"],
     punch=[{"at": 38.02, "fx": True}], sfx=OPEN + hit(38.02) + zoom(66.0),
     emoji_pops=[{"at": 26.0, "emoji": "eyes"}, {"at": 40.2, "emoji": "exploding"}])
-C["c8_fat"] = dict(src="fat.mp4", words="fat.words.json", out="out/c8_call_me_fat.mp4",
-    movie_x=[[0, 100, 0.56, 1.3]],
-    segments=[[8.5, 31.61, "exact"]],
+C["c8_fat"] = dict(src="chris.mp4", words="chris.words.json", out="out/c8_call_me_fat.mp4",
+    movie_x=[[0, 400, 0.56, 1.3]],
+    segments=[[198.48, 225.41, "exact"]],
     hook_lines=[["THEY TRIED TO MAKE", "white"], ["LACY BREAK HIS DIET", "red"]], hook_emoji="angry",
-    keywords=["MUKBANG", "DISCIPLINE", "SPIT", "FAT", "BULLY", "EAT", "YOUTUBE"],
-    punch=[{"at": 20.2, "text": "FAT", "fx": True}, {"at": 23.84, "fx": True}], sfx=OPEN + zoom(20.2) + hit(23.84),
-    emoji_pops=[{"at": 24.3, "emoji": "angry"}, {"at": 31.0, "emoji": "rofl"}])
-C["c9_spoiled"] = dict(src="spoiled.mp4", words="spoiled.words.json", out="out/c9_kids_so_spoiled.mp4",
-    movie_x=[[0, 200, 0.5, 1.25]],
-    segments=[[31.0, 36.3, "exact"], [44.8, 56.1, "exact"], [59.3, 62.4, "exact"], [79.8, 87.4, "exact"]],
-    hook_lines=[["HE BOUGHT A FAN A", "white"], ["$300 HEADSET...", "red"]], hook_emoji="skull",
-    keywords=["250", "HEADSET", "FREE", "ATTITUDE", "UNGRATEFULNESS", "300", "SPOILED", "JUMPING"],
-    punch=[{"at": 60.58, "text": "$300", "fx": True}, {"at": 86.44, "fx": True}], sfx=OPEN + hit(60.58) + zoom(86.44),
-    emoji_pops=[{"at": 35.8, "emoji": "skull"}, {"at": 81.3, "emoji": "angry"}])
+    keywords=["MUKBANG", "DISCIPLINE", "SPIT", "FAT", "BULLY", "EAT", "YOUTUBE", "DEMONETIZED"],
+    punch=[{"at": 210.2, "text": "FAT", "fx": True}, {"at": 221.34, "fx": True}], sfx=OPEN + zoom(210.2) + hit(221.34),
+    emoji_pops=[{"at": 214.3, "emoji": "angry"}, {"at": 224.0, "emoji": "rofl"}])
+C["c9_spoiled"] = dict(src="frank.mp4", words="frank.words.json", out="out/c9_kids_so_spoiled.mp4",
+    stack_at=[[0, 50, [CAM_TL, [0.30, 0.15, 0.90, 0.80]]], [50, 400, None]], movie_x=[[0, 400, 0.5, 1.25]],
+    segments=[[20.8, 24.6, "exact"], [31.6, 41.66, "exact"], [51.9, 58.01, "exact"], [88.83, 97.2, "exact"], [118.47, 128.5, "exact"]],
+    hook_lines=[["LACY BOUGHT THIS KID", "white"], ["A $300 HEADSET...", "red"]], hook_emoji="skull",
+    keywords=["FRIED", "10K", "FORTNITE", "FREE", "ATTITUDE", "UNGRATEFULNESS", "SPOILED", "$300", "JUMPING"],
+    punch=[{"at": 56.68, "fx": True}, {"at": 94.66, "fx": True}], sfx=OPEN + hit(56.68) + zoom(94.66) + zoom(121.3),
+    emoji_pops=[{"at": 57.4, "emoji": "skull"}, {"at": 96.0, "emoji": "angry"}, {"at": 127.0, "emoji": "rofl"}])
+C["c10_raid"] = dict(src="raid.mp4", words="raid.words.json", out="out/c10_raid_over_girlfriend.mp4",
+    stack=[CAM_TL, [0.30, 0.15, 0.95, 0.92]],
+    segments=[[178.5, 186.46, "exact"], [22.0, 27.41, "exact"], [104.88, 118.44, "exact"], [138.47, 142.3, "exact"], [186.46, 192.97, "exact"]],
+    hook_lines=[["HE PICKED A RAID OVER", "white"], ["HIS GIRLFRIEND'S GIFT", "red"]], hook_emoji="skull",
+    keywords=["RAID", "GIRLFRIEND", "300", "SEPHORA", "$600", "50", "SUBS", "PIECE", "CHRISTMASES"],
+    punch=[{"at": 182.4, "fx": True}, {"at": 185.02, "fx": True}], sfx=OPEN + zoom(182.4) + hit(185.02),
+    emoji_pops=[{"at": 185.4, "emoji": "skull"}, {"at": 141.0, "emoji": "joy"}, {"at": 189.8, "emoji": "rofl"}])
+C["c11_chris"] = dict(src="chris.mp4", words="chris.words.json", out="out/c11_third_monitor.mp4",
+    stack_at=[[0, 35, [CAM_ML, [0.29, 0.15, 0.85, 0.74]]], [35, 60, [CAM_ML, [0.29, 0.20, 0.85, 0.80]]],
+              [60, 400, [CAM_ML, [0.28, 0.08, 0.78, 0.60]]]],
+    segments=[[23.75, 28.42, "exact"], [39.2, 44.84, "exact"], [90.2, 103.2, "exact"], [263.3, 269.26, "exact"], [316.9, 321.76, "exact"]],
+    hook_lines=[["HE MADE LACY BUY HIM", "white"], ["A THIRD MONITOR", "red"]], hook_emoji="skull",
+    keywords=["SHOPPING", "CREDIT", "CARD", "TIMED", "THIRD", "MONITOR", "NEED", "BEAT", "$300", "FREE", "LICK"],
+    punch=[{"at": 92.3, "fx": True}, {"at": 264.58, "text": "$300", "fx": True}], sfx=OPEN + zoom(27.58) + hit(92.3) + zoom(264.58),
+    emoji_pops=[{"at": 28.3, "emoji": "flushed"}, {"at": 93.3, "emoji": "skull"}, {"at": 319.6, "emoji": "rofl"}])
 for n, d in C.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]:
         continue

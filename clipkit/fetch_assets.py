@@ -15,7 +15,7 @@ SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / fi
        784: "reverse cinematic impact (riser INTO a hit - align end)", 565: "hard horror hit drum",
        494: "slow heartbeat (tension bed)", 559: "horror deep drum heartbeat", 679: "glitchy cinematic suspense hit",
        2951: "digital glitch break", 1022: "cinematic sci-fi glitch", 1093: "glitch sci-fi rewind transition",
-       1492: "cinematic whoosh fast transition", 772: "quick zoom impact", 2630: "terror sweep of darkness"}
+       1492: "cinematic whoosh fast transition", 772: "quick zoom impact", 2630: "terror sweep of darkness", 931: "service bell ding (clip opener)", 586: "attention bell ding"}
 STOCK = {  # id: what it shows
     46991: "bitcoin stack", 38731: "golden bitcoins", 47799: "bitcoin circuit", 45704: "bitcoin + cash + chart",
     18305: "banknotes falling", 18249: "$100 bills rotating", 47005: "pile of cash", 9520: "dollars falling",

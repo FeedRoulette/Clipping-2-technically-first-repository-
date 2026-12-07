@@ -12,6 +12,11 @@
 - Campaign briefs: follow them, only provided footage, only true facts in titles.
 - YouTube downloads are blocked from the cloud: ask for a Google Drive link. User is on iPad/phone.
 - Check frames at 8–12 fps around every edit, not 1 fps. Can't hear audio: tell the user to listen.
+- OPEN EVERY CLIP WITH A SMALL BELL DING on the first frame (user, Dec 7): sfx {"at_out": 0.0, "id": "931", "vol": 0.7}
+  (Mixkit "Service bell"; 586 "Attention bell ding" is the alternative).
+- Streams: the money is in GIFT / BUYING moments where the streamer CRASHES OUT (yelling at ungrateful or greedy
+  viewers, "$2,000 printer", "third monitor", "chose a raid over his girlfriend's gift"). Prioritise those.
+- Never end on a word's tail: the last word must finish INSIDE a silence (clip 9 lost "chair" - 87.4 vs word end 87.66).
 
 # ClipKit playbook — VLOG crazy moments (instructions for Claude)
 
