@@ -6,7 +6,9 @@
 - Captions mid-screen (never low), MODEST size: cap_scale 0.68 default (user: big/thick captions were overpowering). Title near the top. Widescreen sources: "layout": "movie" (whole frame, blurred
   fill, never hard-crop faces). Vertical sources with burned-in captions: full-frame, "captions": false.
 - NO slow-motion replays. No B-roll for films. Sound: impacts/risers for drama; soft for feel-good campaigns.
-- ROTATE the look every batch (YouTube spam/zero-view jail): see "Batch log" at the bottom. Unused so far: neon, comic.
+- ROTATE the look every batch (YouTube spam/zero-view jail): see "Batch log" lines. All 5 base looks used: use overrides.
+- Streams: "stack" layout (facecam over gameplay/guest), captions in the gap - NEVER on his face. Read the WHOLE
+  transcript of long VODs; picking from loudness scores alone missed the best moments.
 - Campaign briefs: follow them, only provided footage, only true facts in titles.
 - YouTube downloads are blocked from the cloud: ask for a Google Drive link. User is on iPad/phone.
 - Check frames at 8–12 fps around every edit, not 1 fps. Can't hear audio: tell the user to listen.
@@ -229,5 +231,17 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   then curl all .ts segments in parallel (xargs -P 32): 6 h of audio in ~25 s. Same playlist with /chunked/ = source
   video: download ONLY the segments around chosen moments.
 - Transcribe long audio in 30-min chunks (one-shot whisper on 6 h died). Score = excited words + loudness spikes;
-  then READ the top candidates - streams are mostly chill, quality over quantity (3 clips from 6 h was right).
+  then READ THE WHOLE TRANSCRIPT. Score-only picking FAILED (Dec 7: user rejected 3 clips from a 6 h stream - "there's
+  no way these are the best moments"). The best stuff was people interactions (viewers on Discord call / 1v1s / gift
+  segments), which score low on loudness. Read every line, list 20+ candidates, keep the 8-10 strongest.
 - Chat replay is not available via yt-dlp.
+- STREAM LAYOUT = "stack" (render.py compose_stack): crop panels out of the stream frame and stack them full width -
+  Lacy's facecam on top, then gameplay / guest's Discord cam / the thing he reacts to. Panels are [x0,y0,x1,y1]
+  fractions; measure them on a 10%-grid frame (drawgrid) AT THE CLIP TIMES (overlays move: facecam top-left in
+  Discord scenes, left-middle in 1v1 build fights). "stack_at" switches panels by source time. Keep the 2nd crop
+  clear of the facecam box. Spec: "layout": "movie", "stack": [...], "cap_below": true, "stack_gap": 150,
+  "movie_top": 400, "hook_top": 150 -> captions sit in the gap between panels, never on a face.
+- IRL full-cam shots: movie layout + "cap_below": true (captions under the picture). NEVER leave movie-layout
+  captions on the picture's lower edge on a face-cam source: that is where the face is (Dec 7 complaint).
+- Batch log: Lacy stream redo (Dec 7) = classic+overrides "Christmas red" (RubikMonoOne titles, Lexend captions,
+  red/white), opening 2951 (digital glitch), hits 1143/772. Next: money or neon with overrides.

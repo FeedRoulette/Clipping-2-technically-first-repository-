@@ -328,6 +328,25 @@ def compose_wide(fr, x, top, zoom=1.0, center=True):
     return out, top + vh
 
 
+def compose_stack(fr, panels, top, gap=0):
+    """STREAM layout: crop panels out of the stream frame (facecam, gameplay, guest cam ...), each scaled to the full
+    1080 width and stacked from `top` down over a blurred fill. panels = [[x0, y0, x1, y1], ...] as fractions of the
+    source frame. Returns (image, y of the seam under the FIRST panel) - captions sit there, between the panels."""
+    H, W = fr.shape[:2]
+    bg = M.cover(cv2.resize(fr, (W // 8, H // 8)), OW // 8, OH // 8)
+    out = (cv2.resize(cv2.GaussianBlur(bg, (0, 0), 6), (OW, OH)) * 0.42).astype(np.uint8)
+    y, seam = top, None
+    for x0, y0, x1, y1 in panels:
+        cw, ch = (x1 - x0) * W, (y1 - y0) * H
+        ph = min(int(round(OW * ch / cw)), OH - y)
+        if ph <= 0:
+            break
+        out[y:y + ph] = M.warp(fr, (x0 + x1) / 2 * W, (y0 + y1) / 2 * H, cw, ch * ph / round(OW * ch / cw), OW, ph)
+        y += ph + gap
+        seam = y - gap if seam is None else seam
+    return out, seam
+
+
 _peaks = {}
 
 
@@ -763,7 +782,12 @@ def main(spec_path):
                 _mx = next((float(r[2]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1]), shot.get("x", 0.5))   # pinned crop centre
                 _mz = next((float(r[3]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1] and len(r) > 3),
                            float(spec.get("movie_zoom", 1.3)))
-                img, _fit_bottom = compose_wide(fr, _mx, int(spec.get("movie_top", max(590, hook_bottom + 20))), _mz * z, center=False)
+                _stk = next((r[2] for r in spec.get("stack_at", []) if r[0] <= ts < r[1]), spec.get("stack"))
+                if _stk:                                   # stream clip: facecam / gameplay / guest panels stacked
+                    img, _fit_bottom = compose_stack(fr, _stk, int(spec.get("movie_top", max(440, hook_bottom + 20))),
+                                                     int(spec.get("stack_gap", 0)))
+                else:
+                    img, _fit_bottom = compose_wide(fr, _mx, int(spec.get("movie_top", max(590, hook_bottom + 20))), _mz * z, center=False)
             else:
                 img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
                                                 (hook_bottom + 30) if hook is not None else 420, z)
@@ -922,8 +946,10 @@ def main(spec_path):
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
                                                         for fx0, fy0, fx1, fy1 in fbs)
-                if MOVIE:                                      # movie layout: captions stay ON the picture's lower edge, always
-                    _cap_ci, _cap_target, _hit = ci, float(cy), False
+                if MOVIE and spec.get("cap_below") and _fit_bottom is not None:   # face-cam / IRL streams: text UNDER the picture,
+                    _sg = int(spec.get("stack_gap", 0))         # stacked panels: centred in the gap between them
+                    _cap_ci, _cap_target, _hit = ci, float(min(cap_hi - h2, _fit_bottom + (_sg / 2 if _sg else h2 + 18))), False
+                # (other movie clips: the face check below moves a caption off any face it would cover)
                 if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
                     for fx0, fy0, fx1, fy1 in fbs:
