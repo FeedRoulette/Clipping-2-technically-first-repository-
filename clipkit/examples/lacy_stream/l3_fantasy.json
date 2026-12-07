@@ -1,0 +1,118 @@
+{
+ "edit": "raw",
+ "layout": "movie",
+ "look": "comic",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 540,
+ "cap_offset": -300,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "l3_fantasy",
+ "src": "fantasy.mp4",
+ "words": "fantasy.words.json",
+ "out": "out/l3_fantasy_playoffs.mp4",
+ "segments": [
+  [
+   14.9,
+   22.6,
+   "exact"
+  ],
+  [
+   49.2,
+   55.2,
+   "exact"
+  ],
+  [
+   58.9,
+   70.3,
+   "exact"
+  ],
+  [
+   72.4,
+   80.4,
+   "exact"
+  ]
+ ],
+ "movie_zoom": 1.0,
+ "hook_lines": [
+  [
+   "LOSE AND HE'S OUT",
+   "white"
+  ],
+  [
+   "OF THE PLAYOFFS",
+   "red"
+  ]
+ ],
+ "hook_emoji": "scream",
+ "keywords": [
+  "PLAYOFFS",
+  "11",
+  "70%",
+  "TED",
+  "TOUCHDOWN",
+  "SCORED",
+  "NOT"
+ ],
+ "punch": [
+  {
+   "at": 72.66,
+   "text": "TD!",
+   "fx": true
+  },
+  {
+   "at": 79.68,
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "2908",
+   "vol": 0.4,
+   "align": "peak",
+   "dur": 1.8
+  },
+  {
+   "at": 72.66,
+   "id": "788",
+   "vol": 0.7,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 79.68,
+   "id": "772",
+   "vol": 0.55,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 73.2,
+   "emoji": "exploding"
+  },
+  {
+   "at": 79.9,
+   "emoji": "skull"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 14.9,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ],
+ "movie_x": [
+  [
+   0,
+   200,
+   0.28,
+   1.9
+  ]
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "edit": "raw",
+ "layout": "movie",
+ "look": "comic",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "l1_scapegoat",
+ "src": "scapegoat.mp4",
+ "words": "scapegoat.words.json",
+ "out": "out/l1_internet_mad_at_me.mp4",
+ "segments": [
+  [
+   33.0,
+   50.7,
+   "exact"
+  ],
+  [
+   56.8,
+   59.4,
+   "exact"
+  ],
+  [
+   69.0,
+   74.4,
+   "exact"
+  ],
+  [
+   80.5,
+   82.7,
+   "exact"
+  ],
+  [
+   90.4,
+   94.35,
+   "exact"
+  ],
+  [
+   101.5,
+   104.35,
+   "exact"
+  ]
+ ],
+ "movie_x": [
+  [
+   0,
+   200,
+   0.5,
+   1.5
+  ]
+ ],
+ "hook_lines": [
+  [
+   "WHY IS THE INTERNET",
+   "white"
+  ],
+  [
+   "MAD AT LACY?",
+   "red"
+  ]
+ ],
+ "hook_emoji": "eyes",
+ "keywords": [
+  "FUNERAL",
+  "MARLIN",
+  "INTERNET",
+  "MAD",
+  "TWITTER",
+  "SCAPEGOAT",
+  "TARGET",
+  "FAT"
+ ],
+ "punch": [
+  {
+   "at": 49.28,
+   "fx": true
+  },
+  {
+   "at": 81.72,
+   "text": "FAT",
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "2908",
+   "vol": 0.4,
+   "align": "peak",
+   "dur": 1.8
+  },
+  {
+   "at": 49.28,
+   "id": "772",
+   "vol": 0.55,
+   "align": "peak"
+  },
+  {
+   "at": 81.72,
+   "id": "788",
+   "vol": 0.6,
+   "align": "peak",
+   "dur": 2.0
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 58.3,
+   "emoji": "goat"
+  },
+  {
+   "at": 81.8,
+   "emoji": "rofl"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 33.0,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

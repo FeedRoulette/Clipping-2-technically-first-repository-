@@ -1,0 +1,111 @@
+{
+ "edit": "raw",
+ "layout": "movie",
+ "look": "comic",
+ "work_dir": "v1",
+ "max_len": 41,
+ "trim_dead": 0,
+ "hook_top": 200,
+ "movie_top": 440,
+ "cap_offset": -360,
+ "src_crop_bottom": 0.0,
+ "loop": 0.0,
+ "name": "l2_spoiled",
+ "src": "spoiled.mp4",
+ "words": "spoiled.words.json",
+ "out": "out/l2_kids_so_spoiled.mp4",
+ "segments": [
+  [
+   31.0,
+   36.3,
+   "exact"
+  ],
+  [
+   44.8,
+   56.1,
+   "exact"
+  ],
+  [
+   59.3,
+   62.4,
+   "exact"
+  ],
+  [
+   79.8,
+   87.4,
+   "exact"
+  ]
+ ],
+ "movie_zoom": 1.15,
+ "hook_lines": [
+  [
+   "HE BOUGHT A FAN A",
+   "white"
+  ],
+  [
+   "$300 HEADSET...",
+   "red"
+  ]
+ ],
+ "hook_emoji": "skull",
+ "keywords": [
+  "250",
+  "HEADSET",
+  "FREE",
+  "ATTITUDE",
+  "UNGRATEFULNESS",
+  "300",
+  "SPOILED",
+  "JUMPING"
+ ],
+ "punch": [
+  {
+   "at": 60.58,
+   "text": "$300",
+   "fx": true
+  },
+  {
+   "at": 86.44,
+   "fx": true
+  }
+ ],
+ "sfx": [
+  {
+   "at_out": 0.02,
+   "id": "2908",
+   "vol": 0.4,
+   "align": "peak",
+   "dur": 1.8
+  },
+  {
+   "at": 60.58,
+   "id": "788",
+   "vol": 0.6,
+   "align": "peak",
+   "dur": 2.0
+  },
+  {
+   "at": 86.44,
+   "id": "772",
+   "vol": 0.55,
+   "align": "peak"
+  }
+ ],
+ "emoji_pops": [
+  {
+   "at": 35.8,
+   "emoji": "skull"
+  },
+  {
+   "at": 81.3,
+   "emoji": "angry"
+  }
+ ],
+ "glitch": [
+  {
+   "at": 31.0,
+   "dur": 0.18,
+   "strength": 0.5
+  }
+ ]
+}

@@ -221,3 +221,13 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   shelter" / tears), cut build-up, faster pace. Captions mid-screen, not low: vertical sources full-frame
   (`captions: false, reframe: false, pullback: false, hook_top: 150`), movie layout `movie_top 440, cap_offset -360`.
 - Batch log: TJR 48 Hours in Vegas (Dec 3) = neon, opening 788. Next unused: comic.
+- Batch log: Lacy Twitch stream (Dec 7) = comic, opening 2908. ALL 5 looks now used once: next batch = classic or money
+  with overrides (e.g. {"base": "money", "palette": [[255,90,60]], "kw": [255,200,80]}) so it never repeats exactly.
+
+## Long Twitch VODs (Dec 7)
+- yt-dlp treats a still-recording VOD as live and downloads at 1x. Instead: `yt-dlp -f Audio_Only -g URL` -> playlist,
+  then curl all .ts segments in parallel (xargs -P 32): 6 h of audio in ~25 s. Same playlist with /chunked/ = source
+  video: download ONLY the segments around chosen moments.
+- Transcribe long audio in 30-min chunks (one-shot whisper on 6 h died). Score = excited words + loudness spikes;
+  then READ the top candidates - streams are mostly chill, quality over quantity (3 clips from 6 h was right).
+- Chat replay is not available via yt-dlp.
