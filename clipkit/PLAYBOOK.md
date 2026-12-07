@@ -467,3 +467,11 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   Scan candidates with per-frame diff (coefficient of variation < 0.1 over 3 s, no cut) and use only smooth stretches
   (aerial smooth: 115-129, 181-197, 235-264, 302-311, 322-341 s).
 - verify.py's JITTER band is fixed screen rows: after raising the captions, caption word changes inflate it (false alarm).
+
+## RULE (user, Dec 7): captions NEVER cover any part of the face — NOT EVEN THE CHIN
+- "Caption touches the chin" is no longer the goal. The caption top must sit fully BELOW the chin in every frame, including when the
+  speaker looks down (the chin drops ~30-60 px; the first-frame layout misses it — the GTA render had 393 chin frames).
+- Enforced in code: the renderer logs `max_chin_intrusion_px` + `caption_on_face` in OUT.faces.json; `render_clear.py SPEC` (what q.sh
+  now runs) re-renders with chin_off raised by the intrusion + 15 px until both are 0 (max 3 renders). Never deliver a clip whose
+  faces.json shows caption_on_face > 0. Keep captions as high as that allows (user still wants them toward the middle).
+- Delivered Inside Deal round 3 was NOT re-rendered for this (user: just keep it in mind going forward).

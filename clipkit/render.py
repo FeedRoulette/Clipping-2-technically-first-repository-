@@ -773,6 +773,11 @@ def main(spec_path):
                 if any(fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1 and cy + h2 - 10 > fy0 + (fy1 - fy0) * 0.08 / 1.13
                        and cy - h2 + 10 < fy0 + (fy1 - fy0) * 1.08 / 1.13 for fx0, fy0, fx1, fy1 in _cap_faces):
                     face_log["caption_on_face"].append(round(t, 2))
+                for fx0, fy0, fx1, fy1 in _cap_faces:                # how far the text reaches UP into the chin (user Dec 7: never, not even the chin)
+                    if fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1:
+                        _intr = fy0 + (fy1 - fy0) * 1.08 / 1.13 - (cy - h2 + 10)
+                        if _intr > face_log.get("max_chin_intrusion_px", -999) and cy - h2 + 10 > fy0 + (fy1 - fy0) * 0.5:
+                            face_log["max_chin_intrusion_px"] = round(float(_intr), 1)
 
         # emoji stickers
         for pt, em in pops:
