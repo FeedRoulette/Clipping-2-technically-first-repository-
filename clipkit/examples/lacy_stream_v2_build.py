@@ -71,7 +71,7 @@ C["c8_fat"] = dict(src="chris.mp4", words="chris.words.json", out="out/c8_call_m
     emoji_pops=[{"at": 214.3, "emoji": "angry"}, {"at": 224.0, "emoji": "rofl"}])
 C["c9_spoiled"] = dict(src="frank.mp4", words="frank.words.json", out="out/c9_kids_so_spoiled.mp4",
     stack_at=[[0, 50, [CAM_TL, [0.30, 0.15, 0.90, 0.80]]], [50, 400, None]], movie_x=[[0, 400, 0.5, 1.25]],
-    segments=[[20.8, 24.6, "exact"], [31.6, 41.66, "exact"], [51.9, 58.01, "exact"], [88.83, 97.2, "exact"], [118.47, 128.5, "exact"]],
+    segments=[[20.8, 24.6, "exact"], [31.6, 41.66, "exact"], [51.9, 58.01, "exact"], [88.83, 97.2, "exact"], [119.67, 128.5, "exact"]],
     hook_lines=[["LACY BOUGHT THIS KID", "white"], ["A $300 HEADSET...", "red"]], hook_emoji="skull",
     keywords=["FRIED", "10K", "FORTNITE", "FREE", "ATTITUDE", "UNGRATEFULNESS", "SPOILED", "$300", "JUMPING"],
     punch=[{"at": 56.68, "fx": True}, {"at": 94.66, "fx": True}], sfx=OPEN + hit(56.68) + zoom(94.66) + zoom(121.3),
