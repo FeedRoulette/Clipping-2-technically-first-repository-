@@ -452,8 +452,14 @@ def main(spec_path):
 
     # ---- audio: voice + ducked music + sfx
     tot = mp.total
-    sfx = [(t, "2358", 0.30) for t, _ in pops] + [(b[0] - 0.55, "1489", 0.45 if b[4] == "card" else 0.3) for k, b in enumerate(brolls)
-           if k == 0 or b[0] - brolls[k - 1][1] > 0.6] + \
+    _bs = spec.get("broll_sfx")                          # e.g. {"in": "click", "out": "swoosh"}: mouse click ON the cut to b-roll,
+    if _bs:                                              # swoosh peaking ON the cut back (user's reference shorts, Dec 6)
+        _bsfx = [(b[0] - 0.004, _bs.get("in", "click"), float(_bs.get("in_vol", 0.55))) for b in brolls] + \
+                [(b[1] - 0.6 * 0.42, _bs.get("out", "swoosh"), float(_bs.get("out_vol", 0.40))) for b in brolls]
+    else:
+        _bsfx = [(b[0] - 0.55, "1489", 0.45 if b[4] == "card" else 0.3) for k, b in enumerate(brolls)
+                 if k == 0 or b[0] - brolls[k - 1][1] > 0.6]
+    sfx = [(t, "2358", 0.30) for t, _ in pops] + _bsfx + \
           [(t - 0.5, "1143", 0.9 if t == 0 else 0.75) for t, _ in punches]
     if spec.get("sfx_style", "ref") == "ref":          # reference-style sound design (user's examples)
         _kw = {k.upper() for k in spec.get("keywords", [])}
@@ -697,6 +703,9 @@ def main(spec_path):
                 u = (t - t0) / 0.14
                 zz = ((1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)) if spec.get("broll_zoom", False) else 1.0   # NO zoom by default (user: no zooms/punch-ins)
                 full = M.cover(fb, OW, OH, zz)
+                if spec.get("broll_sfx") and t1 - t < 0.12:     # swoosh back: b-roll smears sideways into the cut
+                    _k = int(9 + 90 * (1 - (t1 - t) / 0.12)) | 1
+                    full = cv2.blur(full, (_k, 1))
                 a = min(1.0, (t1 - t) / 0.08)
                 img = full if a >= 1 else cv2.addWeighted(full, a, img, 1 - a, 0)
                 img = np.ascontiguousarray(img)

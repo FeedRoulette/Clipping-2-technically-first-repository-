@@ -433,3 +433,18 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - MUSIC (new rule): the bed stays CONSTANT under the whole clip (no ducking to silence near the end) and continues straight into
   the end card, ~+4 dB louder there. Renderer: `music_const_db` (default -26 LUFS) when `outro` is set; tail written to
   OUT.tailmusic.wav and used by outro.py. Don't re-render delivered clips just for this.
+
+## Dec 7 — round 2 + B-roll experiment
+- Round 2 delivered (ranked): GTA rework, make the decision/then make it right, no backup plan, 3 people must vouch, wrong price = prison.
+  verify caught a WEAK OPENER ("And I think...") -> start on the claim ("In the age of social media..."), and a half "100%" leaking
+  before "Developers" -> end the piece right after "prison" (1203.90). verify can mishear ("so backup plan"): confirm with envat/earcheck.
+- B-ROLL EXPERIMENT (user's reference shorts): camera SHUTTER instead of the ding at frame 1 (`start_bing: "shutter"`), mouse CLICK on the
+  cut into b-roll, SWOOSH peaking on the cut back + sideways motion smear on the last 0.12 s (`broll_sfx: {"in":"click","out":"swoosh"}`).
+  Full-frame b-roll (`style: "full"`), captions/hook/logo stay on top, speaker audio continues. Waiting on user verdict before using it by default.
+- SFX are synthesised for free by `sfxgen.py OUTDIR` (shutter.mp3, click.mp3, swoosh.mp3), no downloads.
+- Free b-roll sources: Wikimedia Commons via `https://api.wikimedia.org/core/v1/commons/search/page?q=<terms> filetype:video` (the
+  commons.wikimedia.org API and upload.wikimedia.org rate-limit this proxy hard: 429 for 45+ min; transcoded 1080p files sometimes still
+  work). Internet Archive works reliably (advancedsearch + /download/), filter by licenseurl (publicdomain / CC BY). Skip news/tragedy footage.
+  Low-res (480p) b-roll upscaled to 1920 tall looks bad: prefer 1080p+. Pre-crop wide footage to a vertical file so the subject sits mid-frame.
+- Used here: NYC drone shot "Aerial views of Midtown Manhattan" (Wikimedia Commons, 1080p transcode, t=336) and "4K Free Stock Footage:
+  Early Night Forest Fire (Portugal)" (archive.org, CC BY 3.0, t=9-13) -> credit in the post description if a b-roll version is posted.
