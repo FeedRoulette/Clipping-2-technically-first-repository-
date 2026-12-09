@@ -179,7 +179,7 @@ def render_hook(lines, emoji=None, max_size=112):
     for i, (t, style) in enumerate(lines):
         e = emoji if (emoji and i == len(lines) - 1) else None
         size = max_size
-        while size > 60:
+        while size > 40:                                  # wide fonts + long titles: keep shrinking so it never runs off-screen
             f = font(HOOK_FONT, size)
             cap_h = f.getbbox("HGQ")[3] - f.getbbox("HGQ")[1]
             if f.getlength(t) + 70 + (cap_h * 1.3 if e else 0) <= 1000:

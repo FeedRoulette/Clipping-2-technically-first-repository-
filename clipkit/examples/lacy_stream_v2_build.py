@@ -8,7 +8,7 @@ CAM_TL = [0.0, 0.0, 0.31, 0.31]          # Lacy facecam, top-left (Discord / lob
 CAM_ML = [0.0, 0.36, 0.28, 0.64]         # Lacy facecam, left-middle (1v1 gameplay layout)
 base = {"edit": "raw", "layout": "movie", "look": LOOK, "work_dir": "v2", "max_len": 41, "trim_dead": 0,
         "hook_top": 150, "movie_top": 400, "cap_below": True, "stack_gap": 150, "loop": 0.0}
-OPEN = [{"at_out": 0.0, "id": "931", "vol": 0.7}]          # user: a small bell ding on the first frame
+OPEN = [{"at_out": 0.0, "id": "931", "vol": 1.2}]          # user: a small bell ding on the first frame
 def hit(t, v=0.6): return [{"at": t, "id": "1143", "vol": v, "align": "peak", "dur": 2.0}]
 def zoom(t, v=0.55): return [{"at": t, "id": "772", "vol": v, "align": "peak"}]
 C = {}
@@ -135,9 +135,35 @@ C["c17_kbd"] = dict(src="kbd.mp4", words="kbd.words.json", out="out/c17_keyboard
     keywords=["COOL", "BOTH", "LAGGED", "CAUGHT", "DIP", "APEX", "PRO", "MINI", "BETTER", "KEYBOARD", "EXPLAIN", "BROKEN"],
     punch=[{"at": 33.0, "fx": True}, {"at": 234.3, "fx": True}], sfx=OPEN + hit(33.0) + zoom(234.3) + zoom(240.9),
     emoji_pops=[{"at": 34.0, "emoji": "eyes"}, {"at": 238.0, "emoji": "skull"}, {"at": 249.0, "emoji": "rofl"}])
+
+# user (2026-12-09): every clip must have its OWN colour scheme + font - no shared look across a batch
+W, K = [255, 255, 255], [0, 0, 0]
+def L(hf, h1, h2, cf, mode, pal, kw, radius=0.15, stroke=K):
+    return {"base": "classic", "hook_font": hf, "hook": [h1, h2], "cap_font": cf, "mode": mode, "palette": pal,
+            "kw": kw, "radius": radius, "tilt": 0, "stroke": stroke}
+LOOKS17 = {
+ "c1_cheeser":   L("Anton-Regular.ttf", [W, K], [[34, 197, 94], W], "Montserrat-Black.ttf", "box", [[34, 197, 94]], [255, 230, 0]),          # green
+ "c2_printer":   L("Bangers-Regular.ttf", [[255, 214, 0], K], [K, [255, 214, 0]], "Poppins-Black.ttf", "box", [[255, 196, 0]], [255, 255, 255], 0.3),  # yellow/black
+ "c3_nub":       L("LilitaOne-Regular.ttf", [W, [236, 72, 153]], [[236, 72, 153], W], "LilitaOne-Regular.ttf", "box", [[236, 72, 153]], [255, 190, 230], 0.35),  # pink
+ "c4_clix":      L("BebasNeue-Regular.ttf", [[14, 165, 233], W], [W, [14, 165, 233]], "ArchivoBlack-Regular.ttf", "color", [[56, 189, 248]], [255, 214, 70], 0.1),  # sky blue
+ "c5_drew":      L("Montserrat-Black.ttf", [[147, 51, 234], W], [W, [147, 51, 234]], "Montserrat-ExtraBold.ttf", "box", [[147, 51, 234]], [250, 204, 21], 0.25),  # purple
+ "c6_quiz":      L("Oswald[wght].ttf", [[249, 115, 22], W], [W, [249, 115, 22]], "Oswald[wght].ttf", "box", [[249, 115, 22]], [255, 237, 160], 0.12),  # orange
+ "c7_backpack":  L("Poppins-Black.ttf", [[16, 185, 129], W], [K, [110, 231, 183]], "Poppins-ExtraBold.ttf", "color", [[52, 211, 153]], [255, 255, 255], 0.2),  # mint money green
+ "c8_fat":       L("ArchivoBlack-Regular.ttf", [W, [220, 38, 38]], [[220, 38, 38], W], "Anton-Regular.ttf", "box", [[220, 38, 38]], [255, 214, 70], 0.08),  # red
+ "c9_spoiled":   L("RubikMonoOne-Regular.ttf", [[250, 204, 21], K], [[59, 130, 246], W], "Lexend[wght].ttf", "box", [[59, 130, 246]], [250, 204, 21], 0.15),  # blue+yellow
+ "c10_raid":     L("Bangers-Regular.ttf", [[168, 85, 247], W], [[34, 211, 238], K], "Bangers-Regular.ttf", "color", [[34, 211, 238]], [216, 180, 254], 0.3),  # neon purple/cyan
+ "c11_chris":    L("Anton-Regular.ttf", [K, W], [[244, 63, 94], W], "Poppins-Black.ttf", "box", [[244, 63, 94]], [253, 186, 116], 0.2),  # black + rose
+ "c12_rent":     L("LilitaOne-Regular.ttf", [[22, 163, 74], W], [W, [22, 163, 74]], "Montserrat-Black.ttf", "box", [[22, 163, 74]], [187, 247, 208], 0.3),  # cash green
+ "c13_david":    L("ArchivoBlack-Regular.ttf", [K, [250, 204, 21]], [[250, 204, 21], K], "ArchivoBlack-Regular.ttf", "color", [[250, 204, 21]], [255, 120, 60], 0.05),  # black + yellow
+ "c14_flash":    L("Montserrat-Black.ttf", [[219, 39, 119], W], [W, [219, 39, 119]], "Lexend[wght].ttf", "color", [[244, 114, 182]], [255, 255, 255], 0.4),  # hot pink
+ "c15_clixroast": L("BebasNeue-Regular.ttf", [[37, 99, 235], W], [[234, 88, 12], W], "Oswald[wght].ttf", "box", [[37, 99, 235]], [251, 146, 60], 0.1),  # blue + orange
+ "c16_fb":       L("Poppins-Black.ttf", [[24, 119, 242], W], [W, [24, 119, 242]], "Poppins-Black.ttf", "box", [[24, 119, 242]], [147, 197, 253], 0.2),  # facebook blue
+ "c17_kbd":      L("RubikMonoOne-Regular.ttf", [[124, 58, 237], W], [[6, 182, 212], K], "Montserrat-ExtraBold.ttf", "box", [[124, 58, 237]], [103, 232, 249], 0.15),  # RGB violet/cyan
+}
 for n, d in C.items():
     if len(sys.argv) > 1 and n not in sys.argv[1:]:
         continue
     s = dict(base, name=n, **d)
+    s["look"] = LOOKS17[n]
     json.dump(s, open(f"v2/{n}.json", "w"), indent=1)
     print(n, round(sum(b - a for a, b, *_ in s["segments"]), 1), "s")

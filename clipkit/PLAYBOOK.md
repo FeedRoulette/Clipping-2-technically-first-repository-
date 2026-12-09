@@ -7,12 +7,15 @@
   fill, never hard-crop faces). Vertical sources with burned-in captions: full-frame, "captions": false.
 - NO slow-motion replays. No B-roll for films. Sound: impacts/risers for drama; soft for feel-good campaigns.
 - ROTATE the look every batch (YouTube spam/zero-view jail): see "Batch log" lines. All 5 base looks used: use overrides.
+- EVERY CLIP GETS ITS OWN LOOK (user, Dec 9: "they all have that red color scheme... they can't all look the same"):
+  a different colour scheme + hook/caption font per clip. See LOOKS17 in examples/lacy_stream_v2_build.py.
 - Streams: "stack" layout (facecam over gameplay/guest), captions in the gap - NEVER on his face. Read the WHOLE
   transcript of long VODs; picking from loudness scores alone missed the best moments.
 - Campaign briefs: follow them, only provided footage, only true facts in titles.
 - YouTube downloads are blocked from the cloud: ask for a Google Drive link. User is on iPad/phone.
 - Check frames at 8–12 fps around every edit, not 1 fps. Can't hear audio: tell the user to listen.
-- OPEN EVERY CLIP WITH A SMALL BELL DING on the first frame (user, Dec 7): sfx {"at_out": 0.0, "id": "931", "vol": 0.7}
+- OPEN EVERY CLIP WITH A SMALL BELL DING on the first frame (user, Dec 7): sfx {"at_out": 0.0, "id": "931", "vol": 1.2}
+  (vol 0.7 got buried when he talks from frame 1 - user could not hear it in the keyboard clip)
   (Mixkit "Service bell"; 586 "Attention bell ding" is the alternative).
 - Streams: the money is in GIFT / BUYING moments where the streamer CRASHES OUT (yelling at ungrateful or greedy
   viewers, "$2,000 printer", "third monitor", "chose a raid over his girlfriend's gift"). Prioritise those.
