@@ -475,3 +475,33 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   now runs) re-renders with chin_off raised by the intrusion + 15 px until both are 0 (max 3 renders). Never deliver a clip whose
   faces.json shows caption_on_face > 0. Keep captions as high as that allows (user still wants them toward the middle).
 - Delivered Inside Deal round 3 was NOT re-rendered for this (user: just keep it in mind going forward).
+
+## Dec 9 — new start sound + swipe-in intro (user-picked), Gurudev / Art of Living campaign
+- START SOUND: the bell "isn't working". User picked Freesound #372899 "Quick Swhooshing Noise" (FairhavenCollection, CC0,
+  `assets/sfx/qswoosh.mp3`) from an audition of 10. Spec: `"start_bing": "qswoosh", "start_bing_vol": 0.55` (peak ~30 ms in).
+  NEVER synthesise SFX (user: generated ones "don't come out well"); find real free ones and AUDITION them first.
+- How the match was found (first audition was rejected as "nothing similar"): isolate the reference sound where NO speech
+  overlaps it (scroll gaps in the user's screen recording = digital silence; the start of a short is cleanest), then
+  rank a big pool with `sfxmatch2.py REF.wav "onset" DIR maxlen` (onset-aligned log-band spectrogram distance).
+  Pool: Freesound search HTML works without login:
+  `https://freesound.org/search/?q=whoosh&f=license:"Creative Commons 0" duration:[0 TO 0.8]&page=N` -> grep
+  `data-mp3="...-lq.mp3"` and swap to `-hq.mp3`; plus Mixkit sfx previews. Audition video = REFERENCE first, then each
+  candidate twice, labelled; check every segment has audio before sending.
+- SWIPE-IN INTRO (user: "the speaker swipes into frame with motion blur… black, then the person comes in… 0.5–1 s max,
+  and they must already be speaking"): spec `"intro": {"dur": 0.26, "from": "right"}`. Speaker layer slides in over black
+  (ease-out cubic) with horizontal blur ~ speed; hook + captions stay put; voice runs from frame 0. Settled by ~0.17 s.
+- `"freeze_open": secs` holds the first speaker frame under the first word when the source cuts to the speaker a beat late.
+- SIDE ANIMATIONS = emoji pops (`emoji_pops`), 2 per clip on key words, never during b-roll. Calm Noto emoji set added
+  (pray, sparkles, brain, heart, salt, hourglass, guitar, seedling, sun, …) from
+  `cdn.jsdelivr.net/gh/googlefonts/noto-emoji@v2.047/png/512/emoji_u<code>.png`.
+- B-ROLL is standard again (user: "we've been slacking"): 2–3 per clip, click in / swoosh out, hard cuts. Use it FIRST to
+  cover listener/wide cutaways, then on concrete words (pinch of salt -> pepper over food, guitar string -> guitar).
+  Mixkit stock video works: `https://mixkit.co/free-stock-video/<tag>/` (browser UA) -> `assets.mixkit.co/videos/ID/ID-1080.mp4`.
+  Pre-render vertical at the SOURCE fps (29.97 sources need their own 29.97 b-roll files, else judder).
+- SHOT MAP: `shotmap.py SRC OUT.npy` (YuNet, 4 fps): 2 = speaker close-up (white robe below a big face), 1 = other person,
+  3 = wide, 0 = none. Map every EDL into output time and cover every non-speaker run with b-roll or cut it.
+- Shell gotcha: ffmpeg inside a `while read … <<L` loop eats the list -> always `ffmpeg -nostdin` / `< /dev/null`.
+  And `pgrep -f "x"` inside `bash -c '...x...'` matches itself.
+- Gurudev brief (ClipFarm): Gurudev on screen >= 50 %, one idea, 15–45 s, calm/wisdom-first, no ads (ep3 has Athena + AG1
+  reads ~12–17 min and ~23 min), no health/cure claims, b-roll <= 1 per 7 s and never most of the clip. Post text must name him
+  (Gurudev / Sri Sri / Gurudev Sri Sri Ravi Shankar), tag @Gurudev, and carry #artofliving #Gurudev #SriSri + host tag.

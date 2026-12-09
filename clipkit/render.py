@@ -472,7 +472,7 @@ def main(spec_path):
             sfx += [(TAG_T0 + k * TAG_DUR / 8 - 0.107, "1125", 0.32) for k in range(8)]
         sfx.append((-0.30, "1489", 0.30))                # whoosh into the first frame (pairs with the blur-in)
     if spec.get("start_bing"):                           # "snap into place" hit on frame 1 (user-picked snapD = 1125 crack + 2182 thump): grabs the ear before the first word
-        sfx.append((0.0, str(spec["start_bing"]), float(spec.get("start_bing_vol", 0.45))))
+        sfx.append((float(spec.get("start_bing_t", 0.0)), str(spec["start_bing"]), float(spec.get("start_bing_vol", 0.45))))
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
                           "-f", "f32le", "-"], capture_output=True).stdout
     ma = np.frombuffer(raw, np.float32)
@@ -549,13 +549,23 @@ def main(spec_path):
     _spk_faces = []
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     _f0_pending = False
+    _fzN = int(round(float(spec.get("freeze_open", 0.0)) * FPS))   # Dec 9: the source cuts to the speaker a beat AFTER his first word ->
+    _fzq, _fz_still = [], None                                       # hold his first frame under that word (never open on the listener)
     while True:
-        buf = dec.stdout.read(W * H * 3)
+        if _fzN and i == 0:
+            _fzq = [dec.stdout.read(W * H * 3) for _ in range(_fzN + 1)]
+            _fz_still = _fzq[-1]
+        if _fzq:
+            buf = _fzq.pop(0)
+            if i < _fzN and len(_fz_still) == W * H * 3:
+                buf = _fz_still
+        else:
+            buf = dec.stdout.read(W * H * 3)
         if len(buf) < W * H * 3:
             break
         t = i / FPS
         fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-        ts, piece = mp.src(t)
+        ts, piece = mp.src(max(t, _fzN / FPS) if i < _fzN else t)
         si, shot = M.shot_at(plan, ts)
         if piece != _cur_piece:                          # new piece of the edit: note when it started
             _cur_piece, _piece_t = piece, t
@@ -691,6 +701,19 @@ def main(spec_path):
             else:
                 _held = img.copy()
         img = np.ascontiguousarray(M.sharpen(img))
+        _intro = spec.get("intro")                    # Dec 9 (user): speaker SWIPES in over black with motion blur, done in <0.3 s,
+        if _intro and t < float(_intro.get("dur", 0.26)):   # paired with the quick-swoosh start sfx; voice runs from frame 0
+            _D = float(_intro.get("dur", 0.26)); _u = t / _D
+            _dx = int(round(OW * (1 - _u) ** 3))
+            _sg = 1 if _intro.get("from", "right") == "right" else -1
+            _sh = np.zeros_like(img)
+            if _dx < OW:
+                if _sg > 0:
+                    _sh[:, _dx:] = img[:, :OW - _dx]
+                else:
+                    _sh[:, :OW - _dx] = img[:, _dx:]
+            _k = int(min(181, 0.5 * 3 * OW * (1 - _u) ** 2 / _D / FPS)) | 1   # blur length ~ half the per-frame travel
+            img = np.ascontiguousarray(cv2.blur(_sh, (_k, 1)) if _k > 2 else _sh)
         for pt, _ in punches:                        # white flash
             if pt > 0 and pt <= t < pt + 0.1:
                 a = 0.55 * (1 - (t - pt) / 0.1)
@@ -826,7 +849,7 @@ def main(spec_path):
             a_ = min(1.0, (t - (tot - LOOP)) / LOOP)
             a_ = a_ * a_ * (3 - 2 * a_)
             img = cv2.addWeighted(_first_out, a_, img, 1 - a_, 0)
-        if i == 0:                                       # frame 0 = copy of frame 1 (layout settles on frame 1; no first-frame jump)
+        if i == 0 and not spec.get("intro"):             # frame 0 = copy of frame 1 (layout settles on frame 1; no first-frame jump)
             i += 1
             _f0_pending = True
             continue
