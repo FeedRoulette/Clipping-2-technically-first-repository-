@@ -505,3 +505,9 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Gurudev brief (ClipFarm): Gurudev on screen >= 50 %, one idea, 15–45 s, calm/wisdom-first, no ads (ep3 has Athena + AG1
   reads ~12–17 min and ~23 min), no health/cure claims, b-roll <= 1 per 7 s and never most of the clip. Post text must name him
   (Gurudev / Sri Sri / Gurudev Sri Sri Ravi Shankar), tag @Gurudev, and carry #artofliving #Gurudev #SriSri + host tag.
+
+### Dec 10 — pitfalls found during the Gurudev batch
+- **broll_min_t trap:** a B-roll whose output start is < broll_min_t (default 4.0 s) is silently skipped. If that B-roll was covering a host cutaway, the host shows. Renderer now prints `WARNING b-roll SKIPPED`; always grep logs for SKIPPED and set `broll_min_t` (e.g. 3.4) when a cover B-roll starts early.
+- **False chin flags at B-roll edges:** face detection on the frames right at a B-roll cut gave bogus "caption on chin" hits, which pushed chin_off to 190–340. Frames within 0.2 s of a B-roll edge are now ignored by the caption/face checks.
+- **Beards:** detector chin is above the real beard bottom; for long beards render_clear legitimately raises chin_off to ~150–175. That's expected, not a bug.
+- **Stock crops:** check the 9:16 crop of every stock clip (a "lotus" crop landed on a duck). Look at a frame before using.

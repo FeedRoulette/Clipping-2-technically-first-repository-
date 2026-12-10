@@ -438,6 +438,7 @@ def main(spec_path):
     for b in spec.get("broll", []):
         t0, t1 = mp.out(b["from"]), mp.out(b["to"])
         if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
+            print(f"  WARNING b-roll SKIPPED (starts at {t0:.2f}s < broll_min_t): {b['file']} -- set broll_min_t if it covers a cutaway", flush=True)
             continue
         cap = cv2.VideoCapture(b["file"])
         cap.set(cv2.CAP_PROP_POS_MSEC, b.get("offset", 1.0) * 1000)
@@ -793,10 +794,11 @@ def main(spec_path):
                 cy = _cap_target
                 paste(img, scale_img(im, max(0.3, s), rot), OW / 2, cy)
                 # log = text intruding into the real face (brows to chin, the detector box without safety padding)
-                if any(fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1 and cy + h2 - 10 > fy0 + (fy1 - fy0) * 0.08 / 1.13
+                _near_edge = any(abs(t - b0) < 0.2 or abs(t - b1) < 0.2 for b0, b1, *_ in brolls)   # Dec 10: stale/stock-footage face boxes on the b-roll cut frames = false alarms that pushed captions down
+                if not _near_edge and any(fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1 and cy + h2 - 10 > fy0 + (fy1 - fy0) * 0.08 / 1.13
                        and cy - h2 + 10 < fy0 + (fy1 - fy0) * 1.08 / 1.13 for fx0, fy0, fx1, fy1 in _cap_faces):
                     face_log["caption_on_face"].append(round(t, 2))
-                for fx0, fy0, fx1, fy1 in _cap_faces:                # how far the text reaches UP into the chin (user Dec 7: never, not even the chin)
+                for fx0, fy0, fx1, fy1 in ([] if _near_edge else _cap_faces):   # how far the text reaches UP into the chin (user Dec 7: never, not even the chin)
                     if fx1 - (fx1 - fx0) / 12 > cx0 and fx0 + (fx1 - fx0) / 12 < cx1:
                         _intr = fy0 + (fy1 - fy0) * 1.08 / 1.13 - (cy - h2 + 10)
                         if _intr > face_log.get("max_chin_intrusion_px", -999) and cy - h2 + 10 > fy0 + (fy1 - fy0) * 0.5:
@@ -870,6 +872,7 @@ def main(spec_path):
                "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out])
         Path(tmp_out).replace(spec["out"])
     json.dump([[float(a), float(b)] for a, b, *_ in edl], open(str(spec["out"]) + ".edl.json", "w"))   # final cut list (for the cut-edge check)
+    face_log["broll_windows"] = [[round(b[0], 3), round(b[1], 3)] for b in brolls]   # render_clear ignores detector noise on b-roll edge frames
     json.dump(face_log, open(str(spec["out"]) + ".faces.json", "w"))
     print(f"   face visible {face_log['face_frames']}/{face_log['frames']} frames | caption on face: {len(face_log['caption_on_face'])} | hook on face: {len(face_log['hook_on_face'])}", flush=True)
     if spec.get("outro") is not None:                         # calm end card AFTER the last word (never over the clip)
