@@ -444,10 +444,10 @@ def main(spec_path):
             _cuts = [o for o in mp.off[1:]]
             _c1 = [c for c in _cuts if t1 - 0.3 <= c <= t1 + 0.8 and c > t0 + 1.0]
             if _c1:
-                _n = min(_c1, key=lambda c: abs(c - t1)); print(f"  b-roll exit snapped {t1:.2f} -> cut {_n:.2f}", flush=True); t1 = _n
+                _n = min(_c1, key=lambda c: abs(c - t1)); print(f"  b-roll exit snapped {t1:.2f} -> cut {_n:.2f}", flush=True); t1 = _n + 1.0 / FPS   # overlap 1 frame: no 1-frame sliver of the old piece
             _c0 = [c for c in _cuts if t0 - 0.8 <= c <= t0 + 0.3 and c < t1 - 1.0 and c >= spec.get("broll_min_t", 3.4)]
             if _c0:
-                _n = min(_c0, key=lambda c: abs(c - t0)); print(f"  b-roll entry snapped {t0:.2f} -> cut {_n:.2f}", flush=True); t0 = _n
+                _n = min(_c0, key=lambda c: abs(c - t0)); print(f"  b-roll entry snapped {t0:.2f} -> cut {_n:.2f}", flush=True); t0 = _n - 1.0 / FPS   # overlap 1 frame: no 1-frame sliver of the new piece
         if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
             print(f"  WARNING b-roll SKIPPED (starts at {t0:.2f}s < broll_min_t): {b['file']} -- set broll_min_t if it covers a cutaway", flush=True)
             continue
@@ -558,6 +558,7 @@ def main(spec_path):
     _first = True
     _prev_base, _prev_fb0, _nf_run, _fit = None, [], 0, 1.0
     _layout, _cur_lay, _lay_cap_y = {}, None, None
+    _spk_cap_y = None
     _spk_faces = []
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     _f0_pending = False
@@ -803,7 +804,12 @@ def main(spec_path):
                 cx0, cx1 = OW / 2 - im.width / 2, OW / 2 + im.width / 2
                 _hit = _cap_target is not None and any(fx1 > cx0 and fx0 < cx1 and _cap_target + h2 > fy0 and _cap_target - h2 < fy1
                                                         for fx0, fy0, fx1, fy1 in _cap_faces)
-                if shot["mode"] != "split" and _lay_cap_y is not None and spec.get("fixed_caps", True) and not _br_full:
+                if not _br_on and shot["mode"] != "split" and _lay_cap_y is not None:
+                    _spk_cap_y = float(_lay_cap_y)               # Dec 10: remember the SPEAKER's caption height
+                if _br_full and _spk_cap_y is not None and spec.get("fixed_caps", True):
+                    _cap_ci, _cap_target, _hit = ci, _spk_cap_y, False   # b-roll over a wide/host shot used THAT shot's layout -> caption jumped ~300px
+                    s, rot = 1.0, 0.0
+                elif shot["mode"] != "split" and _lay_cap_y is not None and spec.get("fixed_caps", True) and not _br_full:
                     _cap_ci, _cap_target, _hit = ci, float(_lay_cap_y), False   # ONE caption height for the whole clip: no jumping
                     s, rot = 1.0, 0.0                                            # no grow-in either
                 elif ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now

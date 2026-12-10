@@ -536,3 +536,11 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   START or END on a cut.
 - When measuring jitter with frame diffs, caption word changes cause 4-8 point spikes: crop to the picture above the
   caption band before judging b-roll cadence.
+- Snapped edges overlap the cut by ONE frame (entry starts 1 frame before, exit ends 1 frame after): frame rounding
+  otherwise left a 1-frame sliver (seen on 2 of 10 clips).
+- Caption JUMP at b-roll: a b-roll covering a wide/host shot used THAT shot's layout for the caption height (~300 px
+  higher). Captions during full b-roll now keep the speaker's caption height (`_spk_cap_y`).
+- B-roll that covers a cutaway: check the cutaway's real start; the source may switch a few frames before your word
+  time (3-frame host split screen on the climber shot). Start the b-roll 0.25 s earlier.
+- Avoid busy footage (crowds, fast pans: frame diff ~40/frame); it reads as jitter. Prefer slow, steady shots.
+- GATE before sending: `python3 -I edgecheck.py OUT.mp4 ...` -> every b-roll edge exactly one picture switch.
