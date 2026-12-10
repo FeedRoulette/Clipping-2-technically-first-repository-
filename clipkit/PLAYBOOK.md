@@ -511,3 +511,16 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - **False chin flags at B-roll edges:** face detection on the frames right at a B-roll cut gave bogus "caption on chin" hits, which pushed chin_off to 190–340. Frames within 0.2 s of a B-roll edge are now ignored by the caption/face checks.
 - **Beards:** detector chin is above the real beard bottom; for long beards render_clear legitimately raises chin_off to ~150–175. That's expected, not a bug.
 - **Stock crops:** check the 9:16 crop of every stock clip (a "lotus" crop landed on a duck). Look at a frame before using.
+
+### Dec 10 (later) — user: "still a bit jittery" + "never start on black"
+- **Never a black first frame.** New intro spec (now the default for every clip):
+  `"intro": {"dur":0.2,"from":"right","start":0.5,"bg":"blur","rgb":14,"flash":0.35,"blur_max":61}`
+  Frame 0 = blurred, darkened copy of the shot with the speaker ALREADY HALFWAY IN; he snaps to centre in 0.2 s
+  (cubic ease-out, motion blur capped so frame 0 is still recognisable, RGB split while moving), then a 0.13 s
+  white landing flash. Voice + quick swoosh from frame 0.
+- **Jitter = too many jump cuts.** desilence at 0.3 s left a head-jump every 1-2 s. Rule: merge every gap <= 0.5 s
+  (keep the short pause), EXCEPT cuts that remove a filler/restart. Find those by ear-checking each short junction on
+  its own (`earcheck.py SRC '[[a_end-1.2, b_start+1.2]]'`) - "like", "uh", "when you're, that" restarts must stay cut.
+  Typical result: 12 pieces -> 5-7.
+- verify.py "dead air" right before the end card can be the ASR missing words under the music swell: ear-check the
+  output tail before believing it.

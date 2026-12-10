@@ -705,16 +705,32 @@ def main(spec_path):
         _intro = spec.get("intro")                    # Dec 9 (user): speaker SWIPES in over black with motion blur, done in <0.3 s,
         if _intro and t < float(_intro.get("dur", 0.26)):   # paired with the quick-swoosh start sfx; voice runs from frame 0
             _D = float(_intro.get("dur", 0.26)); _u = t / _D
-            _dx = int(round(OW * (1 - _u) ** 3))
+            _x0 = float(_intro.get("start", 1.0))            # Dec 10 (user): never a black first frame -> start 0.5 = already halfway in
+            _dx = int(round(OW * _x0 * (1 - _u) ** 3))
             _sg = 1 if _intro.get("from", "right") == "right" else -1
-            _sh = np.zeros_like(img)
+            if _intro.get("bg", "black") == "blur":          # blurred, darkened copy of the same shot behind him
+                _bg = cv2.resize(img, (OW // 8, OH // 8), interpolation=cv2.INTER_AREA)
+                _bg = cv2.GaussianBlur(_bg, (0, 0), 3)
+                _bg = (cv2.resize(_bg, (OW, OH), interpolation=cv2.INTER_LINEAR) * 0.55).astype(np.uint8)
+                _sh = _bg.copy()
+            else:
+                _sh = np.zeros_like(img)
             if _dx < OW:
                 if _sg > 0:
                     _sh[:, _dx:] = img[:, :OW - _dx]
                 else:
                     _sh[:, :OW - _dx] = img[:, _dx:]
-            _k = int(min(181, 0.5 * 3 * OW * (1 - _u) ** 2 / _D / FPS)) | 1   # blur length ~ half the per-frame travel
-            img = np.ascontiguousarray(cv2.blur(_sh, (_k, 1)) if _k > 2 else _sh)
+            _k = int(min(float(_intro.get("blur_max", 181)), 0.5 * 3 * OW * _x0 * (1 - _u) ** 2 / _D / FPS)) | 1   # blur length ~ half the per-frame travel
+            _sh = cv2.blur(_sh, (_k, 1)) if _k > 2 else _sh
+            _rgb = int(_intro.get("rgb", 0) * (1 - _u) ** 2)   # RGB split while moving (snaps to 0 on landing)
+            if _rgb > 0:
+                _sh = _sh.copy()
+                _sh[:, :, 2] = np.roll(_sh[:, :, 2], _rgb * _sg, axis=1)
+                _sh[:, :, 0] = np.roll(_sh[:, :, 0], -_rgb * _sg, axis=1)
+            img = np.ascontiguousarray(_sh)
+        if _intro and _intro.get("flash") and float(_intro.get("dur", 0.26)) <= t < float(_intro.get("dur", 0.26)) + 0.13:
+            _a = float(_intro["flash"]) * (1 - (t - float(_intro.get("dur", 0.26))) / 0.13) ** 2   # landing flash: "snaps" him in
+            img = cv2.addWeighted(img, 1 - _a, np.full_like(img, 255), _a, 0)
         for pt, _ in punches:                        # white flash
             if pt > 0 and pt <= t < pt + 0.1:
                 a = 0.55 * (1 - (t - pt) / 0.1)
