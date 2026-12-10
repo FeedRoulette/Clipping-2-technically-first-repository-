@@ -437,6 +437,17 @@ def main(spec_path):
     brolls = []
     for b in spec.get("broll", []):
         t0, t1 = mp.out(b["from"]), mp.out(b["to"]) + float(b.get("pad_out", 0.0))   # pad_out: hold the b-roll a few frames past a cut (bad first frame after it)
+        # Dec 10 (user: "transition to b-roll is still jittery"): an edge a few frames from a jump cut = TWO picture changes
+        # (b-roll -> 1-6 frame sliver of the old piece -> jump). Snap each edge ONTO the nearby cut: one clean switch,
+        # and the b-roll swallows the jump cut.
+        if spec.get("broll_snap", True):
+            _cuts = [o for o in mp.off[1:]]
+            _c1 = [c for c in _cuts if t1 - 0.3 <= c <= t1 + 0.8 and c > t0 + 1.0]
+            if _c1:
+                _n = min(_c1, key=lambda c: abs(c - t1)); print(f"  b-roll exit snapped {t1:.2f} -> cut {_n:.2f}", flush=True); t1 = _n
+            _c0 = [c for c in _cuts if t0 - 0.8 <= c <= t0 + 0.3 and c < t1 - 1.0 and c >= spec.get("broll_min_t", 3.4)]
+            if _c0:
+                _n = min(_c0, key=lambda c: abs(c - t0)); print(f"  b-roll entry snapped {t0:.2f} -> cut {_n:.2f}", flush=True); t0 = _n
         if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
             print(f"  WARNING b-roll SKIPPED (starts at {t0:.2f}s < broll_min_t): {b['file']} -- set broll_min_t if it covers a cutaway", flush=True)
             continue

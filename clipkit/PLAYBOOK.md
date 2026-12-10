@@ -526,3 +526,13 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   output tail before believing it.
 - Glitch frame right after a b-roll exit (renderer composes one bad frame on the first frame of the next piece): set
   `"pad_out": 0.17` on that b-roll so it holds ~4 frames past the cut. verify's FLASH FRAMES line catches it.
+
+### Dec 10 (3) — b-roll transition jitter + end card text
+- END CARD TEXT IS ALWAYS `"outro": {"text": ["FOLLOW FOR MORE", "insights"]}` (user). Never "LIKE FOR MORE" / "wisdom".
+- B-roll transition jitter root cause: a b-roll edge a few frames away from a jump cut gives TWO picture changes in a row
+  (b-roll -> 1-6 frame sliver of the old piece -> head jump). Renderer now snaps edges onto nearby cuts
+  (exit: cut within -0.3/+0.8 s; entry: cut within -0.8/+0.3 s; `broll_snap: false` disables) and logs
+  `b-roll exit/entry snapped`. Bonus: the b-roll then hides the jump cut. When placing b-roll, prefer windows that
+  START or END on a cut.
+- When measuring jitter with frame diffs, caption word changes cause 4-8 point spikes: crop to the picture above the
+  caption band before judging b-roll cadence.
