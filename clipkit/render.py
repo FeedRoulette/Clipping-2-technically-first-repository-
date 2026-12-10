@@ -436,7 +436,7 @@ def main(spec_path):
 
     brolls = []
     for b in spec.get("broll", []):
-        t0, t1 = mp.out(b["from"]), mp.out(b["to"])
+        t0, t1 = mp.out(b["from"]), mp.out(b["to"]) + float(b.get("pad_out", 0.0))   # pad_out: hold the b-roll a few frames past a cut (bad first frame after it)
         if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
             print(f"  WARNING b-roll SKIPPED (starts at {t0:.2f}s < broll_min_t): {b['file']} -- set broll_min_t if it covers a cutaway", flush=True)
             continue

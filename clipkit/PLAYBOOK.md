@@ -524,3 +524,5 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   Typical result: 12 pieces -> 5-7.
 - verify.py "dead air" right before the end card can be the ASR missing words under the music swell: ear-check the
   output tail before believing it.
+- Glitch frame right after a b-roll exit (renderer composes one bad frame on the first frame of the next piece): set
+  `"pad_out": 0.17` on that b-roll so it holds ~4 frames past the cut. verify's FLASH FRAMES line catches it.
