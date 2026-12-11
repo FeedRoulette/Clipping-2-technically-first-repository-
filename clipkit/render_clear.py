@@ -10,6 +10,8 @@ for attempt in range(3):
     log = json.load(open(str(spec["out"]) + ".faces.json"))
     intr, n = log.get("max_chin_intrusion_px", -999), len(log.get("caption_on_face", []))
     print(f"render_clear: attempt {attempt + 1}: caption-on-face frames {n}, worst chin intrusion {intr} px", flush=True)
+    if spec.get("chin_lock"):
+        print("render_clear: chin_lock set (beard false-flags checked by eye) - keeping chin_off", flush=True); break
     if n == 0 and intr <= 0:
         print("render_clear: CLEAR of the face", flush=True); break
     spec["chin_off"] = float(spec.get("chin_off", -30)) + max(intr, 20) + 15

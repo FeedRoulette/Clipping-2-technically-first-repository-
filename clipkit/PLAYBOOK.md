@@ -559,3 +559,14 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Check the LAST second too: a camera switch to a host split-screen in the final 0.4 s put the hook over the host's
   face (verify: "title on face"). End the clip before the switch (end on the line before it).
 - verify word-match % is low after a reorder (it compares to source order): not an error.
+
+## Dec 11: captions too low on a bearded speaker
+
+- render_clear's face check false-flags Gurudev's beard and hand movements (5–12 frames, "intrusion" 12–138 px),
+  then pushes chin_off to 300+. It also WRITES that value back to the spec, so later re-renders inherit it.
+  The result was captions on his chest (~y 1350) instead of just under the beard (~y 1200). The user caught it.
+- Fix: set chin_off by eye (140–155 for Gurudev at fit 0.56 / head_gap 70: caption top lands right under the beard),
+  and set `"chin_lock": true` in the spec so render_clear keeps it. Then CHECK BY EYE with a 1 fps contact sheet
+  (`ffmpeg -vf fps=1,scale=270:-1,tile=9x2`). The caption must touch neither beard nor chin in any frame.
+- Rule of thumb: if render_clear raises chin_off more than once, the detector is wrong. Look at the flagged
+  timestamps before accepting the new value.
