@@ -570,3 +570,7 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   (`ffmpeg -vf fps=1,scale=270:-1,tile=9x2`). The caption must touch neither beard nor chin in any frame.
 - Rule of thumb: if render_clear raises chin_off more than once, the detector is wrong. Look at the flagged
   timestamps before accepting the new value.
+- Stock with natural flicker (lightning): measure per-frame brightness and use only a smooth stretch; a strike→black→strike
+  at the B-roll entry reads as a glitch (edgecheck flags it). Shorten the B-roll to the smooth window if needed.
+- A B-roll can span several pieces when they're in source order. Cuts that remove long pauses hide under it (no jump cut).
+- Check every piece for internal pauses >0.6 s from the word times, not just the junctions (voice clip had three 1.2 s pauses).
