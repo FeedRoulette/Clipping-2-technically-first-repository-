@@ -11,7 +11,7 @@ for n,d in segs:
     if t+d>a and t<b:
         sel.append(n); t0=t if t0 is None else t0
     t+=d
-dd=f'./hd/{name}_ts';os.makedirs(dd,exist_ok=True)
+dd=os.path.abspath(f'./hd/{name}_ts');os.makedirs(dd,exist_ok=True)
 urls='\n'.join(f'{base}{n} -o {dd}/{n}' for n in sel)
 subprocess.run(f"xargs -P 16 -L1 curl -s --retry 4", input=urls,text=True,shell=True,check=True)
 open(f'{dd}/list.txt','w').write(''.join(f"file '{dd}/{n}'\n" for n in sel))

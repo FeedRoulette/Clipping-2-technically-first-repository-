@@ -28,11 +28,11 @@ C["n2_clutch"] = dict(src="runend.mp4", words="runend.words.json", out="out/n2_v
     emoji_pops=[{"at": 36.0, "emoji": "scream"}, {"at": 117.4, "emoji": "flushed"}, {"at": 269.5, "emoji": "fire"}])
 LOOK["n2_clutch"] = L("Anton-Regular.ttf", [K, [163, 230, 53]], [[163, 230, 53], K], "Montserrat-Black.ttf", "color", [[163, 230, 53]], W, 0.1)
 C["n3_1v3"] = dict(movie_top=360, src="runend.mp4", words="runend.words.json", out="out/n3_lacy_1v3_for_the_run.mp4", stack=[RON, GAME],
-    segments=[[451.68, 461.26], [474.74, 481.94], [483.56, 489.4], [531.15, 541.39], [547.51, 556.59]],
+    segments=[[474.74, 481.94], [483.56, 489.4], [531.15, 541.39], [547.51, 556.59]],
     hook_lines=[["LACY ALONE VS A TRIO", "white"], ["TO SAVE THE RUN", "red"]], hook_emoji="eyes",
     keywords=["UNLUCKY", "ALONE", "BELIEVE", "ROBBING", "ALIVE", "ELIMINATED", "TRIO", "DRAKE", "OVO", "CHAIN", "FALLEN", "ALMOST"],
-    punch=[{"at": 484.9, "fx": True}, {"at": 548.6, "fx": True}], sfx=OPEN + zoom(484.9) + hit(548.6),
-    emoji_pops=[{"at": 466.0, "emoji": "fire"}, {"at": 489.0, "emoji": "eyes"}, {"at": 549.0, "emoji": "skull"}])
+    punch=[{"at": 476.22, "fx": True}, {"at": 484.9, "fx": True}, {"at": 548.6, "fx": True}], sfx=OPEN + zoom(476.22) + zoom(484.9) + hit(548.6),
+    emoji_pops=[{"at": 479.0, "emoji": "fire"}, {"at": 489.0, "emoji": "eyes"}, {"at": 549.0, "emoji": "skull"}])
 LOOK["n3_1v3"] = L("BebasNeue-Regular.ttf", [[234, 88, 12], W], [W, K], "Oswald[wght].ttf", "box", [[234, 88, 12]], [254, 240, 138], 0.12)
 C["n4_peter"] = dict(src="peter.mp4", words="peter.words.json", out="out/n4_peterbot_on_you.mp4", stack=[RON, GAME],
     segments=[[12.42, 16.74], [22.85, 37.78], [40.1, 45.2], [48.4, 53.71], [55.4, 59.32]],
@@ -51,10 +51,10 @@ C["n5_bet"] = dict(src="bet.mp4", words="bet.words.json", out="out/n5_lacy_bet_1
 LOOK["n5_bet"] = L("Montserrat-Black.ttf", [[145, 70, 255], W], [W, [145, 70, 255]], "Lexend[wght].ttf", "box", [[145, 70, 255]], [253, 224, 71], 0.25)
 C["n6_quit"] = dict(src="almost.mp4", words="almost.words.json", out="out/n6_almost_then_quit.mp4",
     stack_at=[[0, 42.8, [RON, GAME]], [42.8, 200, [RON, LACY]]],
-    segments=[[24.64, 27.4], [30.07, 31.0], [33.98, 58.05], [65.9, 75.11]],
+    segments=[[30.07, 31.0], [33.98, 58.05], [65.9, 75.11]],
     hook_lines=[["ONE LOSS TOO MANY", "white"], ["RON TAPPED OUT", "red"]], hook_emoji="skull",
     keywords=["ALMOST", "FALLEN", "PLAN", "BREAK", "INFINITE", "TIME", "RESET", "TIRED", "SOLO"],
-    punch=[{"at": 40.0, "fx": True}, {"at": 55.5, "fx": True}], sfx=OPEN + hit(40.0) + zoom(55.5),
+    punch=[{"at": 30.28, "fx": True}, {"at": 40.0, "fx": True}, {"at": 55.5, "fx": True}], sfx=OPEN + hit(30.28) + hit(40.0) + zoom(55.5),
     emoji_pops=[{"at": 40.3, "emoji": "skull"}, {"at": 57.0, "emoji": "joy"}, {"at": 74.3, "emoji": "eyes"}])
 LOOK["n6_quit"] = L("Oswald[wght].ttf", [[15, 118, 110], W], [W, [15, 118, 110]], "Poppins-ExtraBold.ttf", "color", [[45, 212, 191]], W, 0.2)
 C["n7_olivia"] = dict(src="olivia.mp4", words="olivia.words.json", out="out/n7_olivia_rodrigo_dm.mp4", stack=[RON, LACY],
