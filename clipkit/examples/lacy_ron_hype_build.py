@@ -25,7 +25,7 @@ C["h1_infinite"] = dict(src="lwin.mp4", words="lwin.words.json", out="out/h1_inf
     emoji_pops=[{"at": 47.0, "emoji": "fire"}, {"at": 55.0, "emoji": "goat"}, {"at": 185.2, "emoji": "eyes"}, {"at": 207.3, "emoji": "skull"}])
 LOOK["h1_infinite"] = L("LilitaOne-Regular.ttf", [[147, 51, 234], W], [W, [6, 182, 212]], "Poppins-ExtraBold.ttf", "box", [[6, 182, 212]], [250, 204, 21], 0.3)
 C["h2_rage"] = dict(src="lrage.mp4", words="lrage.words.json", out="out/h2_lacy_died_blamed_clix.mp4",
-    stack_at=[[0, 76.0, [LCAM, LGAME]], [76.0, 200, [[0.0, 0.335, 0.268, 0.635]]]],   # game shows a menu / 404 loading screen from 76 s
+    stack=[LCAM, LGAME],
     segments=[[60.0, 68.6], [71.1, 86.1]],
     hook_lines=[["LACY LOST THE RUN", "white"], ["AND BLAMED CLIX", "red"]], hook_emoji="angry",
     keywords=["DIE", "NO", "CLIX", "HATE", "INFINITE", "LEAVE", "ANNOYING", "PAID", "CODE", "SERIOUS"],
