@@ -27,7 +27,7 @@ C["n2_clutch"] = dict(src="runend.mp4", words="runend.words.json", out="out/n2_v
     punch=[{"at": 69.0, "fx": True}, {"at": 262.4, "fx": True}, {"at": 266.1, "fx": True}], sfx=OPEN + zoom(69.0) + hit(262.4) + hit(266.1),
     emoji_pops=[{"at": 36.0, "emoji": "scream"}, {"at": 117.4, "emoji": "flushed"}, {"at": 269.5, "emoji": "fire"}])
 LOOK["n2_clutch"] = L("Anton-Regular.ttf", [K, [163, 230, 53]], [[163, 230, 53], K], "Montserrat-Black.ttf", "color", [[163, 230, 53]], W, 0.1)
-C["n3_1v3"] = dict(src="runend.mp4", words="runend.words.json", out="out/n3_lacy_1v3_for_the_run.mp4", stack=[RON, GAME],
+C["n3_1v3"] = dict(movie_top=360, src="runend.mp4", words="runend.words.json", out="out/n3_lacy_1v3_for_the_run.mp4", stack=[RON, GAME],
     segments=[[451.68, 461.26], [474.74, 481.94], [483.56, 489.4], [531.15, 541.39], [547.51, 556.59]],
     hook_lines=[["LACY ALONE VS A TRIO", "white"], ["TO SAVE THE RUN", "red"]], hook_emoji="eyes",
     keywords=["UNLUCKY", "ALONE", "BELIEVE", "ROBBING", "ALIVE", "ELIMINATED", "TRIO", "DRAKE", "OVO", "CHAIN", "FALLEN", "ALMOST"],

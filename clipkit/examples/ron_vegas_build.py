@@ -15,7 +15,7 @@ OPEN = [{"at_out": 0.0, "id": "931", "vol": 1.2}]
 def hit(t, v=0.6): return [{"at": t, "id": "1143", "vol": v, "align": "peak", "dur": 2.0}]
 def zoom(t, v=0.55): return [{"at": t, "id": "772", "vol": v, "align": "peak"}]
 C, LOOK = {}, {}
-C["r1_jacket"] = dict(src="jacket.mp4", words="jacket.words.json", out="out/r1_drake_jacket_stuck.mp4",
+C["r1_jacket"] = dict(movie_top=360, src="jacket.mp4", words="jacket.words.json", out="out/r1_drake_jacket_stuck.mp4",
     stack=[RON_G, CLIX],
     segments=[[143.84, 151.94, "exact"], [21.0, 28.48, "exact"], [54.31, 66.1, "exact"],
               [157.04, 166.5, "exact"], [228.54, 231.09, "exact"]],
