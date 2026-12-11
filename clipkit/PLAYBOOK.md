@@ -528,7 +528,7 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   `"pad_out": 0.17` on that b-roll so it holds ~4 frames past the cut. verify's FLASH FRAMES line catches it.
 
 ### Dec 10 (3) — b-roll transition jitter + end card text
-- END CARD TEXT IS ALWAYS `"outro": {"text": ["FOLLOW FOR MORE", "insights"]}` (user). Never "LIKE FOR MORE" / "wisdom".
+- END CARD TEXT IS ALWAYS `"outro": {"text": ["LIKE FOR MORE", "insights"]}` (user, Dec 11 — final). Not "FOLLOW FOR MORE", not "wisdom".
 - B-roll transition jitter root cause: a b-roll edge a few frames away from a jump cut gives TWO picture changes in a row
   (b-roll -> 1-6 frame sliver of the old piece -> head jump). Renderer now snaps edges onto nearby cuts
   (exit: cut within -0.3/+0.8 s; entry: cut within -0.8/+0.3 s; `broll_snap: false` disables) and logs
