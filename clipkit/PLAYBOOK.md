@@ -544,3 +544,15 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   time (3-frame host split screen on the climber shot). Start the b-roll 0.25 s earlier.
 - Avoid busy footage (crowds, fast pans: frame diff ~40/frame); it reads as jitter. Prefer slow, steady shots.
 - GATE before sending: `python3 -I edgecheck.py OUT.mp4 ...` -> every b-roll edge exactly one picture switch.
+
+### Dec 11 — 60% of viewers scrolled away: OPEN ON THE BIGGEST LINE (user)
+- The moment itself is what holds people; sfx/visuals/hook can't save a weak first sentence.
+- Every clip opens on its single biggest line: a bold claim, a striking metaphor, or a troubling truth. No "I would say",
+  no "And", no definitions-before-the-point, no context that only makes sense after the question ("Immaturity. One word.").
+- It's fine to REORDER pieces (cold open) as long as the meaning is unchanged: move the payoff line to the front
+  ("Intuition is a very shy guy..."), or end on the mic-drop line. Never duplicate a line.
+- The opener must be ON THE SPEAKER'S CAMERA. Check every piece against the shot map (gsm*.npy, cls 2 = speaker
+  close-up) before rendering. A b-roll can't cover the first ~3.5 s (the intro and hook need the face).
+- Tighten to ~15-25 s: drop side detours ("Is it any different for women?").
+- After reordering, recheck every b-roll and emoji source time: each b-roll must sit inside ONE piece (edges on the
+  piece edges are ideal, since they snap to the cut); drop any that land in the first 3.5 s.
