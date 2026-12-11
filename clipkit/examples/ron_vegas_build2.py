@@ -8,7 +8,7 @@ RON = [0.0, 0.395, 0.29, 0.665]       # Ron facecam, left-middle
 GAME = [0.29, 0.10, 0.84, 0.82]       # gameplay between the two cams
 LACY = [0.84, 0.43, 1.0, 0.635]       # Lacy cam, right
 base = {"edit": "raw", "layout": "movie", "work_dir": "v2", "max_len": 43, "trim_dead": 0,
-        "hook_top": 150, "movie_top": 400, "cap_below": True, "stack_gap": 150, "loop": 0.0}
+        "hook_top": 70, "movie_top": 320, "cap_below": True, "stack_gap": 116, "loop": 0.0}
 OPEN = [{"at_out": 0.0, "id": "931", "vol": 1.2}]
 def hit(t, v=0.6): return [{"at": t, "id": "1143", "vol": v, "align": "peak", "dur": 2.0}]
 def zoom(t, v=0.55): return [{"at": t, "id": "772", "vol": v, "align": "peak"}]

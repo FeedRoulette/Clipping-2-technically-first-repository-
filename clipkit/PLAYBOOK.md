@@ -247,8 +247,9 @@ You cannot hear audio: say so, and ask the user to listen to the first clip.
   Lacy's facecam on top, then gameplay / guest's Discord cam / the thing he reacts to. Panels are [x0,y0,x1,y1]
   fractions; measure them on a 10%-grid frame (drawgrid) AT THE CLIP TIMES (overlays move: facecam top-left in
   Discord scenes, left-middle in 1v1 build fights). "stack_at" switches panels by source time. Keep the 2nd crop
-  clear of the facecam box. Spec: "layout": "movie", "stack": [...], "cap_below": true, "stack_gap": 150,
-  "movie_top": 400, "hook_top": 150 -> captions sit in the gap between panels, never on a face.
+  clear of the facecam box. Spec: "layout": "movie", "stack": [...], "cap_below": true, "stack_gap": 116,
+  "movie_top": 320, "hook_top": 70 -> captions sit in the gap between panels, never on a face. (Dec 11: user asked
+  for everything higher and the panels closer; 150/400/150 was "too far apart" and the gameplay "too far down".)
 - IRL full-cam shots: movie layout + "cap_below": true (captions under the picture). NEVER leave movie-layout
   captions on the picture's lower edge on a face-cam source: that is where the face is (Dec 7 complaint).
 - Batch log: Lacy stream redo (Dec 7) = classic+overrides "Christmas red" (RubikMonoOne titles, Lexend captions,
