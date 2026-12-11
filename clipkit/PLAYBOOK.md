@@ -556,3 +556,6 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
 - Tighten to ~15-25 s: drop side detours ("Is it any different for women?").
 - After reordering, recheck every b-roll and emoji source time: each b-roll must sit inside ONE piece (edges on the
   piece edges are ideal, since they snap to the cut); drop any that land in the first 3.5 s.
+- Check the LAST second too: a camera switch to a host split-screen in the final 0.4 s put the hook over the host's
+  face (verify: "title on face"). End the clip before the switch (end on the line before it).
+- verify word-match % is low after a reorder (it compares to source order): not an error.
