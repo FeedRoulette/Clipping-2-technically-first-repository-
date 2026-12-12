@@ -1,8 +1,12 @@
 """edgecheck.py OUT.mp4 ... : at every b-roll edge (from OUT.faces.json) there must be exactly ONE picture switch
 within +-6 frames (diff > 30 on the picture band above the captions). Prints ok or the diff window."""
 import cv2, numpy as np, json, sys
-for f in sys.argv[1:]:
-    W = json.load(open(f + '.faces.json'))['broll_windows']
+SP = 1.0
+args = [a for a in sys.argv[1:] if not a.startswith('--speed=')]
+for a in sys.argv[1:]:
+    if a.startswith('--speed='): SP = float(a.split('=')[1])   # spec 'speed': b-roll windows are in pre-speed time
+for f in args:
+    W = [[a / SP, b / SP] for a, b in json.load(open(f + '.faces.json'))['broll_windows']]
     c = cv2.VideoCapture(f); fps = c.get(5); p = None; d = []
     while True:
         ok, x = c.read()

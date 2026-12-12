@@ -574,3 +574,21 @@ Keep emoji pop (2358) and b-roll whoosh (1489). Boom/shake stays off (CALM).
   at the B-roll entry reads as a glitch (edgecheck flags it). Shorten the B-roll to the smooth window if needed.
 - A B-roll can span several pieces when they're in source order. Cuts that remove long pauses hide under it (no jump cut).
 - Check every piece for internal pauses >0.6 s from the word times, not just the junctions (voice clip had three 1.2 s pauses).
+
+## Dec 12: retention research pass (user posted 2 recut clips: 60% and 65% swiped away)
+
+Benchmarks: on YouTube "viewed vs swiped away", under 60% viewed rarely performs; good is 70-80%+ (Galloway/Gileta
+3.3B-view study via QuickReel; FalconVid). Our 35-40% viewed is far below. Most swipes happen in the first 1-2 s.
+What we changed, and why:
+1. HOOK TEXT MUST OPEN A LOOP, NOT GIVE THE ANSWER. Old hooks stated the payoff ("STRESS SHOULD BE A PINCH OF SALT")
+   and then he said the same line, so the viewer had everything in 1 s. Now: a specific question / promise the clip
+   answers within ~3-6 s ("HOW MUCH STRESS IS TOO MUCH?"), 3-7 words. @Gurudev's own channel (vidIQ, last 30 Shorts):
+   question / "how to" titles median ~46k views vs ~33k overall; vague announcement titles are the bottom.
+2. FRAME 0 MUST BE SHARP. The blurred swipe-in intro made frames 0-3 an unreadable smear. Dropped the intro and the
+   start swoosh (no SFX over the first word). Frame 0 = the speaker, sharp, already talking.
+3. FACE BIG. fit 0.56 put his face at ~17% of screen height inside a band with a dark strip below. Now fit 0.8 +
+   head_gap 40 (~2x face area). Caption must stay above the bottom 20% (app UI). chin_off per camera at fit 0.8:
+   ep1 Mayim 170, ep2 Asprey 50, ep3 Finding Mastery 210 (checked by eye, chin_lock on).
+4. PACE: spec "speed": 1.1 (make3 built-in; pitch kept, every frame kept, end card stays 1.0x). Calm speakers.
+   edgecheck needs --speed=1.1 (b-roll windows are pre-speed times).
+5. Never run more than 2 renders at once: 6 parallel make3 deadlocked the 4-core box (load 24, no progress for 20 min).
