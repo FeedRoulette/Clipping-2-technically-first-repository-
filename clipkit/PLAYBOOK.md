@@ -592,3 +592,10 @@ What we changed, and why:
 4. PACE: spec "speed": 1.1 (make3 built-in; pitch kept, every frame kept, end card stays 1.0x). Calm speakers.
    edgecheck needs --speed=1.1 (b-roll windows are pre-speed times).
 5. Never run more than 2 renders at once: 6 parallel make3 deadlocked the 4-core box (load 24, no progress for 20 min).
+- FINAL fit-0.8 values (Dec 12, checked by eye on every clip): head_gap ep1 105 / ep2 95 / ep3 85 (his hair sits
+  ~100 px above the detector's face box: smaller gaps put hair under the hook). chin_off ep1 170, ep3 210
+  (stick shot 140), ep2 125 (bored 85). Each shot differs: always look at a 1 fps sheet before delivering.
+- Check every piece for internal pauses > 0.5 s from word times, before rendering (found 3 more this pass).
+- q.sh BUG: it counted `pgrep -f "code/make3.py"`, which also matched my own wait loops (their command line contains
+  that text), so the queue silently stopped starting renders. Now counts `python3 [^ ]*make3[.]py`. Never put the
+  literal "make3.py" in a wait loop.
