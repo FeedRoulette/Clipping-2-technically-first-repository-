@@ -599,3 +599,9 @@ What we changed, and why:
 - q.sh BUG: it counted `pgrep -f "code/make3.py"`, which also matched my own wait loops (their command line contains
   that text), so the queue silently stopped starting renders. Now counts `python3 [^ ]*make3[.]py`. Never put the
   literal "make3.py" in a wait loop.
+
+## Dec 12 (2): user - speaker UP until his hair almost touches the hook, captions closer to the middle
+- hook_top 115 (was 150), hook_max 128 (was 150): hook bottom ~530 instead of 550-620. Frees ~100 px.
+- head_gap so the HAIR (not the face box) nearly touches the hook: ep1 65, ep2 70 (bored) / 50 (other shot),
+  ep3 40 (stick 60, auth 65). chin_off: ep1 120, ep2 85 (bored) / 125, ep3 140 (stick 80, auth 190).
+- Captions now sit ~y 1150-1320 of 1920 (was ~1400), still just under the beard. 1 fps sheet check on every clip.
