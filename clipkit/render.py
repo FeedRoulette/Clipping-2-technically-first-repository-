@@ -204,8 +204,12 @@ def render_hook(lines, emoji=None, max_size=112):
             styles.update({"accent": (tuple(A) + (255,), (0, 0, 0)), "black": ((12, 12, 12, 255), tuple(A)),
                            "yellow": (tuple(A) + (255,), (0, 0, 0)), "red": ((12, 12, 12, 255), tuple(A))})
         bg, fg = (tuple(bg_) + (255,), tuple(fg_)) if style == "_look" else styles[style]
-        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(size * LOOK.get("radius", 0.2)), fill=bg)
-        d.text((pad_x, pad_y - top), t, font=f, fill=fg)
+        if LOOK.get("hook_outline"):                        # brand briefs: big white text, black outline, no box
+            sw = max(4, int(size * 0.10))
+            d.text((pad_x, pad_y - top), t, font=f, fill=(255, 255, 255, 255), stroke_width=sw, stroke_fill=(0, 0, 0, 255))
+        else:
+            d.rounded_rectangle([0, 0, w - 1, h - 1], radius=int(size * LOOK.get("radius", 0.2)), fill=bg)
+            d.text((pad_x, pad_y - top), t, font=f, fill=fg)
         if e:
             em = emoji_img(e, int(cap_h * 1.25))
             im.alpha_composite(em, (int(pad_x + tw + cap_h * 0.08), (h - em.height) // 2))
