@@ -661,3 +661,10 @@ What we changed, and why:
 **"Articulated incorrectly"** means re-tell the story as setup → turn → payoff, using only the lines that carry it. The POV clip became: dragon's praise → offer → "we'd love to make a deal" → congratulations → what it means to them.
 
 **Frame sheet**: `frame_sheet.sh OUT.mp4 sheet.jpg t1 t2 …` for the visual QA (hook, captions under the chin, emojis, B-roll, end card).
+- **QA found (round 4) and now fixed in code/specs:**
+  - The shot-change hold window was 0.35 s, and edges 0.35 s from a change slipped through as 0.3 s flashes. It is now 0.5 s.
+  - When a B-roll ends 0.15 s before a piece join, the result is a flash. **End or start B-roll exactly on the cut.**
+  - The scene detector can miss soft cuts, so always run the scan on the FINISHED clip (crop the box, scene>0.2) and treat any shot under 0.4 s as a bug.
+- **Listener cutaway at frame 0** (the show cut to dragons while the founder talks): cover it with `cover_src` (official footage of the speakers, e.g. the wide stage shot from behind the dragons, no sfx, allowed from frame 0). Use this when no silent edge allows a later start.
+- **Caption whisper is not the truth.** It dropped "That's cool." and duplicated "Thank you" and "They all need to die". Compare `finalear.py` of the finished clip against the WORDS line and fix with `phrase_fixes` (they now chain). **Never "fix" words into something different from the audio.**
+- **B-roll source frames must be checked on a contact sheet.** 80.5 s was the founders, not the product. The real product screens are 99.8 s (Synth Racer) and 119.2 s (Dragon Soul Drift).

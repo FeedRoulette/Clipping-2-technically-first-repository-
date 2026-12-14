@@ -60,7 +60,16 @@
   "ART"
  ],
  "out": "/tmp/claude-0/v2/mypip/out4/b_google.mp4",
- "phrase_fixes": [],
+ "phrase_fixes": [
+  [
+   "Thank you. Thank you. I think",
+   "Thank you. I think"
+  ],
+  [
+   "user-advantage",
+   "user advantage"
+  ]
+ ],
  "accent": [
   255,
   153,
@@ -69,9 +78,8 @@
  "broll_src": [
   [
    507.9,
-   510.6,
-   80.5,
-   0
+   510.74,
+   99.8
   ]
  ],
  "emoji_src": [

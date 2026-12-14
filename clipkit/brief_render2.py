@@ -25,7 +25,7 @@ args, fc, cat = ["ffmpeg", "-v", "error", "-y"], [], ""
 for i, (a, b) in enumerate(EDL):
     args += ["-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", SRC]
     d = b - a
-    s0 = max([x for x in SH if a < x < a + 0.35] or [a]); s1 = min([x for x in SH if b - 0.35 < x < b] or [b])
+    s0 = max([x for x in SH if a < x < a + 0.5] or [a]); s1 = min([x for x in SH if b - 0.5 < x < b] or [b])
     hold = ""
     if s0 > a: hold += f",trim=start={s0-a+0.02:.3f},setpts=PTS-STARTPTS,tpad=start_duration={s0-a+0.02:.3f}:start_mode=clone"
     if s1 < b: hold += f",trim=end={s1-a-0.02:.3f},tpad=stop_duration={b-s1+0.05:.3f}:stop_mode=clone,trim=duration={d:.3f}"
@@ -75,7 +75,7 @@ for old, new in spec.get("phrase_fixes", []):
                 rep = [{"w": x, "s": round(s0 + k * st, 3), "e": round(s0 + (k + 1) * st, 3)} for k, x in enumerate(nw)]
                 for k in range(len(ow)): M[i + k]["w"] = None
                 M[i]["rep"] = rep
-M = [x for w in M for x in (w.pop("rep") if "rep" in w else ([w] if w["w"] else []))]
+    M = [x for w in M for x in (w.pop("rep") if "rep" in w else ([w] if w["w"] else []))]   # rebuild per fix so fixes can chain
 FIX = {"michelle": "Michele", "mypip": "MyPip", "ipod": "iPad", "phds": "PhDs"}
 def cap_text(t):
     t = t.strip()
@@ -223,6 +223,11 @@ BR = [[o(s0), o(s1), bs] + ([bx] if bx is not None else []) for s0, s1, bs, bx i
       [(r + [None])[:4] for r in spec.get("broll_src", [])]]
 for b0, b1, *_ in BR:
     assert b0 >= 3.5, "no b-roll in the first 3.5 s (hook + face)"
+# "cover": official footage of the SPEAKER (e.g. a wide stage shot) laid over a listener cutaway that the show's
+# edit put under the speaker's words. No sfx, allowed from frame 0 (it is not b-roll, it hides a reaction shot).
+COV = [[o(s0), o(s1), bs] + ([bx] if bx is not None else []) for s0, s1, bs, bx in
+       [(r + [None])[:4] for r in spec.get("cover_src", [])]]
+VIS = BR + COV
 EMOS = [(o(ts), name) for ts, name in spec.get("emoji_src", [])]
 for te, _ in EMOS:
     assert not any(b0 - 0.1 < te + 1.1 and te < b1 + 0.1 for b0, b1, *_ in BR), f"emoji at {te:.2f} overlaps b-roll"
@@ -250,7 +255,7 @@ def blend(dst, rgba, x, y):
     dst[y0:y1, x0:x1] = (src[:, :, 2::-1] * al + dst[y0:y1, x0:x1] * (1 - al)).astype(np.uint8)
 
 rd = reader(cut)
-brd = {i: None for i in range(len(BR))}
+brd = {i: None for i in range(len(VIS))}
 enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}",
                         "-r", f"{FPS:.4f}", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                         "-pix_fmt", "yuv420p", f"{work}/video.mp4"], stdin=subprocess.PIPE)
@@ -262,13 +267,13 @@ for n in range(NF):
     if len(buf) < FS: break
     fr = np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3)
     inb = None
-    for i, br in enumerate(BR):
+    for i, br in enumerate(VIS):
         if br[0] <= t < br[1]:
             if brd[i] is None: brd[i] = reader(SRC, br[2], (br[1] - br[0]) * SP + 1)
             bb = brd[i].stdout.read(FS)
             if len(bb) == FS: fr = np.frombuffer(bb, np.uint8).reshape(1080, 1920, 3)
             inb = i; break
-    x = xat(t) if inb is None else int(np.clip(BR[inb][3] if len(BR[inb]) > 3 else (1920 - CW) // 2, 0, 1920 - CW))
+    x = xat(t) if inb is None else int(np.clip(VIS[inb][3] if len(VIS[inb]) > 3 else (1920 - CW) // 2, 0, 1920 - CW))
     canvas = base.copy()
     canvas[BOX_Y:BOX_Y + BH] = cv2.resize(fr[:, x:x + CW], (BW, BH), interpolation=cv2.INTER_AREA)
     for t0, t1, ci, j in cap_events:
