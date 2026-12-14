@@ -8,10 +8,10 @@ import json, os, re, subprocess, sys
 W, K = [255, 255, 255], [0, 0, 0]
 ROOT = os.path.abspath(".")
 def L(hf, cf, mode, pal, kw, radius=0.2, stroke=K):
-    return {"base": "classic", "hook_font": hf, "hook": [W, K], "cap_font": cf, "mode": mode, "palette": pal,
+    return {"base": "classic", "hook_font": hf, "hook": [[K, W]], "cap_font": cf, "mode": mode, "palette": pal,
             "kw": kw, "radius": radius, "tilt": 0, "stroke": stroke, "hook_outline": True}
 base = {"edit": "raw", "layout": "movie", "work_dir": "v1", "max_len": 40, "trim_dead": 0, "hook_top": 70,
-        "movie_top": 330, "movie_zoom": 1.25, "cap_below": True, "loop": 0.0}
+        "movie_zoom": 1.6, "cap_below": True, "loop": 0.0}
 OPEN = [{"at_out": 0.0, "id": "931", "vol": 1.2}]
 
 def src_of(name):
@@ -194,6 +194,7 @@ for n, d in C.items():
             acc += b - a
     s = dict(base, name=n, src=f"{ROOT}/gm/{n}.mp4", words=f"{ROOT}/gm/{n}.words.json", out=f"out/{n}.mp4",
              segments=segs, hook_lines=[[x, "white"] for x in wrap(d["line"])], keywords=d["kw"], punch=[{"at": segs[0][0] + 0.3, "fx": True}],
-             sfx=OPEN, emoji_pops=pops, look=d["look"])
+             sfx=OPEN, emoji_pops=[], look=d["look"],
+             movie_top=540 if len(wrap(d["line"])) == 3 else 430)   # video starts under the title; no emoji over faces
     json.dump(s, open(f"v1/{n}.json", "w"), indent=1)
     print(n, round(sum(b - a for a, b, _ in segs), 1), "s")
