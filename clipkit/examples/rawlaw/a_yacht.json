@@ -1,0 +1,114 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   2881.78,
+   2883.55
+  ],
+  [
+   2762.67,
+   2767.75
+  ],
+  [
+   2770.98,
+   2773.31
+  ],
+  [
+   2781.35,
+   2782.9
+  ],
+  [
+   2784.4,
+   2786.45
+  ],
+  [
+   2800.4,
+   2803.98
+  ],
+  [
+   2805.61,
+   2808.78
+  ],
+  [
+   2811.98,
+   2815.78
+  ],
+  [
+   2818.62,
+   2822.66
+  ],
+  [
+   2827.3,
+   2831.08
+  ],
+  [
+   2840.45,
+   2844.19
+  ],
+  [
+   2851.62,
+   2856.7
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "TONY BUZBEE'S $2M-A-YEAR",
+  "YACHT REGRET"
+ ],
+ "hook_kw": [
+  "$2M-A-YEAR",
+  "YACHT"
+ ],
+ "keywords": [
+  "YACHT",
+  "MILLION",
+  "COLOSSAL",
+  "WASTE",
+  "12",
+  "NEVER",
+  "SELL",
+  "BUY"
+ ],
+ "out": "out/a_yacht.mp4",
+ "phrase_fixes": [
+  [
+   "you bought",
+   "you've bought"
+  ]
+ ],
+ "vocab": "Tony Buzbee, yacht, St. Barts, crewed, colossal.",
+ "broll_files": [
+  [
+   2784.4,
+   2786.45,
+   "clipkit/assets/stock/18249.mp4",
+   1.0
+  ],
+  [
+   2805.61,
+   2808.78,
+   "clipkit/assets/stock/4446.mp4",
+   1.0
+  ],
+  [
+   2818.62,
+   2822.66,
+   "clipkit/assets/stock/5369.mp4",
+   2.0
+  ]
+ ],
+ "name_tag": [
+  11.8,
+  14.6
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "force_x": [
+  [
+   0.0,
+   -1
+  ]
+ ],
+ "retx": false
+}

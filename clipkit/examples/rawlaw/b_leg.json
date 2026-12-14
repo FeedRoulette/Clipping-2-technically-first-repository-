@@ -1,0 +1,161 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   417.17,
+   419.66
+  ],
+  [
+   420.84,
+   423.6
+  ],
+  [
+   425.66,
+   428.45
+  ],
+  [
+   431.3,
+   432.1
+  ],
+  [
+   432.74,
+   433.98
+  ],
+  [
+   434.96,
+   438.6
+  ],
+  [
+   441.2,
+   450.75
+  ],
+  [
+   451.23,
+   459.0
+  ],
+  [
+   460.12,
+   464.08
+  ],
+  [
+   464.32,
+   466.1
+  ],
+  [
+   467.2,
+   467.75
+  ],
+  [
+   468.17,
+   476.1
+  ],
+  [
+   482.59,
+   487.4
+  ],
+  [
+   487.73,
+   489.44
+  ],
+  [
+   496.46,
+   497.05
+  ],
+  [
+   497.68,
+   500.35
+  ],
+  [
+   503.72,
+   505.66
+  ],
+  [
+   509.07,
+   510.6
+  ],
+  [
+   511.3,
+   512.35
+  ],
+  [
+   514.58,
+   521.75
+  ],
+  [
+   523.18,
+   525.06
+  ],
+  [
+   525.66,
+   530.39
+  ],
+  [
+   533.88,
+   535.51
+  ],
+  [
+   535.97,
+   539.02
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "HIS CLIENT WAS MAILED",
+  "HER FATHER'S LEG"
+ ],
+ "hook_kw": [
+  "MAILED",
+  "LEG"
+ ],
+ "keywords": [
+  "LEG",
+  "ALASKA",
+  "DNA",
+  "LOBSTERGRAM",
+  "SEVERED",
+  "NEWSPAPER",
+  "AP",
+  "REUTERS",
+  "EXHUMED"
+ ],
+ "out": "out/b_leg.mp4",
+ "phrase_fixes": [
+  [
+   "Rewarders",
+   "Reuters"
+  ],
+  [
+   "lobster gram",
+   "Lobstergram"
+  ]
+ ],
+ "vocab": "Tony Buzbee, Alaska, North Dakota, Houston, DNA, exhumed, Lobstergram, AP, Reuters.",
+ "broll_files": [
+  [
+   454.9,
+   459.0,
+   "clipkit/assets/stock/46748.mp4",
+   1.0
+  ],
+  [
+   482.59,
+   485.0,
+   "clipkit/assets/stock/42130.mp4",
+   3.5
+  ],
+  [
+   517.3,
+   519.5,
+   "clipkit/assets/stock/41187.mp4",
+   2.0
+  ]
+ ],
+ "name_tag": [
+  0.4,
+  3.2
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "retx": true
+}

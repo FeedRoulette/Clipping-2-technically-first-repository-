@@ -1,0 +1,108 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   2997.54,
+   2998.0
+  ],
+  [
+   2998.7,
+   2999.9
+  ],
+  [
+   3003.08,
+   3003.9
+  ],
+  [
+   3011.9,
+   3013.1
+  ],
+  [
+   3014.12,
+   3014.85
+  ],
+  [
+   3067.6,
+   3073.5
+  ],
+  [
+   3076.79,
+   3077.86
+  ],
+  [
+   3079.62,
+   3081.99
+  ],
+  [
+   3082.39,
+   3083.65
+  ],
+  [
+   3086.45,
+   3089.5
+  ],
+  [
+   3092.45,
+   3094.51
+  ],
+  [
+   3094.79,
+   3101.74
+  ],
+  [
+   3102.58,
+   3105.92
+  ],
+  [
+   3106.38,
+   3108.2
+  ],
+  [
+   3108.92,
+   3110.2
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "IS TONY BUZBEE",
+  "A BILLIONAIRE?"
+ ],
+ "hook_kw": [
+  "BILLIONAIRE"
+ ],
+ "keywords": [
+  "BILLIONAIRE",
+  "POOR",
+  "RICH",
+  "BETTER",
+  "HONEST",
+  "JACKASS",
+  "GOAL",
+  "ENJOY"
+ ],
+ "out": "out/f_billion.mp4",
+ "phrase_fixes": [],
+ "vocab": "Tony Buzbee, billionaire, John Morgan.",
+ "broll_files": [
+  [
+   3079.62,
+   3083.65,
+   "clipkit/assets/stock/18249.mp4",
+   1.0
+  ],
+  [
+   3096.5,
+   3098.5,
+   "clipkit/assets/stock/20425.mp4",
+   5.0
+  ]
+ ],
+ "name_tag": [
+  13.75,
+  16.3
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "retx": true
+}

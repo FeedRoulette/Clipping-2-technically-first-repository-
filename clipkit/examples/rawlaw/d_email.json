@@ -1,0 +1,128 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   1090.8,
+   1096.95
+  ],
+  [
+   1159.68,
+   1163.75
+  ],
+  [
+   1164.15,
+   1165.8
+  ],
+  [
+   1169.4,
+   1171.38
+  ],
+  [
+   1172.0,
+   1176.5
+  ],
+  [
+   1178.12,
+   1183.45
+  ],
+  [
+   1186.1,
+   1187.55
+  ],
+  [
+   1188.5,
+   1190.25
+  ],
+  [
+   1190.55,
+   1194.15
+  ],
+  [
+   1196.95,
+   1199.8
+  ],
+  [
+   1200.72,
+   1201.45
+  ],
+  [
+   1202.72,
+   1205.82
+  ],
+  [
+   1209.15,
+   1213.3
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "THE FRIDAY 2PM EMAIL THAT",
+  "EXPOSES WHO'S HUNGRY"
+ ],
+ "hook_kw": [
+  "FRIDAY",
+  "2PM",
+  "HUNGRY"
+ ],
+ "keywords": [
+  "FRIDAY",
+  "TWO",
+  "O'CLOCK",
+  "IMMEDIATELY",
+  "ENGAGED",
+  "HUNGRY",
+  "TUESDAY",
+  "GO",
+  "GONE",
+  "ROCK",
+  "STAR"
+ ],
+ "out": "out/d_email.mp4",
+ "phrase_fixes": [
+  [
+   "some Babel that",
+   "some people that"
+  ],
+  [
+   "some baby that",
+   "some people that"
+  ],
+  [
+   "two o 'clock",
+   "two o'clock"
+  ],
+  [
+   "top tier",
+   "top-tier"
+  ]
+ ],
+ "vocab": "Tony Buzbee, top tier talent, rock star, email, Friday, Tuesday.",
+ "broll_files": [
+  [
+   1172.0,
+   1175.5,
+   "clipkit/assets/stock/46976.mp4",
+   2.0
+  ],
+  [
+   1188.5,
+   1190.25,
+   "clipkit/assets/stock/48503.mp4",
+   2.0
+  ],
+  [
+   1191.97,
+   1194.15,
+   "clipkit/assets/stock/28902.mp4",
+   1.0
+  ]
+ ],
+ "name_tag": [
+  5.7,
+  8.2
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "retx": false
+}

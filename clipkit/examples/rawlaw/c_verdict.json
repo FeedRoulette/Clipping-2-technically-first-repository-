@@ -1,0 +1,98 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   738.38,
+   740.95
+  ],
+  [
+   717.4,
+   722.1
+  ],
+  [
+   722.9,
+   724.95
+  ],
+  [
+   725.0,
+   727.7
+  ],
+  [
+   727.9,
+   728.6
+  ],
+  [
+   729.13,
+   737.92
+  ],
+  [
+   742.66,
+   752.26
+  ],
+  [
+   753.1,
+   755.98
+  ],
+  [
+   756.2,
+   756.62
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "HIS $640M VERDICT RAISED",
+  "THE PRICE OF A LIFE"
+ ],
+ "hook_kw": [
+  "$640M",
+  "PRICE",
+  "LIFE"
+ ],
+ "keywords": [
+  "$640",
+  "MILLION",
+  "VERDICT",
+  "$10",
+  "10",
+  "15",
+  "30",
+  "40",
+  "VALUABLE",
+  "INTANGIBLE",
+  "REPLACE"
+ ],
+ "out": "out/c_verdict.mp4",
+ "phrase_fixes": [
+  [
+   "$10 million and $15 million",
+   "10 and 15"
+  ],
+  [
+   "$30 million to $40 million",
+   "30 to 40"
+  ]
+ ],
+ "vocab": "Tony Buzbee, courthouse, $640 million verdict, death cases.",
+ "broll_files": [
+  [
+   742.66,
+   745.6,
+   "clipkit/assets/stock/47686.mp4",
+   2.0
+  ],
+  [
+   747.8,
+   750.42,
+   "clipkit/assets/stock/18249.mp4",
+   3.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.3
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "retx": false
+}

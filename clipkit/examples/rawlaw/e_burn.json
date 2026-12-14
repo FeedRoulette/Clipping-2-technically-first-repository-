@@ -1,0 +1,113 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   1006.32,
+   1014.85
+  ],
+  [
+   1024.08,
+   1032.0
+  ],
+  [
+   1032.44,
+   1035.62
+  ],
+  [
+   1036.25,
+   1036.6
+  ],
+  [
+   1037.85,
+   1041.3
+  ],
+  [
+   1058.01,
+   1072.3
+  ],
+  [
+   1072.51,
+   1073.72
+  ],
+  [
+   1074.2,
+   1078.1
+  ],
+  [
+   1078.48,
+   1079.98
+  ],
+  [
+   1080.32,
+   1081.52
+  ],
+  [
+   1082.04,
+   1083.92
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "FROM A BURN UNIT",
+  "TO FLY FISHING IN ALASKA"
+ ],
+ "hook_kw": [
+  "BURN",
+  "ALASKA"
+ ],
+ "keywords": [
+  "PURPOSE",
+  "WRONGED",
+  "DEVASTATED",
+  "20",
+  "BURN",
+  "880,000",
+  "ELECTRICAL",
+  "POLES",
+  "NEST",
+  "EGG",
+  "ALASKA",
+  "FISHING",
+  "GUIDE"
+ ],
+ "out": "out/e_burn.mp4",
+ "phrase_fixes": [
+  [
+   "been wrong",
+   "been wronged"
+  ],
+  [
+   "fishing god",
+   "fishing guide"
+  ]
+ ],
+ "vocab": "Tony Buzbee, burn unit, 880,000 electrical poles, nest egg, fly fishing, Alaska.",
+ "broll_files": [
+  [
+   1028.4,
+   1031.96,
+   "clipkit/assets/stock/46365.mp4",
+   1.0
+  ],
+  [
+   1060.3,
+   1064.5,
+   "clipkit/assets/stock/28351.mp4",
+   2.0
+  ],
+  [
+   1082.04,
+   1083.92,
+   "clipkit/assets/stock/49187.mp4",
+   1.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.8
+ ],
+ "music": "clipkit/assets/music/22.mp3",
+ "music_lufs": -26,
+ "retx": true
+}

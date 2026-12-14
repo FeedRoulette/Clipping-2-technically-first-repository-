@@ -668,3 +668,27 @@ What we changed, and why:
 - **Listener cutaway at frame 0** (the show cut to dragons while the founder talks): cover it with `cover_src` (official footage of the speakers, e.g. the wide stage shot from behind the dragons, no sfx, allowed from frame 0). Use this when no silent edge allows a later start.
 - **Caption whisper is not the truth.** It dropped "That's cool." and duplicated "Thank you" and "They all need to die". Compare `finalear.py` of the finished clip against the WORDS line and fix with `phrase_fixes` (they now chain). **Never "fix" words into something different from the audio.**
 - **B-roll source frames must be checked on a contact sheet.** 80.5 s was the founders, not the product. The real product screens are 99.8 s (Synth Racer) and 119.2 s (Dragon Soul Drift).
+
+## Raw Law Media / Tony Buzbee campaign (brief-specific; Dec 14) + general lessons
+Brief-only rules (this campaign only): 4 frames allowed -> 720p source => 1:1 ROUNDED square (frame 04), title above in
+the SAME clean font as captions (4-8 words, no clickbait, must match what's said); logo + handle on screen the WHOLE clip
+(left, >=90 px from left, >=300 px from top, ~0.7 opacity, uniform scale, never recoloured): one file per platform
+(`_ig` @rawlawmedia, `_yt` @raymakesmedia); host on screen >=5 s (real footage; never name the host); name Tony on screen
+once (name tag); no emoji/stickers; music under speech; Mixkit only for added media; captions need #ad + platform toggle.
+Renderer: `brief3.py SPEC` (examples/rawlaw/*.json). Helpers: `tight.py` (snap ranges to silence), `pieces.py`
+(per-piece transcription, `--times`), `en2.py`/`dips.py` (30 ms energy to find word gaps), `ot.py` (source->output s),
+`flash.sh` (flash scan), `runq.sh` (2 renders at a time).
+
+General lessons (apply everywhere):
+- FRAME DRIFT: pieces must be quantised to whole source frames (and the audio trimmed/padded to the same length);
+  every output timing (b-roll, crops, name tag) must use the quantised lengths. Otherwise joins drift a few frames per
+  piece and the crop switches before the picture does -> 3-frame wrong-crop flashes all over the clip.
+- Snap detected cuts to piece joins (detector lags 2-4 frames at a join).
+- Wide two-shots where host+guest can't fit a square: "fit mode" (whole 16:9 frame across the square over a blurred fill)
+  = the brief's shared shot; counts as host time.
+- Name tag never over b-roll; b-rolls >= 1 s apart (asserted); stock b-roll via `broll_files` (aspect-safe crop).
+- Caption whisper ADDS words ("between $10 million and $15 million" when he said "10 and 15"): read the WORDS line
+  of every render against the final ear and phrase_fix it. A tile filter's -frames:v counts tiles, not input frames.
+- pieces.py merge bug: only merge real overlaps (cold-open pieces are out of order on purpose).
+- A full disk leaves 0-byte downloads that look "present": validate every asset with ffprobe.
+- Host stutters count too ("you, you still own it?"): if it can't be cut clean, drop the exchange.

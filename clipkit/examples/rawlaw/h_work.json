@@ -1,0 +1,118 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   915.08,
+   916.05
+  ],
+  [
+   916.88,
+   919.35
+  ],
+  [
+   921.32,
+   922.61
+  ],
+  [
+   927.0,
+   929.3
+  ],
+  [
+   930.2,
+   932.4
+  ],
+  [
+   933.0,
+   939.8
+  ],
+  [
+   945.5,
+   946.3
+  ],
+  [
+   948.38,
+   952.66
+  ],
+  [
+   952.95,
+   954.6
+  ],
+  [
+   972.92,
+   978.66
+  ],
+  [
+   979.66,
+   984.5
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "WHAT YOUNG LAWYERS",
+  "DON'T WANT TO HEAR"
+ ],
+ "hook_kw": [
+  "YOUNG",
+  "LAWYERS"
+ ],
+ "keywords": [
+  "SHORTCUT",
+  "SPECIAL",
+  "SAUCE",
+  "WORK",
+  "5:30",
+  "11:30",
+  "COMMITTED",
+  "CRAFT",
+  "AHEAD",
+  "WORKING"
+ ],
+ "out": "out/h_work.mp4",
+ "phrase_fixes": [
+  [
+   "530",
+   "5:30"
+  ],
+  [
+   "1130",
+   "11:30"
+  ],
+  [
+   "5.30",
+   "5:30"
+  ],
+  [
+   "11.30",
+   "11:30"
+  ]
+ ],
+ "vocab": "Tony Buzbee, special sauce, the bar at 5:30, 11:30.",
+ "broll_files": [
+  [
+   933.0,
+   935.8,
+   "clipkit/assets/stock/4043.mp4",
+   1.0
+  ],
+  [
+   937.5,
+   939.8,
+   "clipkit/assets/stock/39854.mp4",
+   1.0
+  ],
+  [
+   976.9,
+   978.66,
+   "clipkit/assets/stock/48503.mp4",
+   6.0
+  ]
+ ],
+ "name_tag": [
+  3.2,
+  5.6
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27,
+ "retx": true
+}
