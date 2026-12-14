@@ -1,0 +1,86 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   319.536,
+   333.216
+  ],
+  [
+   337.802,
+   341.323
+  ],
+  [
+   134.235,
+   140.627
+  ],
+  [
+   584.505,
+   587.436
+  ],
+  [
+   589.896,
+   591.037
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "HOW AN ART STUDENT",
+  "BEATS PhDs AT HACKATHONS"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out4/d_art.mp4",
+ "phrase_fixes": [
+  [
+   "That's cool.",
+   "That's crazy."
+  ]
+ ],
+ "accent": [
+  255,
+  95,
+  162
+ ],
+ "broll_src": [
+  [
+   326.0,
+   328.3,
+   80.5,
+   0
+  ]
+ ],
+ "emoji_src": [
+  [
+   331.0,
+   "trophy"
+  ],
+  [
+   339.0,
+   "exploding"
+  ]
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27
+}

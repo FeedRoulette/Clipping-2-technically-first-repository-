@@ -1,0 +1,47 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   42.75,
+   49.3
+  ],
+  [
+   64.75,
+   73.3
+  ],
+  [
+   75.55,
+   77.3
+  ],
+  [
+   90.05,
+   95.95
+  ],
+  [
+   98.15,
+   101.45
+  ],
+  [
+   104.85,
+   106.28
+  ],
+  [
+   115.9,
+   121.1
+  ],
+  [
+   134.2,
+   140.6
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "An indie game is making\\N*$100M a month.*\\NThese 2 just pitched how\\Nto build the next one.",
+ "hook_size": 60,
+ "out": "/tmp/claude-0/v2/mypip/out/m_indie.mp4",
+ "phrase_fixes": [
+  [
+   "first introduction",
+   "first instruction"
+  ]
+ ]
+}

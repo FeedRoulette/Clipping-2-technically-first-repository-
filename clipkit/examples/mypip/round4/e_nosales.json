@@ -1,0 +1,97 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   358.18,
+   361.05
+  ],
+  [
+   362.29,
+   363.81
+  ],
+  [
+   517.263,
+   519.818
+  ],
+  [
+   523.735,
+   528.201
+  ],
+  [
+   537.489,
+   538.75
+  ],
+  [
+   560.247,
+   568.599
+  ],
+  [
+   577.552,
+   581.434
+  ],
+  [
+   582.694,
+   587.436
+  ],
+  [
+   589.896,
+   591.037
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "NO SALES YET.",
+  "SO WHY $100K?"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out4/e_nosales.mp4",
+ "phrase_fixes": [],
+ "accent": [
+  255,
+  214,
+  0
+ ],
+ "broll_src": [
+  [
+   561.8,
+   564.3,
+   116.0,
+   0
+  ]
+ ],
+ "emoji_src": [
+  [
+   359.6,
+   "eyes"
+  ],
+  [
+   590.5,
+   "party"
+  ]
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27
+}

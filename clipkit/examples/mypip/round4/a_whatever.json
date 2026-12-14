@@ -1,0 +1,105 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   197.646,
+   202.17
+  ],
+  [
+   134.235,
+   140.627
+  ],
+  [
+   148.75,
+   154.961
+  ],
+  [
+   162.774,
+   167.821
+  ],
+  [
+   183.611,
+   186.672
+  ],
+  [
+   192.154,
+   194.925
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "CAN ONE PROMPT BUILD",
+  "A WHOLE VIDEO GAME?"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out4/a_whatever.mp4",
+ "phrase_fixes": [
+  [
+   "I'm so bad",
+   "You got this. So bad"
+  ],
+  [
+   "I sing a lot.",
+   "I'm staying alive."
+  ],
+  [
+   "But the flame",
+   "The flame"
+  ],
+  [
+   "mean die.",
+   "need to die."
+  ],
+  [
+   "How would I build that?",
+   "How would I know that?"
+  ]
+ ],
+ "accent": [
+  163,
+  230,
+  53
+ ],
+ "music": "/tmp/claude-0/v2/music/595.mp3",
+ "broll_src": [
+  [
+   164.0,
+   166.5,
+   185.0
+  ]
+ ],
+ "emoji_src": [
+  [
+   198.8,
+   "exploding"
+  ],
+  [
+   194.1,
+   "rofl"
+  ]
+ ],
+ "music_lufs": -27
+}

@@ -16,6 +16,7 @@ BW, BH = 1080, 810                       # 4:3 box
 CODE = "/tmp/claude-0/v2/code"; FONTS = f"{CODE}/fonts"
 HOOK_FONT, CAP_FONT = f"{FONTS}/Anton-Regular.ttf", f"{FONTS}/Montserrat-Black.ttf"
 YEL = (255, 214, 0)
+ACC = tuple(spec.get("accent", YEL))      # caption box / keyword colour, varied per clip (hook line 2 stays brief-yellow)
 SH = [float(x) for x in open("/tmp/claude-0/v2/mypip/work/shots.txt")]
 
 # ---------------------------------------------------------------- 1. cut + speed (hold frames at shot edges)
@@ -135,11 +136,11 @@ def render_caption(ci, toks, active):
         if j == active:
             bb = d.textbbox((cx, h / 2), t, font=f, anchor="mm")
             d.rounded_rectangle([bb[0] - padx, bb[1] - int(size * 0.15), bb[2] + padx, bb[3] + int(size * 0.15)],
-                                radius=int(size * 0.2), fill=YEL + (255,))
+                                radius=int(size * 0.2), fill=ACC + (255,))
             d.text((cx, h / 2), t, font=f, anchor="mm", fill=(0, 0, 0))
         else:
             plain = re.sub(r"[^A-Z0-9$]", "", t.upper())
-            d.text((cx, h / 2), t, font=f, anchor="mm", fill=YEL if plain in KW else (255, 255, 255),
+            d.text((cx, h / 2), t, font=f, anchor="mm", fill=ACC if plain in KW else (255, 255, 255),
                    stroke_width=sw, stroke_fill=(0, 0, 0))
         x += tw + space + 2 * padx
     out = shadowed(im, blur=6, off=(4, 7), strength=0.6)
@@ -211,18 +212,28 @@ def capy(t):
     return CAP_MID
 
 # ---------------------------------------------------------------- 5. compose frames
+# source time -> output time (b-roll + emoji anchors are given in SOURCE seconds, inside one piece)
+_cum, _c = [], 0.0
+for a, b in EDL: _cum.append(_c); _c += b - a
+def o(ts):
+    for (a, b), c in zip(EDL, _cum):
+        if a - 0.01 <= ts <= b + 0.01: return (c + ts - a) / SP
+    raise SystemExit(f"anchor {ts} is not inside any piece")
+BR = [[o(s0), o(s1), bs] + ([bx] if bx is not None else []) for s0, s1, bs, bx in
+      [(r + [None])[:4] for r in spec.get("broll_src", [])]]
+for b0, b1, *_ in BR:
+    assert b0 >= 3.5, "no b-roll in the first 3.5 s (hook + face)"
+EMOS = [(o(ts), name) for ts, name in spec.get("emoji_src", [])]
+for te, _ in EMOS:
+    assert not any(b0 - 0.1 < te + 1.1 and te < b1 + 0.1 for b0, b1, *_ in BR), f"emoji at {te:.2f} overlaps b-roll"
+print("b-roll (out):", [(round(b0, 2), round(b1, 2)) for b0, b1, *_ in BR], "emojis (out):", [(round(t, 2), n) for t, n in EMOS])
 hook = render_hook(spec["hook"], spec.get("hook_max", 104))
 BOX_Y = spec.get("box_y", 600)
 base = Image.new("RGBA", (W, H), (0, 0, 0, 255))
 hy = BOX_Y - hook.height + 26
 base.alpha_composite(hook, ((W - hook.width) // 2, max(150, hy)))
 base = np.array(base.convert("RGB"))[:, :, ::-1].copy()
-CAP_CY = BOX_Y + BH + spec.get("cap_gap", 95)
-EMO = {}
-for t, name in spec.get("emojis", []):
-    e = Image.open(f"{CODE}/emoji/{name}.png").convert("RGBA")
-    EMO[(t, name)] = e
-BR = spec.get("broll", [])
+EMO = {(t, n): Image.open(f"{CODE}/emoji/{n}.png").convert("RGBA") for t, n in EMOS}
 def reader(path, ss=None, dur_=None):
     a = ["ffmpeg", "-v", "error"]
     if ss is not None: a += ["-ss", f"{ss:.3f}"]
@@ -244,53 +255,86 @@ enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_f
                         "-r", f"{FPS:.4f}", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                         "-pix_fmt", "yuv420p", f"{work}/video.mp4"], stdin=subprocess.PIPE)
 FS = 1920 * 1080 * 3
+canvas = base.copy()
 for n in range(NF):
     t = n / FPS
     buf = rd.stdout.read(FS)
     if len(buf) < FS: break
     fr = np.frombuffer(buf, np.uint8).reshape(1080, 1920, 3)
-    for i, (b0, b1, st) in enumerate(BR):
-        if b0 <= t < b1:
-            if brd[i] is None: brd[i] = reader(SRC, st, (b1 - b0) * SP + 1)
+    inb = None
+    for i, br in enumerate(BR):
+        if br[0] <= t < br[1]:
+            if brd[i] is None: brd[i] = reader(SRC, br[2], (br[1] - br[0]) * SP + 1)
             bb = brd[i].stdout.read(FS)
             if len(bb) == FS: fr = np.frombuffer(bb, np.uint8).reshape(1080, 1920, 3)
-            x = None
-            break
-    else:
-        x = xat(t)
-    if x is None: x = int(np.clip(BR[i][3] if len(BR[i]) > 3 else (1920 - CW) // 2, 0, 1920 - CW))
+            inb = i; break
+    x = xat(t) if inb is None else int(np.clip(BR[inb][3] if len(BR[inb]) > 3 else (1920 - CW) // 2, 0, 1920 - CW))
     canvas = base.copy()
     canvas[BOX_Y:BOX_Y + BH] = cv2.resize(fr[:, x:x + CW], (BW, BH), interpolation=cv2.INTER_AREA)
     for t0, t1, ci, j in cap_events:
         if t0 <= t < t1:
             im = render_caption(ci, TOKS[ci], j)
-            cy = capy(t) if x is not None else CAP_MID
+            cy = capy(t) if inb is None else CAP_MID
             blend(canvas, im, (W - im.shape[1]) // 2, cy - im.shape[0] // 2)
             break
     for (te, name), e in EMO.items():
         if te <= t < te + 1.1:
-            k = min(1.0, (t - te) / 0.12); s = int(170 * (0.6 + 0.4 * k) * (1.08 if 0.12 <= t - te < 0.2 else 1.0))
-            em = np.array(e.resize((s, s), Image.LANCZOS))
-            blend(canvas, em, W - 60 - s, BOX_Y + 40)
+            k = min(1.0, (t - te) / 0.12); sz = int(170 * (0.6 + 0.4 * k) * (1.08 if 0.12 <= t - te < 0.2 else 1.0))
+            blend(canvas, np.array(e.resize((sz, sz), Image.LANCZOS)), W - 60 - sz, BOX_Y + 40)
     enc.stdin.write(canvas.tobytes())
-enc.stdin.close(); enc.wait(); rd.kill()
+rd.kill()
 for r in brd.values():
     if r: r.kill()
 
-# ---------------------------------------------------------------- 6. audio (+ b-roll click in / swoosh out) and mux
+# ---- end card: "LIKE FOR MORE / insights" (0.75 s). Everything under the hook blurs + darkens; the hook stays sharp
+OS = float(spec.get("outro_secs", 0.75)); NO = int(round(OS * FPS))
+last = canvas.astype(np.float32); TOPC = BOX_Y - 15
+blurred = cv2.GaussianBlur(last, (0, 0), 26)
+gray = cv2.cvtColor(blurred.astype(np.uint8), cv2.COLOR_BGR2GRAY).astype(np.float32)[:, :, None]
+dark = (blurred * 0.55 + gray * 0.45) * 0.42
+cream, tan = (242, 235, 221), tuple(spec.get("outro_accent", [196, 164, 120]))
+fb = ImageFont.truetype(f"{FONTS}/EBGaramond12-Bold.ttf", 92); fi = ImageFont.truetype(f"{FONTS}/EBGaramond12-Italic.ttf", 128)
+CYo = BOX_Y + BH // 2
+txt = Image.new("RGBA", (W, H), (0, 0, 0, 0)); dt = ImageDraw.Draw(txt)
+top = "LIKE FOR MORE"; ws = [dt.textlength(c, font=fb) for c in top]; tw = sum(ws) + 12 * (len(top) - 1); xx = (W - tw) / 2
+for c, w_ in zip(top, ws): dt.text((xx, CYo - 70), c, font=fb, fill=cream + (255,), anchor="lm"); xx += w_ + 12
+dt.text((W / 2, CYo + 55), "insights", font=fi, fill=tan + (255,), anchor="mm")
+TXT = np.asarray(txt).astype(np.float32); sha = cv2.GaussianBlur(TXT[:, :, 3], (0, 0), 9) * 0.75
+ss_ = lambda u: (lambda v: v * v * (3 - 2 * v))(min(1.0, max(0.0, u)))
+for i in range(NO):
+    t = i / FPS; kk = ss_(t / 0.10)
+    fr2 = last.copy()
+    fr2[TOPC:] = last[TOPC:] * (1 - kk) + dark[TOPC:] * kk
+    a = ss_((t - 0.04) / 0.10)
+    if a > 0:
+        sa = (sha * a / 255.0)[:, :, None]; fr2 = fr2 * (1 - sa)
+        ta = (TXT[:, :, 3:4] / 255.0) * a
+        fr2 = fr2 * (1 - ta) + TXT[:, :, 2::-1] * ta
+    r_ = ss_((t - 0.06) / 0.18)
+    if r_ > 0:
+        hw = int((max(tw, 420) / 2 + 40) * r_)
+        for ry in (CYo - 145, CYo + 150):
+            fr2[ry - 1:ry + 2, W // 2 - hw:W // 2 + hw] = np.array(tan[::-1], np.float32) * a + fr2[ry - 1:ry + 2, W // 2 - hw:W // 2 + hw] * (1 - a)
+    enc.stdin.write(np.clip(fr2, 0, 255).astype(np.uint8).tobytes())
+enc.stdin.close(); enc.wait()
+TOT = dur + NO / FPS
+
+# ---------------------------------------------------------------- 6. audio: voice + bell + constant music bed (+4 dB on the card) + b-roll sfx
 ain = ["-i", f"{work}/video.mp4", "-i", cut]
-fl, mix = [], "[1:a]"
-k = 2
-for b0, b1, *_ in BR:
-    for (tt, f, v) in ((b0 - 0.004, "click", 0.55), (b1 - 0.25, "swoosh", 0.40)):
-        ain += ["-i", f"/tmp/claude-0/v2/sfx/{f}.mp3"]
-        fl.append(f"[{k}:a]volume={v},adelay={int(max(0, tt) * 1000)}:all=1[s{k}]"); mix += f"[s{k}]"; k += 1
-if k > 2:
-    fl.append(f"{mix}amix=inputs={k-1}:normalize=0:duration=first[a]"); amap = "[a]"
-else:
-    amap = "1:a"
-cmd = ["ffmpeg", "-v", "error", "-y"] + ain
-if fl: cmd += ["-filter_complex", ";".join(fl)]
-cmd += ["-map", "0:v", "-map", amap, "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", OUT]
+fl = [f"[1:a]apad=whole_dur={TOT:.3f}[v0]"]; mix = "[v0]"; k = 2
+mus = spec.get("music")
+if mus:
+    ain += ["-stream_loop", "-1", "-i", mus]
+    fl.append(f"[{k}:a]atrim=0:{TOT:.3f},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,"
+              f"loudnorm=I={spec.get('music_lufs', -27)}:TP=-6,volume='if(gt(t,{dur:.3f}),1.585,1)':eval=frame,"
+              f"afade=t=in:d=0.05,afade=t=out:st={TOT-0.3:.3f}:d=0.3[m]"); mix += "[m]"; k += 1
+sfx = [(0.0, spec.get("start_bing", "586"), spec.get("start_bing_vol", 0.45))] if spec.get("start_bing", "586") else []
+for b0, b1, *_ in BR: sfx += [(b0 - 0.004, "click", 0.55), (b1 - 0.25, "swoosh", 0.40)]
+for tt, f, v in sfx:
+    ain += ["-i", f"/tmp/claude-0/v2/sfx/{f}.mp3"]
+    fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int(max(0, tt) * 1000)}:all=1[s{k}]"); mix += f"[s{k}]"; k += 1
+fl.append(f"{mix}amix=inputs={mix.count('[')}:normalize=0:duration=first,atrim=0:{TOT:.3f}[a]")
+cmd = ["ffmpeg", "-v", "error", "-y"] + ain + ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]",
+       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOT:.3f}", "-movflags", "+faststart", OUT]
 subprocess.run(cmd, check=True)
-print("done", OUT, f"{dur:.2f}s")
+print("done", OUT, f"{TOT:.2f}s")

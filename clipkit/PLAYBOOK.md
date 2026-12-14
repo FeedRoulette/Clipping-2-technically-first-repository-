@@ -640,3 +640,24 @@ What we changed, and why:
 ## Dec 14 (round 3) — "bring the captions up towards the middle" (AGAIN)
 - In the boxed layout the captions were under the video box (y 1505). Wrong. Now they sit INSIDE the lower part of the box at y 1190 (just under the chin, near the middle of the screen), one fixed height per shot. A shot whose real chin is lower (a close-up) drops them to chin + 95 (max 1505), so they never cover a face.
 - YuNet false faces (hands, iPads, wide-shot reflections) score 0.72–0.83; real faces score 0.90+. Use a threshold of 0.88 and ignore faces < 40 px tall (at 960x540) when placing captions. Check the per-shot caption y list (`_work/shots.json`) and a 1-frame-per-2-s sheet before sending.
+
+## Dec 14 — MyPip round 4 (the user had to remind me of the standard rules — never again)
+
+**Brief layouts get ALL the standard rules too.** "Follow the brief" only replaces a rule when the brief says so. Everything else is still mandatory:
+- Bell `586` on frame 0 (vol 0.45).
+- A constant music bed at about -27 LUFS under the whole clip, +4 dB on the end card, then a fade-out.
+- The "LIKE FOR MORE / insights" end card (0.75 s). In the brief layout, only the area under the hook blurs; the hook stays sharp because the brief says the hook must be on screen the whole time.
+- B-roll with its click in and swoosh out. For pitch campaigns, use **official pitch footage only**: product screens, the game on the big screen, the show logo. Not too much: 1 per clip.
+- 2 emoji pops, never during B-roll.
+- A different accent colour per clip for the caption box and keywords. Hook line 2 stays yellow if the brief says so.
+- `brief_render2.py` now does all of these from the spec: `accent`, `music`, `broll_src` [[src_t0, src_t1, broll_src_t(, x)]], `emoji_src` [[src_t, name]]. It asserts no B-roll in the first 3.5 s and no emoji overlapping B-roll. B-roll and emojis are given in SOURCE seconds, so cut changes never misplace them.
+
+**Cut words: the cause and the fix.**
+- Aligner word ends come early because the final consonant is missed, so edges placed at aligner ends clip tails ("like", "defensibility").
+- Use `edges_silence.py`: walk from the word end to the first ≥70 ms quiet run (floor + 7 dB) and put the edge there. Then eyeball `edge_strip.py`.
+- If two speakers' words are **glued** (no silence between "out" and "Thank you", or "Uh, yes"), don't cut there. Change which lines you use instead.
+- Every finished clip still goes through `finalear.py` and the flash scan.
+
+**"Articulated incorrectly"** means re-tell the story as setup → turn → payoff, using only the lines that carry it. The POV clip became: dragon's praise → offer → "we'd love to make a deal" → congratulations → what it means to them.
+
+**Frame sheet**: `frame_sheet.sh OUT.mp4 sheet.jpg t1 t2 …` for the visual QA (hook, captions under the chin, emojis, B-roll, end card).

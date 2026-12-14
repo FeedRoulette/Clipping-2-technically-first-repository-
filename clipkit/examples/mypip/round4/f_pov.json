@@ -1,0 +1,89 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   574.271,
+   576.082
+  ],
+  [
+   584.505,
+   587.436
+  ],
+  [
+   589.896,
+   591.037
+  ],
+  [
+   593.608,
+   596.884
+  ],
+  [
+   616.201,
+   624.762
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "POV: YOU'RE 22 AND",
+  "A DRAGON SAYS YES"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out4/f_pov.mp4",
+ "phrase_fixes": [
+  [
+   "within the shop.",
+   "with Michele."
+  ],
+  [
+   "It means a lot.",
+   "That means a lot."
+  ]
+ ],
+ "accent": [
+  64,
+  224,
+  160
+ ],
+ "broll_src": [
+  [
+   621.6,
+   624.7,
+   632.6
+  ]
+ ],
+ "emoji_src": [
+  [
+   585.68,
+   "exploding"
+  ],
+  [
+   593.65,
+   "party"
+  ]
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27
+}

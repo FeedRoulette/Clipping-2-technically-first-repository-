@@ -1,0 +1,30 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   584.62,
+   587.4
+  ],
+  [
+   588.45,
+   591.06
+  ],
+  [
+   593.6,
+   596.85
+  ],
+  [
+   602.15,
+   604.55
+  ],
+  [
+   616.6,
+   624.7
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "*POV:* you're 22 and\\Na Dragon gives you\\N*$100K* for your app",
+ "hook_size": 64,
+ "out": "/tmp/claude-0/v2/mypip/out/m_pov.mp4",
+ "hook_max": 84
+}

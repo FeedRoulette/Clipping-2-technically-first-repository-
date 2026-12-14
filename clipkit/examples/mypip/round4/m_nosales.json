@@ -1,0 +1,55 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   357.25,
+   360.9
+  ],
+  [
+   362.2,
+   363.6
+  ],
+  [
+   517.35,
+   519.78
+  ],
+  [
+   523.85,
+   527.98
+  ],
+  [
+   537.48,
+   538.6
+  ],
+  [
+   560.38,
+   568.65
+  ],
+  [
+   577.62,
+   581.2
+  ],
+  [
+   582.88,
+   587.4
+  ],
+  [
+   590.2,
+   591.06
+  ],
+  [
+   593.6,
+   595.9
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "*No sales yet.*\\NA Dragon still gave\\Nthem the full *$100K.*",
+ "hook_size": 66,
+ "out": "/tmp/claude-0/v2/mypip/out/m_nosales.mp4",
+ "phrase_fixes": [
+  [
+   "Congratulations a lot.",
+   "That means a lot."
+  ]
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   134.2,
+   140.6
+  ],
+  [
+   148.74,
+   154.45
+  ],
+  [
+   162.8,
+   167.75
+  ],
+  [
+   183.55,
+   186.29
+  ],
+  [
+   192.2,
+   194.62
+  ],
+  [
+   197.93,
+   202.15
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "This AI builds\\N*whatever video game*\\Nyou ask for",
+ "hook_size": 70,
+ "out": "/tmp/claude-0/v2/mypip/out/m_whatever.mp4",
+ "phrase_fixes": [
+  [
+   "staying alone.",
+   "staying alive."
+  ],
+  [
+   "But",
+   ""
+  ],
+  [
+   "mean",
+   "need to"
+  ],
+  [
+   "It's done.",
+   ""
+  ],
+  [
+   "Why would I build that?",
+   "How would I know that?"
+  ],
+  [
+   "the flame means",
+   "The flame means"
+  ]
+ ]
+}

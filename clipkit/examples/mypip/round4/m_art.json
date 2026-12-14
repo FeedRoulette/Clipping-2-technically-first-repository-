@@ -1,0 +1,48 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   311.25,
+   314.3
+  ],
+  [
+   318.62,
+   332.88
+  ],
+  [
+   337.92,
+   340.95
+  ],
+  [
+   104.85,
+   106.35
+  ],
+  [
+   134.2,
+   140.6
+  ],
+  [
+   584.62,
+   587.4
+  ],
+  [
+   590.2,
+   591.06
+  ],
+  [
+   593.6,
+   595.9
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "The *art student* who\\Nbeats *PhDs* at\\Nhackathons just got\\N*$100K* from a Dragon",
+ "hook_size": 60,
+ "out": "/tmp/claude-0/v2/mypip/out/m_art.mp4",
+ "phrase_fixes": [
+  [
+   "That's great.",
+   "That's crazy."
+  ]
+ ],
+ "hook_max": 84
+}

@@ -1,0 +1,102 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   42.734,
+   49.246
+  ],
+  [
+   64.751,
+   73.577
+  ],
+  [
+   75.573,
+   77.358
+  ],
+  [
+   90.015,
+   96.331
+  ],
+  [
+   104.867,
+   106.358
+  ],
+  [
+   115.949,
+   121.31
+  ],
+  [
+   134.235,
+   140.627
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "HOW TO BUILD THE",
+  "NEXT $100M GAME"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out4/c_indie.mp4",
+ "phrase_fixes": [
+  [
+   "first introduction",
+   "first instruction"
+  ],
+  [
+   "That's cool.",
+   "That's crazy."
+  ],
+  [
+   "dragon. and",
+   "dragon and"
+  ]
+ ],
+ "accent": [
+  0,
+  214,
+  255
+ ],
+ "broll_src": [
+  [
+   66.0,
+   68.8,
+   88.0,
+   0
+  ]
+ ],
+ "emoji_src": [
+  [
+   46.52,
+   "exploding"
+  ],
+  [
+   69.96,
+   "hourglass"
+  ]
+ ],
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -27
+}
