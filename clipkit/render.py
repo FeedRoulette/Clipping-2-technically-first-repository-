@@ -575,7 +575,7 @@ def main(spec_path):
     if hl and isinstance(hl[0], list) and len(hl) == 1 and len(hl[0]) == 2 and hl[0][1] not in ("white", "yellow", "red"):
         hl = [[hl[0][0], "white"], [hl[0][1], "yellow"]]          # tolerate [["line 1", "line 2"]]
     hl = [[x, "white" if i == 0 else "yellow"] if isinstance(x, str) else x for i, x in enumerate(hl)]
-    hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji")) if hl else None
+    hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"), int(spec.get("hook_size", 112))) if hl else None
     hook_end = spec.get("hook_seconds", 9999.0)   # hook stays up the WHOLE clip: removing it at 3.6s caused the 4s retention cliff
     pops = [(mp.out(p["at"]), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
     punch_fx = {round(mp.out(p["at"]), 3) for p in spec.get("punch", []) if p.get("fx")}   # zoom+shake even when CALM
@@ -791,7 +791,9 @@ def main(spec_path):
                     img, _fit_bottom = compose_stack(fr, _stk, int(spec.get("movie_top", max(440, hook_bottom + 20))),
                                                      int(spec.get("stack_gap", 0)))
                 else:
-                    img, _fit_bottom = compose_wide(fr, _mx, int(spec.get("movie_top", max(590, hook_bottom + 20))), _mz * z, center=False)
+                    _mt = next((int(r[4]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1] and len(r) > 4),
+                               int(spec.get("movie_top", max(590, hook_bottom + 20))))   # per-shot top (e.g. a wider shot centred on the same line)
+                    img, _fit_bottom = compose_wide(fr, _mx, _mt, _mz * z, center=False)
             else:
                 img, _fit_bottom = compose_wide(fr, shot.get("x", 0.5) if z > 1.001 else 0.5,
                                                 (hook_bottom + 30) if hook is not None else 420, z)
