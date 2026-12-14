@@ -1,0 +1,94 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   42.804,
+   49.286
+  ],
+  [
+   64.371,
+   73.617
+  ],
+  [
+   75.593,
+   77.398
+  ],
+  [
+   89.78,
+   96.341
+  ],
+  [
+   98.151,
+   101.5
+  ],
+  [
+   104.902,
+   106.318
+  ],
+  [
+   115.624,
+   120.98
+  ],
+  [
+   134.135,
+   140.617
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "$100M A MONTH",
+  "FROM ONE INDIE GAME"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out2/c_indie.mp4",
+ "phrase_fixes": [
+  [
+   "first introduction",
+   "first instruction"
+  ],
+  [
+   "That's cool.",
+   "That's crazy."
+  ],
+  [
+   "dragon. and",
+   "dragon and"
+  ]
+ ],
+ "broll": [
+  [
+   6.9,
+   9.4,
+   88.0
+  ]
+ ],
+ "emojis": [
+  [
+   3.05,
+   "exploding"
+  ]
+ ]
+}

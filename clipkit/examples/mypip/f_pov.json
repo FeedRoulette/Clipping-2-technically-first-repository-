@@ -1,0 +1,71 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   584.52,
+   587.406
+  ],
+  [
+   588.401,
+   591.037
+  ],
+  [
+   593.628,
+   596.914
+  ],
+  [
+   602.117,
+   604.883
+  ],
+  [
+   616.55,
+   624.722
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "POV: YOU'RE 22",
+  "AND JUST GOT $100K"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out2/f_pov.mp4",
+ "phrase_fixes": [
+  [
+   "within the shop.",
+   "with Michele."
+  ],
+  [
+   "It means a lot.",
+   "That means a lot."
+  ]
+ ],
+ "emojis": [
+  [
+   5.5,
+   "party"
+  ]
+ ]
+}

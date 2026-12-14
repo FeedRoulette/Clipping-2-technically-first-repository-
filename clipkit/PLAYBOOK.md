@@ -614,3 +614,24 @@ What we changed, and why:
 - FLASH FRAMES with TV edits: map the source shot changes once (`select=gt(scene,0.3)` on a 320-wide copy → shots.txt). The renderer holds the main shot's frame when a shot change falls within 0.35 s of a piece edge (audio untouched). Scan outputs with the crop of the video box only (the black frame hides scene changes): `crop=1080:608:0:656,select=gt(scene,0.3)`. No shot may be < 0.2 s.
 - Fillers inside TV dialogue: find the "uh" on a 50 ms energy print, then earcheck two cut options.
 - Brief hooks were used verbatim (the brief says they already work); one clip per hook, ranked with the brief's "START HERE" hook first.
+
+## Dec 14 (round 2) — user feedback on MyPip: "you're cutting words", "use OUR style", shorter hooks, smaller captions
+- CUT WORDS AGAIN. Causes: aligner times are wrong in crosstalk / TV dialogue (it squeezed "Thank you" into 40 ms, put "beta users" 2 s late, and missed whole phrases), so edges set from it landed inside words. NEW GATE, mandatory for every clip:
+  1. `edges.py snap EDL.json` snaps each edge to the quietest 20 ms in the gap between words and FLAGS gaps < 60 ms.
+  2. `edges.py check EDL.json` re-transcribes every join on its own (1.4 s each side) plus the first and last second. A `?word?` or a fragment next to `||` = suspect.
+  3. For a suspect edge, print the energy (`en.py a b`, 30 ms steps) and transcribe 2–3 candidate edges with `edge_candidates.py '[[a,b],..]'`. Pick the one that reads the full words.
+  4. After rendering, run `finalear.py OUT.mp4` (filler-sensitive prompt) on the finished file.
+  A word end like the "p" of "MyPip" or the "t" of "out" is a small blob AFTER the energy dip. Don't cut at the first dip.
+  Whisper on a 1.4 s snippet sometimes puts `||` one word early ("Thank || you"). Confirm with a standalone read before moving an edge.
+- When rebuilding an EDL, keep the old pause cuts (I lost the "$25,000 … [1 s + Yeah] … but" cut and had to redo it).
+- `brief_render2.py` = our style inside a brief's boxed layout:
+  - Source cropped to 4:3 around the speaker, ONE fixed crop per shot (YuNet on 3 frames per shot), placed in a 1080x810 box at y 600.
+  - Our Anton hook: 2 short lines, white box + yellow box, -2° tilt, bottom-anchored to the box.
+  - Our Montserrat Black word-box captions at 110 px (~70% of our usual 158), 2 words / 12 chars, active word in a yellow box, keywords yellow.
+  - Emoji pops: one per clip, on the big number or punchline.
+  - B-roll ONLY from the official footage (the brief rejects outside footage), with click in / swoosh out.
+  - Crop switch timing: look up the shot at `t + 0.5/FPS`, or the crop changes a frame late (a 1-frame flash).
+  - Flash scan crop for this layout: `crop=1080:810:0:600`.
+- Hooks: 2 lines of about 13–19 characters (user: "a tad shorter"), facts unchanged from the brief. Open every clip on its biggest line or number. The Dragon's "on a single prompt you could build a video game" went FIRST (the brief order was allowed to change where it doesn't change meaning).
+- Caption phrase fixes can now change the word count; the new words are spread over the old words' time span (used to put back a missing "You got this").
+- Private Drive example videos: the thumbnail still loads (`https://drive.google.com/thumbnail?id=<ID>&sz=w1000`), which is enough to see their layout.

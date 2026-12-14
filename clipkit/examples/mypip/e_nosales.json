@@ -1,0 +1,78 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   357.254,
+   361.0
+  ],
+  [
+   362.261,
+   363.601
+  ],
+  [
+   517.278,
+   519.838
+  ],
+  [
+   523.775,
+   528.231
+  ],
+  [
+   537.429,
+   538.74
+  ],
+  [
+   559.977,
+   568.589
+  ],
+  [
+   577.292,
+   581.119
+  ],
+  [
+   582.694,
+   587.406
+  ],
+  [
+   589.87,
+   591.037
+  ]
+ ],
+ "speed": 1.1,
+ "hook": [
+  "NO SALES YET.",
+  "STILL GOT $100K"
+ ],
+ "keywords": [
+  "$100,000",
+  "5%",
+  "$125,000",
+  "$25,000",
+  "GOOGLE",
+  "AMAZON",
+  "MILLION",
+  "$100",
+  "PhDs",
+  "200",
+  "250",
+  "MYPIP",
+  "TWO",
+  "MINUTES",
+  "PROMPT",
+  "OUT",
+  "DEAL",
+  "PRE-REVENUE",
+  "22",
+  "23",
+  "HACKATHONS",
+  "ART"
+ ],
+ "out": "/tmp/claude-0/v2/mypip/out2/e_nosales.mp4",
+ "phrase_fixes": [],
+ "emojis": [
+  [
+   26.2,
+   "party"
+  ]
+ ]
+}
