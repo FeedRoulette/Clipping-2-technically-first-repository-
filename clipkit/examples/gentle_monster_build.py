@@ -68,7 +68,7 @@ C["g03_group_lacy"] = dict(
     pieces=[("Lacy_03-07-52_1448_translation", 23.02, 26.35), ("Lacy_03-04-08_1444_translation", 33.30, 37.70),
             ("Lacy_03-04-08_1444_translation", 44.90, 51.05), ("Lacy_03-07-52_1448_translation", 26.40, 38.20)],
     line="Gentle Monster's intelligent eyewear just translated a whole conversation", cap="c27",
-    look=L("ArchivoBlack-Regular.ttf", "Montserrat-ExtraBold.ttf", "box", [[219, 39, 119]], [125, 211, 252], 0.25),
+    look=L("Oswald[wght].ttf", "Montserrat-ExtraBold.ttf", "box", [[219, 39, 119]], [125, 211, 252], 0.25),
     kw=["CONVERSATION", "INSANE", "CRAZY", "WORKS", "JASON", "LACY", "DADDY"], pops=[(1.5, "exploding"), (20.0, "rofl")])
 C["g04_ron_swedish"] = dict(
     pieces=[("StableRonaldo_02-51-14_1406_translation", 29.22, 35.30), ("StableRonaldo_02-51-14_1406_translation", 12.90, 24.10),
@@ -86,7 +86,7 @@ C["g06_ron_ocean"] = dict(
     pieces=[("StableRonaldo_03-05-15_1420_gemini", 2.40, 4.42), ("StableRonaldo_03-05-15_1420_gemini", 10.30, 21.30),
             ("StableRonaldo_03-06-03_1421_gemini", 1.30, 9.45), ("StableRonaldo_03-06-03_1421_gemini", 15.20, 23.90)],
     line="Gentle Monster's intelligent eyewear knew exactly what he was looking at", cap="c3",
-    look=L("Montserrat-Black.ttf", "Oswald[wght].ttf", "color", [[6, 182, 212]], [250, 204, 21], 0.2),
+    look=L("BebasNeue-Regular.ttf", "Oswald[wght].ttf", "color", [[6, 182, 212]], [250, 204, 21], 0.2),
     kw=["ACCURATE", "SMART", "INTELLIGENT", "CRAZY", "OCEAN", "WALL", "TRICK"], pops=[(12.0, "eyes"), (28.0, "exploding")])
 C["g07_ron_best_looking"] = dict(
     pieces=[("StableRonaldo_02-43-16_1358_gemini", 3.55, 14.90), ("StableRonaldo_02-43-16_1358_gemini", 19.90, 22.15),
