@@ -36,19 +36,50 @@ def fixed_words():
     json.dump(res, open(out, "w"))
     return out
 
-BOARD = np.load("board.npy")                             # 2 fps tier-board detector (see scan/strip + board run)
+BOARD = np.load("board.npy")                             # 2 fps tier-board detector (scan/strip + board run)
+BOARD_EXTRA = [(4319.28, 4352.0)]                        # final full-board layout (different graphic, same 4 cams)
+_cap = None
+def exact_cut(t0, t1):
+    """the camera cut between two 2 fps samples: the frame with the biggest change in [t0, t1]"""
+    import cv2
+    global _cap
+    _cap = _cap or cv2.VideoCapture(SRC)
+    _cap.set(cv2.CAP_PROP_POS_MSEC, (t0 - 0.05) * 1000)
+    prev, best = None, (0, t1)
+    while True:
+        t = _cap.get(cv2.CAP_PROP_POS_MSEC) / 1000
+        ok, f = _cap.read()
+        if not ok or t > t1 + 0.05:
+            break
+        g = cv2.resize(f, (96, 54)).astype(int)
+        if prev is not None:
+            d = float(np.abs(g - prev).mean())
+            if d > best[0]:
+                best = (d, t)
+        prev = g
+    return round(best[1] - 0.005, 3)
+
+def is_board(t):
+    return any(a <= t < b for a, b in BOARD_EXTRA) or bool(BOARD[min(int(t * 2), len(BOARD) - 1)])
+
 def movie_x(segs):
     rows = []
     for a, b, _ in segs:
-        i0, i1 = int(a * 2), int(np.ceil(b * 2))
-        t = a
-        while t < b:
-            on = bool(BOARD[min(int(t * 2), len(BOARD) - 1)])
-            u = t
-            while u < b and bool(BOARD[min(int(u * 2), len(BOARD) - 1)]) == on:
-                u = min(b, (int(u * 2) + 1) / 2)
+        cuts = [a]
+        k = int(a * 2)
+        while (k + 1) / 2 < b:                           # sample k covers [k/2, (k+1)/2)
+            if is_board(k / 2) != is_board((k + 1) / 2):
+                c = exact_cut(k / 2, (k + 1) / 2 + 0.5)
+                if a < c < b:
+                    cuts.append(c)
+            k += 1
+        for x0, x1 in BOARD_EXTRA:
+            if a < x0 < b:
+                cuts.append(x0)
+        cuts = sorted(set(cuts)) + [b]
+        for t, u in zip(cuts, cuts[1:]):
+            on = is_board((t + u) / 2)
             rows.append([round(t, 3), round(u, 3), 0.5, 1.0, BOARD_TOP] if on else [round(t, 3), round(u, 3), X, ZOOM, TOP])
-            t = u
     return rows
 
 C = {}
@@ -69,8 +100,8 @@ C["c03_tebow_goes_down"] = dict(
     kw=["TEBOW", "DOWN", "SIMPLE", "CAM", "JOE", "TRAVIS", "REAL", "STORY"])
 C["c04_desmond_destroyed"] = dict(
     segs=[(2725.05, 2734.40), (2610.70, 2614.55), (2633.00, 2650.30), (2797.50, 2803.30)],
-    hook=["RANKING DESMOND HOWARD", "WITH DESMOND IN THE ROOM"],
-    look=L("LilitaOne-Regular.ttf", "Poppins-Black.ttf", "color", [250, 204, 21], K, [[234, 179, 8]], [244, 114, 182]),
+    hook=["RANKING DESMOND", "WITH DESMOND IN THE ROOM"],
+    look=L("Anton-Regular.ttf", "Poppins-Black.ttf", "color", [250, 204, 21], K, [[234, 179, 8]], [244, 114, 182]),
     kw=["DESTROYED", "ARCHIE", "RECUSE", "93", "PUNT", "POSE", "OHIO", "STATE"])
 C["c05_tavon_mixtape"] = dict(
     segs=[(1872.50, 1881.42), (1893.90, 1913.55), (1926.95, 1933.30)],
@@ -95,7 +126,7 @@ C["c08_fitz_c_tier"] = dict(
 C["c09_joe_alpha"] = dict(
     segs=[(3644.35, 3648.60), (3667.30, 3674.55), (3742.60, 3763.30)],
     hook=["WHY JOE BURROW", "WAS THE ALPHA"],
-    look=L("Montserrat-Black.ttf", "Poppins-Black.ttf", "box", [126, 34, 206], [253, 224, 71], [[124, 58, 237]], [253, 224, 71]),
+    look=L("LilitaOne-Regular.ttf", "Poppins-Black.ttf", "box", [126, 34, 206], [253, 224, 71], [[124, 58, 237]], [253, 224, 71]),
     kw=["JOE", "ALPHA", "BURROW", "LSU", "RECEIVERS", "BEST"])
 C["c10_ed_reed"] = dict(
     segs=[(783.70, 793.90), (881.72, 897.62), (923.60, 925.95), (927.20, 934.10)],
@@ -105,7 +136,7 @@ C["c10_ed_reed"] = dict(
 C["c11_lamar_backpacking"] = dict(
     segs=[(2910.80, 2930.40), (2934.05, 2940.00), (2948.28, 2956.05)],
     hook=["LAMAR JACKSON WAS", "BACKPACKING LOUISVILLE"],
-    look=L("ArchivoBlack-Regular.ttf", "Lexend[wght].ttf", "box", [244, 63, 94], W, [[244, 63, 94]], [253, 224, 71]),
+    look=L("BebasNeue-Regular.ttf", "Lexend[wght].ttf", "box", [244, 63, 94], W, [[244, 63, 94]], [253, 224, 71]),
     kw=["LAMAR", "BACKPACKING", "MALPRACTICE", "HEISMAN", "SUPERIOR", "1,500"])
 
 CAPY = {}       # fixed caption height per clip (face scan); default below
