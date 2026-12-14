@@ -156,6 +156,10 @@ def wrap(line, width=20):
                 best = (sc, parts)
     return best[1]
 
+# one fixed caption height per clip, picked by face scan (/home/user/scan/capy.py): fewest frames with a caption over a face
+CAPY = {"g01_lacy_french": 1420, "g02_group_marlon": 1340, "g03_group_lacy": 1340, "g06_ron_ocean": 1575,
+        "g08_marlon_mayo": 1440, "g09_silky_painting": 1240, "g10_silky_need_these": 1440, "g13_lacy_mind_blown": 1440}
+
 def build_src(n, pieces):
     files = list(dict.fromkeys(p[0] for p in pieces))
     out = f"gm/{n}.mp4"
@@ -196,6 +200,6 @@ for n, d in C.items():
              segments=segs, hook_lines=[[x, "white"] for x in wrap(d["line"])], keywords=d["kw"], punch=[{"at": segs[0][0] + 0.3, "fx": True}],
              sfx=OPEN, emoji_pops=[], look=d["look"],
              movie_top=540 if len(wrap(d["line"])) == 3 else 430,
-             cap_offset=-452 if len(wrap(d["line"])) == 3 else -342)   # captions near mid-screen (~y 1060), face check moves them off faces   # video starts under the title; no emoji over faces
+             cap_fixed_y=CAPY.get(n, 1250 if len(wrap(d["line"])) == 3 else 1180))   # captions near mid-screen (~y 1060), face check moves them off faces   # video starts under the title; no emoji over faces
     json.dump(s, open(f"v1/{n}.json", "w"), indent=1)
     print(n, round(sum(b - a for a, b, _ in segs), 1), "s")

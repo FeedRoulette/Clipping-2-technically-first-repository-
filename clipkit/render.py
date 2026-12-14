@@ -953,6 +953,8 @@ def main(spec_path):
                 if MOVIE and spec.get("cap_below") and _fit_bottom is not None:   # face-cam / IRL streams: text UNDER the picture,
                     _sg = int(spec.get("stack_gap", 0))         # stacked panels: centred in the gap between them
                     _cap_ci, _cap_target, _hit = ci, float(min(cap_hi - h2, _fit_bottom + (_sg / 2 if _sg else h2 + 18))), False
+                if spec.get("cap_fixed_y"):                   # ONE caption position for the whole clip: no jumping around faces
+                    _cap_ci, _cap_target, _hit = ci, float(spec["cap_fixed_y"]), False
                 # (other movie clips: the face check below moves a caption off any face it would cover)
                 if ci != _cap_ci or _hit:                      # new caption, OR the face moved/came back (b-roll ended): re-place now
                     _cap_ci, _cap_target = ci, float(cy)
