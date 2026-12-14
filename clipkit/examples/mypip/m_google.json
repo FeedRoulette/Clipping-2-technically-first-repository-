@@ -1,0 +1,50 @@
+{
+ "src": "/tmp/claude-0/v2/mypip/src/pitch.mp4",
+ "edl": [
+  [
+   18.9,
+   22.8
+  ],
+  [
+   500.35,
+   502.55
+  ],
+  [
+   503.0,
+   504.45
+  ],
+  [
+   505.4,
+   510.8
+  ],
+  [
+   535.15,
+   538.6
+  ],
+  [
+   552.13,
+   554.9
+  ],
+  [
+   574.4,
+   576.1
+  ],
+  [
+   582.88,
+   587.4
+  ],
+  [
+   590.2,
+   591.06
+  ],
+  [
+   593.6,
+   595.9
+  ]
+ ],
+ "speed": 1.1,
+ "hook": "*Google* and *Amazon*\\Nbacked them first.\\NThen a Dragon gave\\Nthem *$100K.*",
+ "hook_size": 60,
+ "out": "/tmp/claude-0/v2/mypip/out/m_google.mp4",
+ "hook_max": 84
+}
