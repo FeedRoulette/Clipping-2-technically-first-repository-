@@ -169,7 +169,7 @@ TOKS = [[cap_text(w["w"]) for w in ch] for ch in chunks]
 sc = subprocess.run(["ffmpeg", "-hide_banner", "-i", cut, "-vf", "scale=320:-1,select='gt(scene,0.3)',showinfo",
                      "-an", "-f", "null", "-"], capture_output=True, text=True).stderr
 cuts = [0.0] + [float(x) for x in re.findall(r"pts_time:([0-9.]+)", sc)] + [dur]
-det = cv2.FaceDetectorYN.create(f"{CODE}/yunet.onnx", "", (960, 540), 0.7, 0.3, 50)
+det = cv2.FaceDetectorYN.create(f"{CODE}/yunet.onnx", "", (960, 540), 0.88, 0.3, 50)
 def grab(t, path=cut, w=960, h=540):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", path, "-frames:v", "1", "-vf",
                           f"scale={w}:{h}", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout
@@ -190,13 +190,25 @@ for t0, t1 in zip(cuts, cuts[1:]):
         _, f = det.detect(im)
         if f is not None: faces += [list(x[:4]) for x in f]
     # use the sample with the most consistent faces: just pool them
-    shot_x.append((t0, t1, crop_x(faces)))
-print("shots:", [(round(a, 2), x) for a, b, x in shot_x])
+    cx_ = crop_x(faces)
+    # lowest chin inside the crop, in output pixels (faces are at 960x540 -> x2 to source px)
+    fb = [600 + (f[1] + f[3]) * 2 * 810 / 1080 for f in faces
+          if f[0] * 2 + f[2] * 2 > cx_ and f[0] * 2 < cx_ + 1440 and f[3] >= 40
+          and f[2] * f[3] >= 0.4 * max(g[2] * g[3] for g in faces)]
+    shot_x.append((t0, t1, cx_, max(fb) if fb else 0))
+json.dump([[float(v) for v in r] for r in shot_x], open(f"{work}/shots.json", "w"))
+print("shots:", [(round(a, 2), x, int(fb)) for a, b, x, fb in shot_x])
 def xat(t):
     t += 0.5 / FPS          # scene pts vs frame index rounding: never switch the crop a frame late
-    for a, b, x in shot_x:
+    for a, b, x, _ in shot_x:
         if a <= t < b: return x
     return shot_x[-1][2]
+CAP_MID = spec.get("cap_y", 1190)      # captions up near the middle, under the chin (user, Dec 14)
+def capy(t):
+    t += 0.5 / FPS
+    for a, b, x, fb in shot_x:
+        if a <= t < b: return int(min(1505, max(CAP_MID, fb + 95)))
+    return CAP_MID
 
 # ---------------------------------------------------------------- 5. compose frames
 hook = render_hook(spec["hook"], spec.get("hook_max", 104))
@@ -252,7 +264,8 @@ for n in range(NF):
     for t0, t1, ci, j in cap_events:
         if t0 <= t < t1:
             im = render_caption(ci, TOKS[ci], j)
-            blend(canvas, im, (W - im.shape[1]) // 2, CAP_CY - im.shape[0] // 2)
+            cy = capy(t) if x is not None else CAP_MID
+            blend(canvas, im, (W - im.shape[1]) // 2, cy - im.shape[0] // 2)
             break
     for (te, name), e in EMO.items():
         if te <= t < te + 1.1:

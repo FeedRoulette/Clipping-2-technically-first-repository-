@@ -1,6 +1,7 @@
 # ClipKit playbook — instructions for Claude
 
 ## NON-NEGOTIABLES (read first, every podcast, every time — the user spent weeks on these)
+0. CAPTIONS UP NEAR THE MIDDLE OF THE SCREEN, right under the chin — in EVERY layout, boxed brief layouts included. A brief saying "captions under the video" does NOT mean the bottom of the screen. Asked 5+ times; the user is furious every time they're low.
 1. QUALITY OVER QUANTITY. Wide bar, not a loose bar. 0 clips is an acceptable answer. Ranked best first.
 2. NO JITTER: no zooms, no punch-ins, no glides, no re-framing. One fixed framing per camera (`lock_x`, `fit`). Captions one fixed height per camera (`fixed_caps`), no bounce. Run `jittercheck.py` (background must not slide).
 3. NO CUT WORDS, NO FILLERS, NO DEAD AIR, NO STUTTERS: cut lists via `wordcut.py`, listen with `audition.py`, check energy dips by hand on glued words, and `verify.py` must show FILLERS none / DEAD AIR none / full words.
@@ -635,3 +636,7 @@ What we changed, and why:
 - Hooks: 2 lines of about 13–19 characters (user: "a tad shorter"), facts unchanged from the brief. Open every clip on its biggest line or number. The Dragon's "on a single prompt you could build a video game" went FIRST (the brief order was allowed to change where it doesn't change meaning).
 - Caption phrase fixes can now change the word count; the new words are spread over the old words' time span (used to put back a missing "You got this").
 - Private Drive example videos: the thumbnail still loads (`https://drive.google.com/thumbnail?id=<ID>&sz=w1000`), which is enough to see their layout.
+
+## Dec 14 (round 3) — "bring the captions up towards the middle" (AGAIN)
+- In the boxed layout the captions were under the video box (y 1505). Wrong. Now they sit INSIDE the lower part of the box at y 1190 (just under the chin, near the middle of the screen), one fixed height per shot. A shot whose real chin is lower (a close-up) drops them to chin + 95 (max 1505), so they never cover a face.
+- YuNet false faces (hands, iPads, wide-shot reflections) score 0.72–0.83; real faces score 0.90+. Use a threshold of 0.88 and ignore faces < 40 px tall (at 960x540) when placing captions. Check the per-shot caption y list (`_work/shots.json`) and a 1-frame-per-2-s sheet before sending.
