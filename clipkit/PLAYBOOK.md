@@ -766,3 +766,14 @@ General lessons (apply everywhere):
   `ffprobe -select_streams a -show_entries frame=pts,nb_samples` -> 0 bad steps, and `ffmpeg -v warning -i X -f null -` silent.
   Packet-level dts checks MISSED this; check frame pts.
 - Re-renders that keep the moments: reuse the old work/words.json (same EDL + speed = same caption timing).
+
+## Dec 15 (night) — Dulude 1080p batch
+- 1080p masters re-downloaded: same timing as the 720p files (0 ms offset checked at 3 points) -> old EDLs + aligned words reuse 1:1.
+- With `focus_cap` 0.3 the guest's face is bigger, and the default emoji spot (right of centre, above captions) lands ON the face/hair.
+  New spec key `emoji_dy`: 820 puts the pop under the captions (on the chest/mic). Use it on every tight-crop clip.
+- B-roll must start/end exactly on a piece boundary when it sits next to one: 0.05 s of speaker before the insert
+  (or 0.05 s after it, before a camera cut) is a 1-2 frame flash. Read flash.sh hits as frame strips; emoji wiggle
+  and caption swaps also trip it (not bugs).
+- Host interjection ("sure, yeah") can hide under a join: audition each candidate start, pick the one where it's gone.
+- New B-roll ids (Mixkit): 11138 croc lurking, 22160 croc open mouth, 32704 croc head, 4777 bees on hive,
+  8597 bees entering hive, 11373 white goat, 34826 goat, 49334 river, 45547 african drum (dark).

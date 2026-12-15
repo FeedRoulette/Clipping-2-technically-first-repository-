@@ -853,7 +853,7 @@ def main(spec_path):
                 u = (t - pt) / 0.3
                 s = ease_back(u, 2.2) * (1 - max(0, (t - pt - 1.2) / 0.2))
                 rot = 12 * math.sin((t - pt) * 9) * math.exp(-(t - pt) * 1.5)
-                cy = (CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y) - 250 - 30 * min(1, (t - pt))
+                cy = (CAP_Y_SPLIT if shot["mode"] == "split" else CAP_Y) - 250 + float(spec.get("emoji_dy", 0)) - 30 * min(1, (t - pt))   # emoji_dy ~820 = under the captions, never on the face
                 paste(img, scale_img(em, max(0.05, s), rot), OW / 2 + 260, cy)
         # punch stamps
         for pt, st in punches:
