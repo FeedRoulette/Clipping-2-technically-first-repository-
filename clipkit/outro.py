@@ -105,14 +105,14 @@ if tm.exists():      # renderer wrote the continuous music bed's end-card part (
 else:
     mdb = spec.get("music_db", -25)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{meta['mstart'] + meta['tot']:.3f}", "-stream_loop", "-1", "-i", meta["music"],
-                    "-t", f"{SECS:.3f}", "-af", f"aresample=48000,aformat=channel_layouts=stereo,loudnorm=I={mdb}:TP=-6,"
+                    "-t", f"{SECS:.3f}", "-af", f"aformat=sample_rates=48000,aformat=channel_layouts=stereo,loudnorm=I={mdb}:TP=-6,"
                     f"afade=t=in:d=0.04,afade=t=out:st={max(0, SECS - 0.35):.3f}:d=0.35", "-c:a", "aac", "-b:a", "192k", str(aud)], check=True)
 final = out.with_suffix(".outro.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(tail), "-i", str(aud), "-filter_complex",
                 "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a][2:a]concat=n=2:v=0:a=1[a]", "-map", "[v]", "-map", "[a]",
-                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-r", fr,
-                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-avoid_negative_ts", "make_zero",   # Dec 15: clean start for YT Shorts
-                "-movflags", "+faststart", str(final)], check=True)
+                "-r", fr,   # FINAL EXPORT - mandatory YT Shorts flags (Dec 15 rule): never -c copy, never aresample=async
+                "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(final)], check=True)
 final.replace(out)
 tail.unlink(); aud.unlink()
 print("outro added", out, round(dur + SECS, 2), "s")

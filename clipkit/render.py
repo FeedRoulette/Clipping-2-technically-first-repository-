@@ -498,16 +498,16 @@ def main(spec_path):
     osecs = float((spec.get("outro") or {}).get("secs", 0.75)) if has_outro else 0.0
     mlen = tot + osecs
     fc = [f"[0:a]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
-          f"loudnorm=I=-14:TP=-1.5:LRA=9,aresample=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]"]
+          f"loudnorm=I=-14:TP=-1.5:LRA=9,aformat=sample_rates=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]"]
     if has_outro:
         mdb = spec.get("music_const_db", -26)
-        fc += [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{mlen:.3f},loudnorm=I={mdb}:TP=-6,"
-               f"aresample=48000,asplit=2[m0][m1]",
+        fc += [f"[1:a]aformat=sample_rates=48000,aformat=channel_layouts=stereo,atrim=0:{mlen:.3f},loudnorm=I={mdb}:TP=-6,"
+               f"aformat=sample_rates=48000,asplit=2[m0][m1]",
                f"[m0]atrim=0:{tot:.3f}[md]",
                f"[m1]atrim=start={tot:.3f},asetpts=PTS-STARTPTS,volume='min(1.585,1+0.585*t/0.15)':eval=frame[mtail]",
                "[sc]anullsink"]
     else:
-        fc += [f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
+        fc += [f"[1:a]aformat=sample_rates=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
                f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,afade=t=out:st={max(0, tot - 1.2):.3f}:d=1.2[mu]",
                f"[mu][sc]sidechaincompress=threshold=0.04:ratio={spec.get('duck_ratio', 4)}:attack=30:release=450[md]"]
     labs = ["[v]", "[md]"]
@@ -515,7 +515,7 @@ def main(spec_path):
         inputs += ["-i", str(SFX / f"{sid}.mp3")]
         ms = max(0, int(t * 1000))
         trim = f"atrim=start={-t:.3f},asetpts=PTS-STARTPTS," if t < 0 else ""
-        fc.append(f"[{k + 2}:a]{trim}aresample=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{k}]")
+        fc.append(f"[{k + 2}:a]{trim}aformat=sample_rates=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{k}]")
         labs.append(f"[s{k}]")
     fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.89[out]")
     mix = wd / "mix.m4a"
@@ -533,7 +533,7 @@ def main(spec_path):
                            stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
                             "-r", str(FPS), "-i", "-", "-i", mix, "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film",
-                            "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest",
+                            "-profile:v", "high", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",   # NEVER -c copy (Dec 15 rule)
                             "-movflags", "+faststart", spec["out"]], stdin=subprocess.PIPE)
     i = 0
     prev_key, base_z, key_start, jumps = None, 1.0, 0.0, 0
@@ -912,7 +912,7 @@ def main(spec_path):
         M.run(["ffmpeg", "-y", "-v", "error", "-i", spec["out"], "-filter_complex",
                f"[0:v]setpts=PTS/{sp}[v];[0:a]atempo={sp}[a]", "-map", "[v]", "-map", "[a]", "-r", f"{FPS * sp:.3f}",  # keep every frame (no drop/dup)
                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film", "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", tmp_out])
+               "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", tmp_out])
         Path(tmp_out).replace(spec["out"])
     json.dump([[float(a), float(b)] for a, b, *_ in edl], open(str(spec["out"]) + ".edl.json", "w"))   # final cut list (for the cut-edge check)
     face_log["broll_windows"] = [[round(b[0], 3), round(b[1], 3)] for b in brolls]   # render_clear ignores detector noise on b-roll edge frames

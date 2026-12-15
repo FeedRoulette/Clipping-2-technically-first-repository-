@@ -1,5 +1,15 @@
 # ClipKit playbook — instructions for Claude
 
+> ## ⛔ MANDATORY FFMPEG EXPORT RULE FOR YOUTUBE SHORTS (user rule, Dec 15)
+> Whenever cutting or exporting video clips with ffmpeg: **NEVER use `-c copy`** and **NEVER use `aresample=async=1`**.
+> Always slice directly from the original master video with **`-ss` BEFORE `-i`** and re-encode cleanly with exactly:
+> `-c:v libx264 -crf 18 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart`
+> This gives a clean keyframe at 0:00.0 and zero broken audio timestamps, so YouTube Shorts never smooshes the opening.
+> Gate: `python3 clipkit/tscheck.py CLIP.mp4` must print PASS for every clip before delivery.
+> Where it lives: `make.cut` (-ss before -i), `outro.py` final export, `brief3.py` final export. Legacy scripts
+> (brief_render*.py, editor.py, handoff/make.py) still break this rule: don't use them.
+
+
 ## NON-NEGOTIABLES (read first, every podcast, every time — the user spent weeks on these)
 0. CAPTIONS UP NEAR THE MIDDLE OF THE SCREEN, right under the chin — in EVERY layout, boxed brief layouts included. A brief saying "captions under the video" does NOT mean the bottom of the screen. Asked 5+ times; the user is furious every time they're low.
 1. QUALITY OVER QUANTITY. Wide bar, not a loose bar. 0 clips is an acceptable answer. Ranked best first.
