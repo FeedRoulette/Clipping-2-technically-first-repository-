@@ -7,7 +7,9 @@ from pathlib import Path
 A = Path(__file__).resolve().parent / "assets"
 UA = {"User-Agent": "Mozilla/5.0"}
 MUSIC = {122: "Slow Rain (moody beat)", 349: "Basketball Training (energetic)", 587: "Discover (uplifting)",
-         595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)"}
+         595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)",
+         # Mixkit "energetic" / "sports" mood pages (used for CLASH, Dec 2026)
+         51: "energetic", 78: "energetic", 80: "energetic", 126: "energetic", 136: "energetic", 706: "energetic", 851: "energetic"}
 SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)",
        2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)",
        # drama / film pack (custom "sfx" in a spec)

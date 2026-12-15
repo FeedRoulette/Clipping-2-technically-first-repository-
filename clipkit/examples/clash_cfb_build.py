@@ -84,23 +84,23 @@ def movie_x(segs):
 
 C = {}
 C["c01_tebow_deceptive"] = dict(
-    segs=[(3116.70, 3128.05), (3188.55, 3216.75)],
-    hook=["IS TIM TEBOW", "AN S TIER LOCK?"],
+    segs=[(3105.70, 3128.05), (3201.98, 3216.75)],
+    hook=["TEBOW OVER TRAVIS,", "BO AND REGGIE?!"], music="136",
     look=L("Anton-Regular.ttf", "Poppins-ExtraBold.ttf", "box", [234, 88, 12], W, [[37, 99, 235]], [250, 204, 21]),
     kw=["TEBOW", "LOCK", "SCREEN", "80", "DECEPTIVE", "STATISTIC", "QUARTERBACKS"])
 C["c02_cam_hating"] = dict(
-    segs=[(3342.98, 3354.55), (3376.10, 3385.50), (3492.30, 3499.45)],
-    hook=["Y'ALL CAN'T BE", "HATING ON CAM"],
+    segs=[(3348.64, 3354.55), (3376.10, 3385.50), (3369.25, 3372.95), (3492.30, 3499.45)],
+    hook=["Y'ALL CAN'T BE", "HATING ON CAM"], music="51",
     look=L("BebasNeue-Regular.ttf", "LilitaOne-Regular.ttf", "color", [29, 78, 216], [253, 224, 71], [[16, 185, 129]], [253, 224, 71]),
     kw=["CAM", "SERIOUS", "HATING", "DRAGGED", "RUSHMORE", "S", "NEWTON"])
 C["c03_tebow_goes_down"] = dict(
     segs=[(4314.75, 4329.70), (4276.80, 4288.20), (4330.90, 4344.45)],
-    hook=["DESMOND HOWARD GOT", "THE FINAL S TIER CALL"],
+    hook=["DESMOND HOWARD GOT", "THE FINAL S TIER CALL"], music="78",
     look=L("Oswald[wght].ttf", "Montserrat-ExtraBold.ttf", "box", [220, 38, 38], W, [[124, 58, 237]], [125, 211, 252]),
     kw=["TEBOW", "DOWN", "SIMPLE", "CAM", "JOE", "TRAVIS", "REAL", "STORY"])
 C["c04_desmond_destroyed"] = dict(
     segs=[(2725.05, 2734.40), (2610.70, 2614.55), (2633.00, 2650.30), (2797.50, 2803.30)],
-    hook=["RANKING DESMOND", "WITH DESMOND IN THE ROOM"],
+    hook=["RANKING DESMOND", "WITH DESMOND IN THE ROOM"], music="595",
     look=L("Anton-Regular.ttf", "Poppins-Black.ttf", "color", [250, 204, 21], K, [[234, 179, 8]], [244, 114, 182]),
     kw=["DESTROYED", "ARCHIE", "RECUSE", "93", "PUNT", "POSE", "OHIO", "STATE"])
 C["c05_tavon_mixtape"] = dict(
@@ -115,12 +115,12 @@ C["c06_travis_only_player"] = dict(
     kw=["TRAVIS", "ONLY", "HISTORY", "S", "TIER", "EVER"])
 C["c07_suh_personal"] = dict(
     segs=[(2060.25, 2063.45), (2069.30, 2080.45), (3047.40, 3049.62), (3798.40, 3818.30)],
-    hook=["THE NDAMUKONG SUH", "DEBATE GOT PERSONAL"],
+    hook=["THE NDAMUKONG SUH", "DEBATE GOT PERSONAL"], music="851",
     look=L("Anton-Regular.ttf", "LilitaOne-Regular.ttf", "box", [5, 150, 105], W, [[219, 39, 119]], [134, 239, 172]),
     kw=["SUH", "D", "QUOTE", "DOWN", "PERSONAL", "THERAPY", "F"])
 C["c08_fitz_c_tier"] = dict(
-    segs=[(316.45, 319.15), (358.15, 366.50), (381.40, 387.10), (387.85, 392.35), (428.10, 434.40), (438.65, 445.40)],
-    hook=["LARRY FITZGERALD", "IN C TIER?!"],
+    segs=[(381.40, 397.20), (428.10, 434.40), (438.65, 445.40)],
+    hook=["LARRY FITZGERALD", "IN C TIER?!"], music="706",
     look=L("Oswald[wght].ttf", "Poppins-ExtraBold.ttf", "color", [250, 204, 21], K, [[245, 158, 11]], [134, 239, 172]),
     kw=["FITZGERALD", "C", "GREATEST", "ATHLETE", "DUDES", "HOWARD"])
 C["c09_joe_alpha"] = dict(
@@ -139,6 +139,18 @@ C["c11_lamar_backpacking"] = dict(
     look=L("BebasNeue-Regular.ttf", "Lexend[wght].ttf", "box", [244, 63, 94], W, [[244, 63, 94]], [253, 224, 71]),
     kw=["LAMAR", "BACKPACKING", "MALPRACTICE", "HEISMAN", "SUPERIOR", "1,500"])
 
+C["c12_clowney_f"] = dict(
+    segs=[(445.62, 459.10), (499.05, 502.45), (505.35, 523.45)],
+    hook=["JADEVEON CLOWNEY", "IN F TIER?!"], music="80",
+    look=L("Bangers-Regular.ttf", "Poppins-ExtraBold.ttf", "box", [14, 165, 233], W, [[14, 165, 233]], [253, 186, 116]),
+    kw=["CLOWNEY", "F", "FREAK", "MICHIGAN", "B", "BOY", "OUTVOTED", "FUN"])
+C["c13_archie_trap"] = dict(
+    segs=[(2285.30, 2316.90), (2323.75, 2328.45)],
+    hook=["DESMOND vs THE ONLY", "2-TIME HEISMAN WINNER"], music="126",
+    look=L("Oswald[wght].ttf", "LilitaOne-Regular.ttf", "color", [190, 18, 60], W, [[249, 115, 22]], [253, 224, 71]),
+    kw=["NEVER", "REGGIE", "BO", "DEION", "HATER", "SPIN", "ZONE"])
+DROPPED = {"c05_tavon_mixtape", "c06_travis_only_player", "c09_joe_alpha", "c10_ed_reed", "c11_lamar_backpacking"}   # too calm (user, Dec 15)
+
 CAPY = {}       # fixed caption height per clip (face scan); default below
 
 if __name__ == "__main__":
@@ -147,12 +159,15 @@ if __name__ == "__main__":
     base = {"edit": "raw", "layout": "movie", "work_dir": "v1", "max_len": 41, "trim_dead": 0, "hook_top": 60, "hook_size": 150,
             "movie_zoom": ZOOM, "movie_top": TOP, "loop": 0.0}
     for n, d in C.items():
+        if n in DROPPED:
+            continue
         if len(sys.argv) > 1 and n not in sys.argv[1:]:
             continue
         segs = [[a, b, "exact"] for a, b in d["segs"]]
         s = dict(base, name=n, src=SRC, words=words, out=f"out/{n}.mp4", segments=segs,
                  hook_lines=[[x, "white"] for x in d["hook"]], keywords=d["kw"],
                  punch=[{"at": segs[0][0] + 0.3, "fx": True}], sfx=OPEN, emoji_pops=[], look=d["look"],
-                 movie_x=movie_x(segs), cap_fixed_y=CAPY.get(n, 1180))
+                 movie_x=movie_x(segs), cap_fixed_y=CAPY.get(n, 1180),
+                 music=f"music/{d['music']}.mp3", music_db=-24, duck_ratio=4)   # brief has no music ban -> quiet bed, ducked under speech
         json.dump(s, open(f"v1/{n}.json", "w"), indent=1)
         print(n, round(sum(b - a for a, b, _ in segs), 1), "s")
