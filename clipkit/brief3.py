@@ -31,7 +31,7 @@ cut = f"{work}/cut.mkv"
 args, fc, cat = ["ffmpeg", "-v", "error", "-y"], [], ""
 DQ = []                                     # piece lengths quantised to whole source frames (no A/V or join drift)
 for i, (a, b) in enumerate(EDL):
-    args += ["-ss", f"{a:.3f}", "-to", f"{b + 0.2:.3f}", "-i", SRC]
+    args += ["-ss", f"{a:.3f}", "-t", f"{b + 0.2 - a:.3f}", "-i", SRC]   # -ss BEFORE -i (Dec 15 clean-audio)
     nfr = int(round((b - a) * FPS_IN)); d = nfr / FPS_IN; DQ.append(d)
     s0 = max([x for x in SH if a < x < a + 0.5] or [a]); s1 = min([x for x in SH if b - 0.5 < x < b] or [b])
     hold = ""
@@ -42,9 +42,19 @@ for i, (a, b) in enumerate(EDL):
     cat += f"[v{i}][a{i}]"
 fc.append(f"{cat}concat=n={len(EDL)}:v=1:a=1[vc][ac]")
 fc.append(f"[vc]setpts=PTS/{SP}[vs]")
-fc.append(f"[ac]atempo={SP},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[as]")
+# Dec 15: measure the voice loudness first, then apply ONE constant gain (linear loudnorm). The old dynamic
+# loudnorm pumped the first ~3 s differently from the rest ("smooshed" openings on Raw Law / MyPip).
+_afc = [f for f in fc if f.startswith("[") and f.split("]")[0].endswith(":a")]
+_acat = "".join(f"[a{i}]" for i in range(len(EDL)))
+_meas = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-v", "info"] + args[3:] + ["-filter_complex", ";".join(_afc + [f"{_acat}concat=n={len(EDL)}:v=0:a=1[ac]",
+                       f"[ac]atempo={SP},loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json[am]"]),
+                       "-map", "[am]", "-f", "null", "-"], capture_output=True, text=True).stderr
+_m = json.loads(_meas[_meas.rindex("{"):_meas.rindex("}") + 1])
+LN = (f"loudnorm=I=-14:TP=-1.5:LRA=11:linear=true:measured_I={_m['input_i']}:measured_TP={_m['input_tp']}:"
+      f"measured_LRA={_m['input_lra']}:measured_thresh={_m['input_thresh']}:offset={_m['target_offset']}")
+fc.append(f"[ac]atempo={SP},{LN}[as]")
 args += ["-filter_complex", ";".join(fc), "-map", "[vs]", "-map", "[as]", "-r", f"{FPS:.4f}",
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "pcm_s16le", cut]
+         "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-c:a", "pcm_s16le", "-ar", "48000", cut]
 subprocess.run(args, check=True)
 dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", cut],
                            capture_output=True, text=True).stdout)
@@ -356,18 +366,18 @@ fl = [f"[1:a]apad=whole_dur={TOT:.3f}[v0]"]; mix = "[v0]"; k = 2
 mus = spec.get("music")
 if mus:
     ain += ["-stream_loop", "-1", "-i", mus]
-    fl.append(f"[{k}:a]atrim=0:{TOT:.3f},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,"
+    fl.append(f"[{k}:a]atrim=0:{TOT:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=stereo,"
               f"loudnorm=I={spec.get('music_lufs', -27)}:TP=-6,volume='if(gt(t,{dur:.3f}),1.585,1)':eval=frame,"
               f"afade=t=in:d=0.05,afade=t=out:st={TOT-0.3:.3f}:d=0.3[m]"); mix += "[m]"; k += 1
 sfx = [(0.0, spec.get("start_bing", "586"), spec.get("start_bing_vol", 0.6))] if spec.get("start_bing", "586") else []
 for b0, b1, *_ in BR: sfx += [(b0 - 0.004, "click", 0.55), (b1 - 0.25, "swoosh", 0.40)]
 for tt, f, v in sfx:
     ain += ["-i", f"/tmp/claude-0/v2/sfx/{f}.mp3"]
-    fl.append(f"[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={v},adelay={int(max(0, tt) * 1000)}:all=1[s{k}]"); mix += f"[s{k}]"; k += 1
+    fl.append(f"[{k}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={v},adelay={int(max(0, tt) * 1000)}:all=1[s{k}]"); mix += f"[s{k}]"; k += 1
 fl.append(f"{mix}amix=inputs={mix.count('[')}:normalize=0:duration=first,atrim=0:{TOT:.3f}[a]")
-base_out = f"{work}/nologo.mp4"
-cmd = ["ffmpeg", "-v", "error", "-y"] + ain + ["-filter_complex", ";".join(fl), "-map", "0:v", "-map", "[a]",
-       "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{TOT:.3f}", "-movflags", "+faststart", base_out]
+mixwav = f"{work}/mix.wav"
+cmd = ["ffmpeg", "-v", "error", "-y"] + ain + ["-filter_complex", ";".join(fl), "-map", "[a]",
+       "-c:a", "pcm_s16le", "-ar", "48000", "-t", f"{TOT:.3f}", mixwav]
 subprocess.run(cmd, check=True)
 
 # ---------------------------------------------------------------- 7. logo + handle (mandatory, whole clip), one file per platform
@@ -384,7 +394,8 @@ for tag, handle in (("ig", "@rawlawmedia"), ("yt", "@raymakesmedia")):
     a = np.asarray(ov).astype(np.float32); a[:, :, 3] *= OPA
     png = f"{work}/logo_{tag}.png"; Image.fromarray(a.astype(np.uint8)).save(png)
     o_ = OUT[:-4] + f"_{tag}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", base_out, "-i", png, "-filter_complex", "[0:v][1:v]overlay=0:0[v]",
-                    "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
-                    "-c:a", "copy", "-movflags", "+faststart", o_], check=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{work}/video.mp4", "-i", png, "-i", mixwav,
+                    "-filter_complex", "[0:v][1:v]overlay=0:0[v]", "-map", "[v]", "-map", "2:a", "-t", f"{TOT:.3f}",
+                    "-c:v", "libx264", "-crf", "18", "-preset", "fast", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", o_], check=True)
     print("done", o_, f"{TOT:.2f}s")

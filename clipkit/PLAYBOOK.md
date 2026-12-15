@@ -744,3 +744,15 @@ General lessons (apply everywhere):
 - For re-wrapping finished clips use `-bf 0` together with make_zero. With B-frames, make_zero delays the whole clip by ~75 ms; with -bf 0 the shift is only the AAC priming (21 ms) on both streams, and A/V sync is unchanged (<1 ms).
 - Verify a re-wrap: same frame count, audio match ~0.999 at a 1024-sample lag, first frame I.
 - NEVER let a technical pass slow the intro: same first frame, bell on frame 0, same cuts and speed.
+
+### Dec 15 — ROOT CAUSE of the "smooshed first ~2.5 s" (Raw Law + MyPip)
+- It was NOT keyframes, VFR or the source. The old brief3/MyPip mux broke the AUDIO FRAME TIMESTAMPS: frames 5..122
+  (0.09 s -> ~2.5 s, the length of the start bell) were stamped 1 sample apart (4096, 4097, 4098...) instead of
+  1024 apart. Players that follow timestamps (YouTube) cram that audio together. Gurudev/make3 clips never had it.
+- Fix (brief3.py): -ss BEFORE -i per piece; voice loudness measured first, then ONE constant gain (linear loudnorm,
+  no dynamic ramp); no aresample filters (aformat only); the mix is written to a plain WAV; ONE final encode
+  `-c:v libx264 -crf 18 -preset fast -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart`; no -c copy.
+- QA GATE for every delivery, all pipelines: audio frame pts must step by exactly nb_samples:
+  `ffprobe -select_streams a -show_entries frame=pts,nb_samples` -> 0 bad steps, and `ffmpeg -v warning -i X -f null -` silent.
+  Packet-level dts checks MISSED this; check frame pts.
+- Re-renders that keep the moments: reuse the old work/words.json (same EDL + speed = same caption timing).
