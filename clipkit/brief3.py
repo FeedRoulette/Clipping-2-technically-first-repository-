@@ -209,7 +209,8 @@ for t0, t1 in zip(cuts, cuts[1:]):
     for q in (0.3, 0.5, 0.7):
         _, f = det.detect(grab(t0 + (t1 - t0) * q))
         if f is not None: faces += [list(x[:4]) for x in f if x[3] >= 30]
-    cx_ = FORCE.get(round(t0, 2), crop_x(faces))
+    _fk = [k for k in FORCE if abs(k - t0) < 0.2]                     # nearest shot start (joins are frame-quantised)
+    cx_ = FORCE[_fk[0]] if _fk else crop_x(faces)
     if cx_ == -1:
         fb = [BOX_Y + FITY + (f[1] + f[3]) * k_ * BS / SW for f in faces]
     else:
@@ -356,7 +357,7 @@ if mus:
     fl.append(f"[{k}:a]atrim=0:{TOT:.3f},asetpts=N/SR/TB,aresample=48000,aformat=channel_layouts=stereo,"
               f"loudnorm=I={spec.get('music_lufs', -27)}:TP=-6,volume='if(gt(t,{dur:.3f}),1.585,1)':eval=frame,"
               f"afade=t=in:d=0.05,afade=t=out:st={TOT-0.3:.3f}:d=0.3[m]"); mix += "[m]"; k += 1
-sfx = [(0.0, spec.get("start_bing", "586"), spec.get("start_bing_vol", 0.45))] if spec.get("start_bing", "586") else []
+sfx = [(0.0, spec.get("start_bing", "586"), spec.get("start_bing_vol", 0.6))] if spec.get("start_bing", "586") else []
 for b0, b1, *_ in BR: sfx += [(b0 - 0.004, "click", 0.55), (b1 - 0.25, "swoosh", 0.40)]
 for tt, f, v in sfx:
     ain += ["-i", f"/tmp/claude-0/v2/sfx/{f}.mp3"]

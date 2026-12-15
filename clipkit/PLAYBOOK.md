@@ -692,3 +692,12 @@ General lessons (apply everywhere):
 - pieces.py merge bug: only merge real overlaps (cold-open pieces are out of order on purpose).
 - A full disk leaves 0-byte downloads that look "present": validate every asset with ffprobe.
 - Host stutters count too ("you, you still own it?"): if it can't be cut clean, drop the exchange.
+
+## STANDING RULES from the user (Dec 15) — apply to every campaign
+- LENGTH: 15-40 s by default (40 s is the hard ceiling, only go near it if the moment needs it). A brief's MINIMUM
+  wins if it is higher (Raw Law says 20 s -> 20-40 s). A brief's maximum never stretches us past 40 s.
+- NO CUT-OFF SENTENCE ENDINGS at ANY jump cut (the end of every phrase the speaker says, not just the clip's last line).
+  Run `extend.py SRC edl.json` on every EDL before rendering: it extends each piece end to where the word really
+  stops (energy), capped at +0.15 s and never into the next word (re-transcribes to prove it). Then re-point any
+  b-roll anchors that sat on old piece ends to the new ends (else 2-frame flashes).
+- BELL on frame 0 a bit louder: start_bing_vol 0.6 (was 0.45).
