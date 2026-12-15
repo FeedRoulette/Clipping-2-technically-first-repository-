@@ -308,6 +308,9 @@ def card(frame_bgr, w=840, h=600, border=12, radius=44):
 def stamp(text, color):
     f = font(HOOK_FONT, 190)
     bb = f.getbbox(text)
+    if bb[2] - bb[0] > 860:                              # long stamps shrink to fit the width (they were cut off at the sides)
+        f = font(HOOK_FONT, int(190 * 860 / (bb[2] - bb[0])))
+        bb = f.getbbox(text)
     im = Image.new("RGBA", (bb[2] - bb[0] + 80, bb[3] - bb[1] + 80), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((40 - bb[0], 40 - bb[1]), text, font=f, fill=color, stroke_width=12,
                             stroke_fill=(0, 0, 0))
@@ -631,7 +634,8 @@ def main(spec_path):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", spec["music"], "-t", "120", "-ac", "1", "-ar", "8000",
                               "-f", "f32le", "-"], capture_output=True).stdout
         ma = np.frombuffer(raw, np.float32)
-        env = np.sqrt(np.convolve(ma ** 2, np.ones(8000 * 6) / (8000 * 6), "valid"))[::800]
+        cs = np.concatenate([[0.0], np.cumsum(ma.astype(np.float64) ** 2)])   # 6 s moving RMS (direct convolve took minutes)
+        env = np.sqrt(np.maximum(0, (cs[8000 * 6:] - cs[:-8000 * 6]) / (8000 * 6)))[::800]
         mstart = spec.get("music_start", float(np.argmax(env) * 0.1))
         bed = wd / "music_bed.wav"                       # pre-cut bed: input-side -ss + -stream_loop dropped audio on some tracks
         M.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "3", "-i", spec["music"], "-ss", f"{mstart:.2f}",
