@@ -721,3 +721,7 @@ General lessons (apply everywhere):
 - `tight.py ... --keep` keeps hand-checked edges and only splits internal pauses.
 - `mkspec.py` + `clips.json`: one table per campaign -> make3 specs with every standing default (bell 0.6, hook, b-roll
   click/swoosh, 2 emoji pops, end card, speed 1.1, music bed).
+- SPLIT SCREENS + similar sets: this show cuts between guest, host and a side-by-side split, all on the same blue
+  background, so scene>0.3 MISSED most cuts. `cuts.sh` now uses scene>0.1. Always look at a 1 fps strip of the source
+  range too. For split shots use `"hook_focus": "right"` (or "left" = the guest's side): with the hook up the whole
+  clip, make3 then shows only the guest's half as one big face (no host panel).
