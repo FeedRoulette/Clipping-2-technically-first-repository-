@@ -737,3 +737,10 @@ General lessons (apply everywhere):
 - finalear on the FINAL mix catches clipped last words that raw audition hides ("bring the [wire]", "your own [stuff]", "aware of [that]"): an aligned word starting 0.0–0.1 s before a piece end means the word is cut. Extend the piece into the next quiet gap.
 - A guest line said over a host shot at the very end of a clip (defa "fan") is a cutaway under speech: re-cut it or drop the clip.
 - Fix misheard caption words in the aligned json (e.g. "unsuccessful"->"successful", "caught"->"cut") and delete filler words ("uh") that sit at piece starts.
+
+### Dec 15 — YouTube Shorts "smooshed start" (Raw Law, MyPip)
+- The user saw the first seconds of audio smoosh on YT upload. Every file already started on an I-frame and nothing used `-c copy`, and good/bad files had the same container layout, so no root cause was proven. Applied the requested clean-start encode anyway.
+- Final encodes (outro.py and render.py speed step) now add `-ar 48000 -avoid_negative_ts make_zero` (+faststart was already there).
+- For re-wrapping finished clips use `-bf 0` together with make_zero. With B-frames, make_zero delays the whole clip by ~75 ms; with -bf 0 the shift is only the AAC priming (21 ms) on both streams, and A/V sync is unchanged (<1 ms).
+- Verify a re-wrap: same frame count, audio match ~0.999 at a 1024-sample lag, first frame I.
+- NEVER let a technical pass slow the intro: same first frame, bell on frame 0, same cuts and speed.

@@ -111,7 +111,8 @@ final = out.with_suffix(".outro.mp4")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(out), "-i", str(tail), "-i", str(aud), "-filter_complex",
                 "[0:v][1:v]concat=n=2:v=1:a=0[v];[0:a][2:a]concat=n=2:v=0:a=1[a]", "-map", "[v]", "-map", "[a]",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-r", fr,
-                "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(final)], check=True)
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-avoid_negative_ts", "make_zero",   # Dec 15: clean start for YT Shorts
+                "-movflags", "+faststart", str(final)], check=True)
 final.replace(out)
 tail.unlink(); aud.unlink()
 print("outro added", out, round(dur + SECS, 2), "s")

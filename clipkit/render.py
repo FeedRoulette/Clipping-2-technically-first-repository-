@@ -912,7 +912,7 @@ def main(spec_path):
         M.run(["ffmpeg", "-y", "-v", "error", "-i", spec["out"], "-filter_complex",
                f"[0:v]setpts=PTS/{sp}[v];[0:a]atempo={sp}[a]", "-map", "[v]", "-map", "[a]", "-r", f"{FPS * sp:.3f}",  # keep every frame (no drop/dup)
                "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film", "-pix_fmt", "yuv420p",
-               "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp_out])
+               "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-avoid_negative_ts", "make_zero", "-movflags", "+faststart", tmp_out])
         Path(tmp_out).replace(spec["out"])
     json.dump([[float(a), float(b)] for a, b, *_ in edl], open(str(spec["out"]) + ".edl.json", "w"))   # final cut list (for the cut-edge check)
     face_log["broll_windows"] = [[round(b[0], 3), round(b[1], 3)] for b in brolls]   # render_clear ignores detector noise on b-roll edge frames
