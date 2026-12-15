@@ -3,6 +3,8 @@ One 73-min source (work8/src/cfb.mp4, 1920x1080 29.97), transcript work8/tx/cfb.
 The show cuts between two-shots (2 people) and a tier-board graphic with 4 facecams on the sides, so the crop is set per shot:
 two-shots at zoom 1.3 (both people in frame), board shots at zoom 1.0 (whole board + all 4 cams) centred on the same line.
 Brief rules: positive, brand safe, no swearing, no mocking, CLASH only.
+v3 (user, Dec 15: "I'm about to fall asleep"): only the audio spikes (shouts, laughs, crosstalk, "are you serious"),
+15-30 s each, plus a rapid-fire montage; heavy sound design + punches/stamps/emoji in the empty band under the picture.
 usage (from work8/):  python3 build.py [clip ...]  -> v1/<clip>.json"""
 import json, os, sys
 import numpy as np
@@ -83,91 +85,95 @@ def movie_x(segs):
     return rows
 
 C = {}
-C["c01_tebow_deceptive"] = dict(
-    segs=[(3105.70, 3128.05), (3201.98, 3216.75)],
-    hook=["TEBOW OVER TRAVIS,", "BO AND REGGIE?!"], music="136",
-    look=L("Anton-Regular.ttf", "Poppins-ExtraBold.ttf", "box", [234, 88, 12], W, [[37, 99, 235]], [250, 204, 21]),
-    kw=["TEBOW", "LOCK", "SCREEN", "80", "DECEPTIVE", "STATISTIC", "QUARTERBACKS"])
-C["c02_cam_hating"] = dict(
-    segs=[(3348.64, 3354.55), (3376.10, 3385.50), (3369.25, 3372.95), (3492.30, 3499.45)],
-    hook=["Y'ALL CAN'T BE", "HATING ON CAM"], music="51",
+# times are SOURCE seconds. punch: (t, stamp text or None) -> zoom punch + shake + flash + boom; pops: (t, emoji)
+C["k1_cam_serious"] = dict(
+    segs=[(3348.64, 3354.55), (3376.10, 3385.50)], music="51",
+    hook=["Y'ALL CAN'T BE", "HATING ON CAM"],
     look=L("BebasNeue-Regular.ttf", "LilitaOne-Regular.ttf", "color", [29, 78, 216], [253, 224, 71], [[16, 185, 129]], [253, 224, 71]),
-    kw=["CAM", "SERIOUS", "HATING", "DRAGGED", "RUSHMORE", "S", "NEWTON"])
-C["c03_tebow_goes_down"] = dict(
-    segs=[(4314.75, 4329.70), (4276.80, 4288.20), (4330.90, 4344.45)],
-    hook=["DESMOND HOWARD GOT", "THE FINAL S TIER CALL"], music="78",
-    look=L("Oswald[wght].ttf", "Montserrat-ExtraBold.ttf", "box", [220, 38, 38], W, [[124, 58, 237]], [125, 211, 252]),
-    kw=["TEBOW", "DOWN", "SIMPLE", "CAM", "JOE", "TRAVIS", "REAL", "STORY"])
-C["c04_desmond_destroyed"] = dict(
-    segs=[(2725.05, 2734.40), (2610.70, 2614.55), (2633.00, 2650.30), (2797.50, 2803.30)],
-    hook=["RANKING DESMOND", "WITH DESMOND IN THE ROOM"], music="595",
-    look=L("Anton-Regular.ttf", "Poppins-Black.ttf", "color", [250, 204, 21], K, [[234, 179, 8]], [244, 114, 182]),
-    kw=["DESTROYED", "ARCHIE", "RECUSE", "93", "PUNT", "POSE", "OHIO", "STATE"])
-C["c05_tavon_mixtape"] = dict(
-    segs=[(1872.50, 1881.42), (1893.90, 1913.55), (1926.95, 1933.30)],
-    hook=["TAVON AUSTIN: BEST", "COLLEGE MIXTAPE EVER?"],
-    look=L("Bangers-Regular.ttf", "Lexend[wght].ttf", "box", [168, 85, 247], W, [[236, 72, 153]], [253, 230, 138]),
-    kw=["MIXTAPE", "MUSIC", "HIGHLIGHTS", "SPECIALIST", "F", "DONE"])
-C["c06_travis_only_player"] = dict(
-    segs=[(2125.25, 2127.95), (2141.50, 2150.15), (2204.15, 2226.78), (2268.80, 2274.72)],
-    hook=["TRAVIS HUNTER:", "S TIER OR A TIER?"],
-    look=L("BebasNeue-Regular.ttf", "Oswald[wght].ttf", "color", K, [253, 224, 71], [[6, 182, 212]], [250, 204, 21]),
-    kw=["TRAVIS", "ONLY", "HISTORY", "S", "TIER", "EVER"])
-C["c07_suh_personal"] = dict(
-    segs=[(2060.25, 2063.45), (2069.30, 2080.45), (3047.40, 3049.62), (3798.40, 3818.30)],
-    hook=["THE NDAMUKONG SUH", "DEBATE GOT PERSONAL"], music="851",
-    look=L("Anton-Regular.ttf", "LilitaOne-Regular.ttf", "box", [5, 150, 105], W, [[219, 39, 119]], [134, 239, 172]),
-    kw=["SUH", "D", "QUOTE", "DOWN", "PERSONAL", "THERAPY", "F"])
-C["c08_fitz_c_tier"] = dict(
-    segs=[(381.40, 397.20), (428.10, 434.40), (438.65, 445.40)],
-    hook=["LARRY FITZGERALD", "IN C TIER?!"], music="706",
+    kw=["CAM", "SERIOUS", "HATING", "DRAGGED", "RUSHMORE", "BEST"],
+    punch=[(3349.0, "SERIOUS?!"), (3376.3, None), (3384.2, None)], pops=[(3351.2, "exploding"), (3384.6, "goat")], hit=3348.75)
+C["k2_fitz_c"] = dict(
+    segs=[(381.40, 397.20), (428.10, 434.40)], music="706",
+    hook=["LARRY FITZGERALD", "IN C TIER?!"],
     look=L("Oswald[wght].ttf", "Poppins-ExtraBold.ttf", "color", [250, 204, 21], K, [[245, 158, 11]], [134, 239, 172]),
-    kw=["FITZGERALD", "C", "GREATEST", "ATHLETE", "DUDES", "HOWARD"])
-C["c09_joe_alpha"] = dict(
-    segs=[(3644.35, 3648.60), (3667.30, 3674.55), (3742.60, 3763.30)],
-    hook=["WHY JOE BURROW", "WAS THE ALPHA"],
-    look=L("LilitaOne-Regular.ttf", "Poppins-Black.ttf", "box", [126, 34, 206], [253, 224, 71], [[124, 58, 237]], [253, 224, 71]),
-    kw=["JOE", "ALPHA", "BURROW", "LSU", "RECEIVERS", "BEST"])
-C["c10_ed_reed"] = dict(
-    segs=[(783.70, 793.90), (881.72, 897.62), (923.60, 925.95), (927.20, 934.10)],
-    hook=["ED REED PLAYED WITH", "AN S ON HIS CHEST"],
-    look=L("BebasNeue-Regular.ttf", "Montserrat-ExtraBold.ttf", "color", [22, 163, 74], W, [[22, 163, 74]], [250, 204, 21]),
-    kw=["LEGENDARY", "S", "CHEST", "BRICK", "WALL", "YOUNG", "CATS"])
-C["c11_lamar_backpacking"] = dict(
-    segs=[(2910.80, 2930.40), (2934.05, 2940.00), (2948.28, 2956.05)],
-    hook=["LAMAR JACKSON WAS", "BACKPACKING LOUISVILLE"],
-    look=L("BebasNeue-Regular.ttf", "Lexend[wght].ttf", "box", [244, 63, 94], W, [[244, 63, 94]], [253, 224, 71]),
-    kw=["LAMAR", "BACKPACKING", "MALPRACTICE", "HEISMAN", "SUPERIOR", "1,500"])
+    kw=["GREATEST", "C", "LOOK", "SOLD", "S", "DUDES", "HOWARD"],
+    punch=[(385.9, None), (388.0, "A C?!"), (396.3, "S?!"), (432.4, None)], pops=[(390.3, "flushed"), (393.6, "rofl"), (433.2, "skull")], hit=387.95)
+C["k3_suh_personal"] = dict(
+    segs=[(2060.25, 2063.45), (2072.45, 2077.40), (3801.20, 3818.30)], music="851",
+    hook=["THE NDAMUKONG SUH", "DEBATE GOT PERSONAL"],
+    look=L("Anton-Regular.ttf", "LilitaOne-Regular.ttf", "box", [5, 150, 105], W, [[219, 39, 119]], [134, 239, 172]),
+    kw=["SUH", "D", "QUOTE", "DOWN", "PERSONAL", "THERAPY", "F"],
+    punch=[(2061.3, "D?!"), (2062.5, None), (2076.9, None), (3803.0, None), (3811.5, "PERSONAL"), (3817.0, "F!")],
+    pops=[(2062.6, "scream"), (2075.2, "eyes"), (3806.5, "rofl"), (3816.0, "skull")], hit=2061.3)
+C["k4_tebow_gold"] = dict(
+    segs=[(3105.70, 3128.05), (3201.98, 3210.30)], music="136",
+    hook=["TEBOW OVER TRAVIS,", "BO AND REGGIE?!"],
+    look=L("Anton-Regular.ttf", "Poppins-ExtraBold.ttf", "box", [234, 88, 12], W, [[37, 99, 235]], [250, 204, 21]),
+    kw=["TEBOW", "GOLD", "LOCK", "CANNOT", "SCREEN", "80", "DOG"],
+    punch=[(3106.6, None), (3113.8, "THE GOLD"), (3117.2, None), (3121.5, "LOCK"), (3204.3, None), (3208.9, "80 YARDS")],
+    pops=[(3104.9 + 1.0, "fire"), (3115.0, "eyes"), (3124.4, "goat"), (3207.2, "exploding")], hit=3113.8)
+C["k5_ricky_back"] = dict(
+    segs=[(1009.60, 1023.45), (1036.80, 1046.75)], music="80",
+    hook=["\"I NEED YOU TO HAVE", "MY BACK, DESMOND\""],
+    look=L("Bangers-Regular.ttf", "Poppins-Black.ttf", "box", [168, 85, 247], W, [[236, 72, 153]], [253, 230, 138]),
+    kw=["BACK", "DESMOND", "RICKY", "S", "FARM", "TRADE", "ALL"],
+    punch=[(1011.3, None), (1012.9, "RICKY"), (1017.6, "S?!"), (1022.3, None), (1043.5, "ALL OF IT")],
+    pops=[(1016.0, "eyes"), (1020.4, "rofl"), (1044.8, "exploding")], hit=1012.9)
+C["k6_zero_agreement"] = dict(                         # rapid-fire montage of the heated reactions
+    segs=[(3348.64, 3351.92), (387.85, 389.30), (2060.25, 2063.45), (724.00, 727.40), (544.15, 546.05),
+          (548.55, 552.00), (4194.80, 4197.30), (3621.50, 3626.42), (3811.30, 3818.30)], music="78",
+    hook=["4 CFB EXPERTS.", "ZERO AGREEMENT."],
+    look=L("LilitaOne-Regular.ttf", "Montserrat-ExtraBold.ttf", "box", [220, 38, 38], W, [[124, 58, 237]], [125, 211, 252]),
+    kw=["SERIOUS", "C", "D", "GOD", "OOF", "NO", "WOW", "TRIPPING", "PERSONAL", "WOODSON", "F"],
+    punch=[(3349.0, "SERIOUS?!"), (388.9, "A C?!"), (2061.3, "D?!"), (726.0, "OOF"), (551.5, "WOW"), (4196.4, "TRIPPING?"),
+           (3625.8, None), (3812.5, "PERSONAL")],
+    pops=[(3350.6, "exploding"), (2062.6, "scream"), (726.8, "skull"), (545.2, "eyes"), (4196.9, "flushed"), (3624.6, "eyes"), (3816.5, "rofl")],
+    hit=3349.0)
+C["k7_tebow_goes_down"] = dict(
+    segs=[(4314.75, 4329.70), (4276.80, 4288.20)], music="126",
+    hook=["DESMOND HOWARD GOT", "THE FINAL S TIER CALL"],
+    look=L("Oswald[wght].ttf", "Montserrat-ExtraBold.ttf", "box", [190, 18, 60], W, [[249, 115, 22]], [253, 224, 71]),
+    kw=["TEBOW", "DOWN", "SIMPLE", "CAM", "JOE", "TRAVIS", "REAL", "STORY"],
+    punch=[(4316.4, None), (4319.2, "TEBOW DOWN"), (4323.3, None), (4276.9, None), (4281.3, None), (4286.3, None)],
+    pops=[(4320.8, "exploding"), (4327.0, "eyes"), (4283.5, "fire")], hit=4319.2)
+C["k8_desmond_destroyed"] = dict(
+    segs=[(2725.05, 2734.40), (2610.70, 2614.55), (2633.00, 2650.30)], music="595",
+    hook=["RANKING DESMOND", "WITH DESMOND IN THE ROOM"],
+    look=L("Anton-Regular.ttf", "Poppins-Black.ttf", "color", [250, 204, 21], K, [[234, 179, 8]], [244, 114, 182]),
+    kw=["DESTROYED", "ARCHIE", "RECUSE", "93", "PUNT", "POSE", "OHIO", "STATE"],
+    punch=[(2727.7, None), (2731.1, "DESTROYED"), (2612.8, None), (2636.6, None), (2643.4, "93 YARDS"), (2647.8, "THE POSE")],
+    pops=[(2732.6, "scream"), (2613.6, "shush"), (2639.2, "fire"), (2649.0, "goat")], hit=2731.1)
 
-C["c12_clowney_f"] = dict(
-    segs=[(445.62, 459.10), (499.05, 502.45), (505.35, 523.45)],
-    hook=["JADEVEON CLOWNEY", "IN F TIER?!"], music="80",
-    look=L("Bangers-Regular.ttf", "Poppins-ExtraBold.ttf", "box", [14, 165, 233], W, [[14, 165, 233]], [253, 186, 116]),
-    kw=["CLOWNEY", "F", "FREAK", "MICHIGAN", "B", "BOY", "OUTVOTED", "FUN"])
-C["c13_archie_trap"] = dict(
-    segs=[(2285.30, 2316.90), (2323.75, 2328.45)],
-    hook=["DESMOND vs THE ONLY", "2-TIME HEISMAN WINNER"], music="126",
-    look=L("Oswald[wght].ttf", "LilitaOne-Regular.ttf", "color", [190, 18, 60], W, [[249, 115, 22]], [253, 224, 71]),
-    kw=["NEVER", "REGGIE", "BO", "DEION", "HATER", "SPIN", "ZONE"])
-DROPPED = {"c05_tavon_mixtape", "c06_travis_only_player", "c09_joe_alpha", "c10_ed_reed", "c11_lamar_backpacking"}   # too calm (user, Dec 15)
-
-CAPY = {}       # fixed caption height per clip (face scan); default below
+def out_t(segs, t):
+    acc = 0.0
+    for a, b in segs:
+        if a <= t <= b:
+            return acc + t - a
+        acc += b - a
+    raise SystemExit(f"time {t} not inside the segments")
 
 if __name__ == "__main__":
     words = fixed_words()
-    os.makedirs("v1", exist_ok=True)
-    base = {"edit": "raw", "layout": "movie", "work_dir": "v1", "max_len": 41, "trim_dead": 0, "hook_top": 60, "hook_size": 150,
-            "movie_zoom": ZOOM, "movie_top": TOP, "loop": 0.0}
+    os.makedirs("v3", exist_ok=True)
+    base = {"edit": "raw", "layout": "movie", "work_dir": "v3", "max_len": 41, "trim_dead": 0, "hook_top": 60, "hook_size": 150,
+            "movie_zoom": ZOOM, "movie_top": TOP, "loop": 0.0, "cap_fixed_y": 1180,
+            "pop_y": 1470, "pop_dx": 300, "stamp_y": 1460}            # stickers + stamps live in the empty band under the picture
     for n, d in C.items():
-        if n in DROPPED:
-            continue
         if len(sys.argv) > 1 and n not in sys.argv[1:]:
             continue
         segs = [[a, b, "exact"] for a, b in d["segs"]]
+        sg = d["segs"]
+        for t, _ in d["punch"] + d["pops"]:
+            out_t(sg, t)                                     # every effect must sit inside the clip
+        joins, acc = [], 0.0
+        for a, b in sg[:-1]:
+            acc += b - a; joins.append(acc)
+        sfx = OPEN + [{"at_out": round(max(0.0, j - 0.18), 3), "id": "1492", "vol": 0.55} for j in joins] \
+            + [{"at": d["hit"], "id": "788", "vol": 0.7, "align": "peak"}]
         s = dict(base, name=n, src=SRC, words=words, out=f"out/{n}.mp4", segments=segs,
                  hook_lines=[[x, "white"] for x in d["hook"]], keywords=d["kw"],
-                 punch=[{"at": segs[0][0] + 0.3, "fx": True}], sfx=OPEN, emoji_pops=[], look=d["look"],
-                 movie_x=movie_x(segs), cap_fixed_y=CAPY.get(n, 1180),
-                 music=f"music/{d['music']}.mp3", music_db=-24, duck_ratio=4)   # brief has no music ban -> quiet bed, ducked under speech
-        json.dump(s, open(f"v1/{n}.json", "w"), indent=1)
+                 punch=[{"at": t, "fx": True, **({"text": x} if x else {})} for t, x in d["punch"]],
+                 emoji_pops=[{"at": t, "emoji": e} for t, e in d["pops"]], sfx=sfx, look=d["look"],
+                 movie_x=movie_x(segs), music=f"music/{d['music']}.mp3", music_db=-22, duck_ratio=4)
+        json.dump(s, open(f"v3/{n}.json", "w"), indent=1)
         print(n, round(sum(b - a for a, b, _ in segs), 1), "s")
