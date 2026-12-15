@@ -353,7 +353,7 @@ def main(spec_path):
         _groups = []
         for p in sorted(_sg, key=lambda q: q["t0"]):
             for g in _groups:   # single-linkage: close to ANY shot already in the group (comparing to g[0] only split one camera in two)
-                if any(abs(p["fh"] - r["fh"]) < 0.25 * max(p["fh"], r["fh"]) and abs(p["x"] - r["x"]) < 0.16 and abs(p.get("y", 0.5) - r.get("y", 0.5)) < 0.15 for r in g):
+                if any(abs(p["fh"] - r["fh"]) < float(spec.get("lock_dfh", 0.25)) * max(p["fh"], r["fh"]) and abs(p["x"] - r["x"]) < float(spec.get("lock_dx", 0.16)) and abs(p.get("y", 0.5) - r.get("y", 0.5)) < 0.15 for r in g):   # lock_dx/lock_dfh: tighter for multi-angle podcasts (Dec 15: one guest, 3 angles chained into one lock -> face cut off)
                     g.append(p)
                     break
             else:

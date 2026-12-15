@@ -705,3 +705,19 @@ General lessons (apply everywhere):
   brief3 now prints HOST-CHECK; if under 5 s, map the source wides (cams.json) to output times with ot.py and
   force_x them to -1 (force_x now matches the nearest shot start within 0.2 s).
 - After moving piece ends, every b-roll START anchor must equal its piece start too (454.9 vs 454.81 = 3-frame flash).
+
+## Dec 15 — Guillaume Dulude campaign (default make3 style) — lessons
+- MULTI-ANGLE PODCAST, one guest, 3 camera angles: make3 chained them all into ONE lock (single-linkage, dx<0.16) and the
+  face was cut off at the frame edge on one angle. Spec `"lock_dx": 0.05` (and optional `lock_dfh`) gives each angle
+  its own fixed framing (still no jitter inside an angle). Test-render 4 s per angle first, as always.
+- This set's numbers (fit 0.8): head_gap 60, chin_off -60 (chin_off 120 put the captions on his chest), chin_lock.
+- LONG LISTENER SHOTS: this show sits on the host's camera for 25-60 s while the guest talks. Map the cuts first
+  (`cuts.sh SRC START END`, then ONE frame per shot - don't guess who is on screen from a single sample; I mislabelled a
+  36 s host shot as guest). Build the clip so host shots are either cut or covered by B-roll that starts and ends on a
+  piece edge or on the source camera cut. Moments that live entirely under a host shot are skipped.
+- STRAY SYLLABLES AT EDGES: extend.py only checks that the word ENDS; it doesn't notice a piece end that already
+  contains the first 150 ms of the NEXT word ("energy. I" - whisper merges it and the audition reads clean).
+  Run `heads.py SRC EDL.json` on every EDL: it flags loud ends/starts; print `en2.py` there and move the edge into the dip.
+- `tight.py ... --keep` keeps hand-checked edges and only splits internal pauses.
+- `mkspec.py` + `clips.json`: one table per campaign -> make3 specs with every standing default (bell 0.6, hook, b-roll
+  click/swoosh, 2 emoji pops, end card, speed 1.1, music bed).

@@ -1,4 +1,4 @@
-"""tight.py SRC '[[a,b],...]' [--gap 0.4] [--pad 0.1]
+"""tight.py SRC '[[a,b],...]' [--gap 0.4] [--pad 0.1] [--keep]
 Sentence-level ranges -> final EDL with edges ONLY in real silence and every internal pause > gap removed.
 Envelope: 10 ms RMS (dB). Local floor = 10th percentile over the range +-1.5 s; quiet = floor + 7 dB.
  - start edge: walk BACK from a to the first >= 70 ms quiet run; edge = run end - pad (never into the previous word).
@@ -12,6 +12,7 @@ SRC = sys.argv[1]; R = json.loads(sys.argv[2])
 GAP = float(sys.argv[sys.argv.index("--gap") + 1]) if "--gap" in sys.argv else 0.4
 PAD = float(sys.argv[sys.argv.index("--pad") + 1]) if "--pad" in sys.argv else 0.1
 HOP = 0.01
+KEEP = "--keep" in sys.argv
 
 def env(a, b):
     raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{max(0, a):.3f}", "-to", f"{b:.3f}", "-i", SRC, "-ac", "1",
@@ -34,6 +35,7 @@ for a, b in R:
         run = run + 1 if q[j] else 0
         if run >= 7: e_edge = T(j - run + 1) + PAD; break
     if e_edge is None: flags.append(f"END {b}: no silence within 0.8 s"); e_edge = b
+    if KEEP: s_edge, e_edge = a, b          # --keep: hand-checked edges, only split internal pauses
     # internal pauses
     pieces, cur0 = [], s_edge
     i0, i1 = I(s_edge + PAD + 0.02), I(e_edge - PAD - 0.02)
