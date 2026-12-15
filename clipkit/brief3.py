@@ -221,6 +221,8 @@ for t0, t1 in zip(cuts, cuts[1:]):
     shot_x.append((t0, t1, cx_, max(fb) if fb else 0))
 json.dump([[float(v) for v in r] for r in shot_x], open(f"{work}/shots.json", "w"))
 print("shots:", [(round(a, 2), x, int(fb)) for a, b, x, fb in shot_x])
+_fit = sum(b - a for a, b, x, _ in shot_x if x == -1)
+print(f"HOST-CHECK: {_fit:.1f}s of two-shot (fit) frames" + ("  <-- under 5 s: force_x the wides or count host close-ups" if _fit < 5 else ""))
 def xat(t):
     t += 0.5 / FPS
     for a, b, x, _ in shot_x:

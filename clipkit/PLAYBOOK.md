@@ -701,3 +701,7 @@ General lessons (apply everywhere):
   stops (energy), capped at +0.15 s and never into the next word (re-transcribes to prove it). Then re-point any
   b-roll anchors that sat on old piece ends to the new ends (else 2-frame flashes).
 - BELL on frame 0 a bit louder: start_bing_vol 0.6 (was 0.45).
+- HOST TIME: YuNet often misses the far-left host in a wide, so the wide gets cropped to Tony and the host vanishes.
+  brief3 now prints HOST-CHECK; if under 5 s, map the source wides (cams.json) to output times with ot.py and
+  force_x them to -1 (force_x now matches the nearest shot start within 0.2 s).
+- After moving piece ends, every b-roll START anchor must equal its piece start too (454.9 vs 454.81 = 3-frame flash).
