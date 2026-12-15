@@ -732,3 +732,8 @@ General lessons (apply everywhere):
 - extend.py can pull in fillers or the next word ("so", "you are", "you know"). Always re-audition after it and revert bad extensions.
 - `gaps.py SRC A B` lists quiet runs (>=60 ms). If there's no gap between two words, take the edge from the aligned word start and confirm it by audition.
 - Video 2 (wide two-shot + close camera): start with chin_off +60 and check by eye on the close camera.
+- `focus_cap` (render.py, default 0.62): tightens the guest-only crop of a wide two-shot under `hook_focus`. 0.3 gave a face about as big as the close camera (video 2).
+- Fixed a one-frame BLACK flash at wide->close piece edges: the decoded frame was already the next camera while the two-shot crop was applied. The renderer now holds the last good guest crop when the crop finds no face. Check: scan for any frame <60% as bright as both neighbours (center crop).
+- finalear on the FINAL mix catches clipped last words that raw audition hides ("bring the [wire]", "your own [stuff]", "aware of [that]"): an aligned word starting 0.0–0.1 s before a piece end means the word is cut. Extend the piece into the next quiet gap.
+- A guest line said over a host shot at the very end of a clip (defa "fan") is a cutaway under speech: re-cut it or drop the clip.
+- Fix misheard caption words in the aligned json (e.g. "unsuccessful"->"successful", "caught"->"cut") and delete filler words ("uh") that sit at piece starts.

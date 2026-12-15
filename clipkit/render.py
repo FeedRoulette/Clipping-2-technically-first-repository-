@@ -615,8 +615,15 @@ def main(spec_path):
         if hf and shot["mode"] == "split" and t < hook_end + 0.3:
             Hs = fr.shape[0]
             pr = sorted([(shot["x1"], shot["y1"]), (shot["x2"], shot["y2"])])[1 if hf == "right" else 0]
-            ch_p = min(Hs * 0.62, shot["fh"] * Hs * 3.2)
+            ch_p = min(Hs * float(spec.get("focus_cap", 0.62)), shot["fh"] * Hs * 3.2)   # focus_cap < 0.62 = tighter guest crop on wide two-shots
             img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
+            if face_boxes(img):                          # Dec 15: at a camera switch the decoded frame can already be the NEXT camera
+                _hf_prev = img.copy()                    # while the shot is still the two-shot -> crop lands on black. Hold the last good frame.
+            else:
+                try:
+                    img = _hf_prev.copy()
+                except NameError:
+                    pass
         else:
             lk = ("clip", shot["mode"], shot.get("cam", 0))   # ONE framing per camera for the whole clip (user: jitter)
             img = compose_fit(fr, shot, (z * _layout[lk][0]) if (lk in _layout and shot["mode"] != "split") else (z if shot["mode"] != "split" else 1.0 + pz))
