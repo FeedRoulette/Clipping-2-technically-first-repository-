@@ -633,7 +633,10 @@ def main(spec_path):
         ma = np.frombuffer(raw, np.float32)
         env = np.sqrt(np.convolve(ma ** 2, np.ones(8000 * 6) / (8000 * 6), "valid"))[::800]
         mstart = spec.get("music_start", float(np.argmax(env) * 0.1))
-        inputs = ["-i", str(cutp), "-ss", f"{mstart:.2f}", "-stream_loop", "-1", "-i", spec["music"]]
+        bed = wd / "music_bed.wav"                       # pre-cut bed: input-side -ss + -stream_loop dropped audio on some tracks
+        M.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "3", "-i", spec["music"], "-ss", f"{mstart:.2f}",
+               "-t", f"{tot + 1:.3f}", "-ar", "48000", "-ac", "2", bed])
+        inputs = ["-i", str(cutp), "-i", str(bed)]
         fc = [voice + ",asplit=2[v][sc]",
               f"[1:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{tot:.3f},"
               f"loudnorm=I={spec.get('music_db', -25)}:TP=-6,"
