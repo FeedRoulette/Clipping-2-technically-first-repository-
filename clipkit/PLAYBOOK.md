@@ -725,3 +725,10 @@ General lessons (apply everywhere):
   background, so scene>0.3 MISSED most cuts. `cuts.sh` now uses scene>0.1. Always look at a 1 fps strip of the source
   range too. For split shots use `"hook_focus": "right"` (or "left" = the guest's side): with the hook up the whole
   clip, make3 then shows only the guest's half as one big face (no host panel).
+
+### Dec 15 (later) — more lessons
+- `split_cap_y` (render.py): with `hook_focus`, guest-only crops of split/two-shot frames now put captions at a fixed height under the chin (default = speaker cap y or 1330), never above the face.
+- Set `broll_snap: false` when EDL edges are already piece edges; snapping moved B-roll early and covered speech.
+- extend.py can pull in fillers or the next word ("so", "you are", "you know"). Always re-audition after it and revert bad extensions.
+- `gaps.py SRC A B` lists quiet runs (>=60 ms). If there's no gap between two words, take the edge from the aligned word start and confirm it by audition.
+- Video 2 (wide two-shot + close camera): start with chin_off +60 and check by eye on the close camera.

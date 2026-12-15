@@ -806,7 +806,10 @@ def main(spec_path):
                                                         for fx0, fy0, fx1, fy1 in _cap_faces)
                 if not _br_on and shot["mode"] != "split" and _lay_cap_y is not None:
                     _spk_cap_y = float(_lay_cap_y)               # Dec 10: remember the SPEAKER's caption height
-                if _br_full and _spk_cap_y is not None and spec.get("fixed_caps", True):
+                if hf and shot["mode"] == "split" and t < hook_end + 0.3 and not _br_full:   # Dec 15: guest-only crop of a split shot -> fixed height under the chin (it fell back to ABOVE the face)
+                    _cap_ci, _cap_target, _hit = ci, float(spec.get("split_cap_y", _spk_cap_y or 1330)), False
+                    s, rot = 1.0, 0.0
+                elif _br_full and _spk_cap_y is not None and spec.get("fixed_caps", True):
                     _cap_ci, _cap_target, _hit = ci, _spk_cap_y, False   # b-roll over a wide/host shot used THAT shot's layout -> caption jumped ~300px
                     s, rot = 1.0, 0.0
                 elif shot["mode"] != "split" and _lay_cap_y is not None and spec.get("fixed_caps", True) and not _br_full:
