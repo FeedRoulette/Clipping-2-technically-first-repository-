@@ -812,3 +812,6 @@ User feedback and what changed (all now defaults in `examples/dulude_c7/mk.py`):
 - Mixkit stock is 16:9 and centre-cropped to 9:16: check the CROP (`crop=ih*9/16:ih`), not the full frame. The shower
   head in 20718 was cropped out entirely.
 - An emoji pop must end before a B-roll starts (smoke v1: the rofl pop ran into the shower B-roll).
+- Delivered Dec 16 (ranked): teeth, kidnap, smoke, jungle, cats, ghost, masai, unique (re-cut). Dropped baboon: it
+  opened on a listener shot under the host's question and cut to the host mid-line; with both removed it ran under 15 s.
+- Whisper mishears pronouns ("he says" for "she says"). Read the caption words against the story before rendering.
