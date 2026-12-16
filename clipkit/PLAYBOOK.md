@@ -785,3 +785,23 @@ General lessons (apply everywhere):
 - A doubled caption word ("AND AND") at a join = a word at the very edge of the previous piece: delete it from the
   aligned json (audio is fine).
 - Batch delivered Dec 16: 1 prince, 2 head, 3 croc, 4 flinch, 5 moscow, 6 bees, 7 nuke, 8 unique (all tscheck PASS).
+
+## Dec 16 — Dulude round 2 ("a lot of those were pretty bad … hook, hook, hook")
+User feedback and what changed (all now defaults in `examples/dulude_c7/mk.py`):
+- **Bell louder**: `start_bing` "586" at `start_bing_vol` **0.9** (was 0.6). The mix limiter keeps it from clipping.
+- **Jittery frames — ROOT CAUSE**: the tribes upload repeats ~4 frames every second (dupes at frames 1, 5, 9, 13 of each
+  second), so every clip froze for one frame every ~0.15 s. `dedupe.py` (called by render.py after the cut, spec
+  `dedupe: true`, default on) finds repeated frames and replaces each with a DIS optical-flow in-between. It keeps the
+  frame count and leaves the audio alone, and skips camera cuts (neighbour diff > 14). It does nothing on clean sources.
+  ALWAYS run `c6/dupes.py CLIP` (frozen-frame detector) in QA: only the end card and natural stillness may show up.
+- **Captions vs face**: person higher (`head_gap` 15, was 60) so captions sit on the chest. If captions still touch
+  the face for more than 8 frames, `render_clear.py` re-renders the WHOLE clip (never per section) with
+  `cap_style: "ghost"`: no box, Montserrat weight 700 (thinner), thin black outline and soft shadow, white words with
+  the active word in a lightened accent. B-roll over the overlap is the other allowed fix.
+- **Better clips = story beats with a payoff**: shocking custom (teeth knocked out with a rock, smoke shower, kidnapped
+  bride), fear/danger (pitch-black jungle, lions you never hear), and absurd food (baboon hand). Weak: lectures and
+  opinions without a concrete image. Hook = the most shocking concrete image in 2 short lines.
+- **Disk**: the session disk allowance is small. Delete `build4_NAME` after each render passes, delete superseded
+  sources and scratch previews, and use dedupe crf 14. A full disk silently kills renders and transcriptions.
+- Mixkit 1080 downloads now return 403 for many IDs; `fetch_assets.py` falls back to 720 (fine for B-roll).
+  Preview a frame sheet first: some stock (e.g. 8461 smoke) is almost black.

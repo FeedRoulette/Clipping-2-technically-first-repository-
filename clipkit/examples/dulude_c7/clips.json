@@ -1,0 +1,515 @@
+{
+ "unique": {
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4",
+  "words": "/tmp/claude-0/v2/c5/w2/unique.aligned.json",
+  "accent": [
+   70,
+   150,
+   255
+  ],
+  "music": "587.mp3",
+  "hook": [
+   "SELF-ESTEEM",
+   "DOESN'T WORK"
+  ],
+  "keywords": [
+   "SELF-ESTEEM",
+   "SPECIAL",
+   "WORTH",
+   "DESERVE",
+   "UNIQUE",
+   "SURVIVING",
+   "COWS",
+   "HOUSES",
+   "BUILT",
+   "SELL"
+  ],
+  "broll": [
+   [
+    3412.6,
+    3415.2,
+    "9688.mp4",
+    0.5
+   ],
+   [
+    3417.18,
+    3418.62,
+    "20874.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    3389.81,
+    "smirk"
+   ],
+   [
+    3396.23,
+    "no"
+   ]
+  ]
+ },
+ "teeth": {
+  "words": "/tmp/claude-0/v2/c7/w/teeth.aligned.json",
+  "accent": [
+   255,
+   170,
+   40
+  ],
+  "music": "349.mp3",
+  "hook": [
+   "THE DENTIST IS",
+   "A GUY WITH A ROCK"
+  ],
+  "keywords": [
+   "TEETH",
+   "DENTIST",
+   "ROCK",
+   "KNOCK",
+   "SENSITIVE",
+   "BROKEN",
+   "HAPPY",
+   "REAL",
+   "WOMAN",
+   "PROUD"
+  ],
+  "broll": [
+   [
+    6735.6,
+    6737.45,
+    "6609.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    6812.24,
+    6815.2,
+    "40593.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    6768.2,
+    "scream"
+   ],
+   [
+    6783.4,
+    "joy"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "smoke": {
+  "words": "/tmp/claude-0/v2/c7/w/smoke.aligned.json",
+  "accent": [
+   255,
+   120,
+   60
+  ],
+  "music": "595.mp3",
+  "hook": [
+   "SHE SHOWERS",
+   "WITH SMOKE"
+  ],
+  "keywords": [
+   "SHOWER",
+   "SMOKE",
+   "LEGS",
+   "CLEAN",
+   "MAN",
+   "WATER",
+   "CRAZY",
+   "WEIRDO",
+   "DRINK",
+   "WASH"
+  ],
+  "broll": [
+   [
+    6434.4,
+    6435.5,
+    "51634.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    6475.33,
+    6477.6,
+    "20718.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    6443.7,
+    "flushed"
+   ],
+   [
+    6472.9,
+    "rofl"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "kidnap": {
+  "words": "/tmp/claude-0/v2/c7/w/kidnap.aligned.json",
+  "accent": [
+   255,
+   80,
+   110
+  ],
+  "music": "122.mp3",
+  "hook": [
+   "HE KIDNAPPED HER",
+   "SHE'S HAPPY ABOUT IT"
+  ],
+  "keywords": [
+   "KIDNAPPED",
+   "KIDNAPPING",
+   "REAL",
+   "CRIME",
+   "HAPPY",
+   "CUTE",
+   "CRYING",
+   "NORMAL",
+   "SENSE"
+  ],
+  "broll": [
+   [
+    6008.99,
+    6010.3,
+    "40593.mp4",
+    1.0,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    6011.03,
+    6012.85,
+    "43851.mp4",
+    0.5
+   ]
+  ],
+  "emoji": [
+   [
+    5996.2,
+    "scream"
+   ],
+   [
+    6016.6,
+    "exploding"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "ghost": {
+  "words": "/tmp/claude-0/v2/c7/w/ghost.aligned.json",
+  "accent": [
+   160,
+   120,
+   255
+  ],
+  "music": "122.mp3",
+  "hook": [
+   "BABIES THINK",
+   "I'M A GHOST"
+  ],
+  "keywords": [
+   "GHOST",
+   "CRY",
+   "BABIES",
+   "KIDS",
+   "WHITE",
+   "DEAD",
+   "WORLD",
+   "RUNNING",
+   "TRIBE",
+   "NEVER"
+  ],
+  "broll": [
+   [
+    4418.51,
+    4421.5,
+    "1986.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    4425.33,
+    4428.0,
+    "22729.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    4413.9,
+    "cry"
+   ],
+   [
+    4431.6,
+    "scream"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "baboon": {
+  "words": "/tmp/claude-0/v2/c7/w/baboon.aligned.json",
+  "accent": [
+   120,
+   220,
+   120
+  ],
+  "music": "595.mp3",
+  "hook": [
+   "THEY SERVED ME",
+   "A BABOON HAND"
+  ],
+  "keywords": [
+   "BABOON",
+   "HAND",
+   "HORRIBLE",
+   "GROSS",
+   "HAPPY",
+   "FINGERNAILS",
+   "FOOD",
+   "THUMB",
+   "MUSCLE",
+   "FINGERS"
+  ],
+  "broll": [
+   [
+    4269.68,
+    4272.2,
+    "11148.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    4278.6,
+    4282.0,
+    "22555.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    4265.0,
+    "scream"
+   ],
+   [
+    4292.2,
+    "rofl"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "jungle": {
+  "words": "/tmp/claude-0/v2/c7/w/baboon.aligned.json",
+  "accent": [
+   80,
+   200,
+   255
+  ],
+  "music": "122.mp3",
+  "hook": [
+   "LEFT ALONE IN A",
+   "PITCH-BLACK JUNGLE"
+  ],
+  "keywords": [
+   "NIGHT",
+   "LIGHT",
+   "HAND",
+   "BABOON",
+   "NOISY",
+   "STAY",
+   "JUNGLE",
+   "PITCH",
+   "BLACK",
+   "BABOONS",
+   "DARK",
+   "SHOT",
+   "UNBELIEVABLE"
+  ],
+  "broll": [
+   [
+    4332.33,
+    4334.3,
+    "11034.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    4342.34,
+    4344.6,
+    "22729.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    4355.28,
+    4357.6,
+    "11148.mp4",
+    3.0,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    4321.0,
+    "eyes"
+   ],
+   [
+    4337.3,
+    "shush"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "masai": {
+  "words": "/tmp/claude-0/v2/c7/w/masai.aligned.json",
+  "accent": [
+   255,
+   190,
+   60
+  ],
+  "music": "587.mp3",
+  "hook": [
+   "1000 DEGREES",
+   "SLEEPING WITH GOATS"
+  ],
+  "keywords": [
+   "THOUSAND",
+   "DEGREES",
+   "GOATS",
+   "HORRIBLE",
+   "INSECTS",
+   "MUD",
+   "SHIT",
+   "NIGHT",
+   "WEEK",
+   "DREAM"
+  ],
+  "broll": [
+   [
+    272.43,
+    275.5,
+    "34826.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    276.73,
+    282.15,
+    "9772.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    269.6,
+    "fire"
+   ],
+   [
+    295.4,
+    "sparkles"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "cats": {
+  "words": "/tmp/claude-0/v2/c7/w/cats.aligned.json",
+  "accent": [
+   255,
+   140,
+   0
+  ],
+  "music": "122.mp3",
+  "hook": [
+   "YOU NEVER HEAR",
+   "THE LIONS COMING"
+  ],
+  "keywords": [
+   "EAR",
+   "NOISE",
+   "CRACKS",
+   "PREDATOR",
+   "ELEPHANT",
+   "FAR",
+   "FINE",
+   "BUFFALO",
+   "CATS",
+   "LATE",
+   "FACE"
+  ],
+  "broll": [
+   [
+    1901.13,
+    1903.85,
+    "11018.mp4",
+    0.5
+   ],
+   [
+    1904.04,
+    1905.65,
+    "47148.mp4",
+    0.5
+   ],
+   [
+    1906.26,
+    1907.8,
+    "11035.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    1883.3,
+    "eyes"
+   ],
+   [
+    1910.6,
+    "scream"
+   ]
+  ],
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ }
+}
