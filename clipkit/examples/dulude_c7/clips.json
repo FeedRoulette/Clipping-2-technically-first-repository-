@@ -511,5 +511,124 @@
    ]
   ],
   "src": "/tmp/claude-0/v2/c6/tribes.mp4"
+ },
+ "mingi": {
+  "src": "/tmp/claude-0/v2/c6/tribes.mp4",
+  "words": "/tmp/claude-0/v2/c7/w/mingi.aligned.json",
+  "accent": [
+   230,
+   60,
+   60
+  ],
+  "music": "122.mp3",
+  "hook": [
+   "TOP TEETH FIRST?",
+   "THEY KILL THE BABY"
+  ],
+  "keywords": [
+   "TEETH",
+   "KILL",
+   "BABY",
+   "SAD",
+   "BELIEVE",
+   "BELIEF",
+   "RESISTANT",
+   "DEMON",
+   "PRIMITIVE",
+   "SENSE",
+   "TOP"
+  ],
+  "broll": [
+   [
+    5860.84,
+    5864.3,
+    "45547.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    5848.07,
+    "cry"
+   ],
+   [
+    5888.73,
+    "eyes"
+   ]
+  ]
+ },
+ "wife": {
+  "src": "/tmp/claude-0/v2/c6/love.mp4",
+  "words": "/tmp/claude-0/v2/c7/w/wife.aligned.json",
+  "accent": [
+   235,
+   64,
+   52
+  ],
+  "music": "587.mp3",
+  "hook": [
+   "I ASKED TRIBESMEN",
+   "DO YOU LOVE YOUR WIFE?"
+  ],
+  "keywords": [
+   "LOVE",
+   "WIFE",
+   "15",
+   "MINUTES",
+   "EASY",
+   "ANNOYING",
+   "HELL",
+   "KNOW",
+   "NORTH",
+   "AMERICA",
+   "OBSESSED",
+   "POSSIBLE",
+   "MONEY",
+   "SELL"
+  ],
+  "broll": [
+   [
+    1012.71,
+    1014.81,
+    "4764.mp4",
+    0.5,
+    {
+     "pad_out": 0.05
+    }
+   ],
+   [
+    1080.96,
+    1083.48,
+    "9357.mp4",
+    2.0,
+    {
+     "pad_out": 0.05
+    }
+   ]
+  ],
+  "emoji": [
+   [
+    1030.4,
+    "rofl"
+   ],
+   [
+    1060.8,
+    "heart"
+   ]
+  ],
+  "extra": {
+   "head_gap": 60,
+   "chin_off": -60,
+   "focus_cap": 0.62,
+   "fixes": [
+    [
+     1014.2,
+     "B*TCH"
+    ]
+   ]
+  }
  }
 }

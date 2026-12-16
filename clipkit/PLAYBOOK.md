@@ -725,6 +725,25 @@ General lessons (apply everywhere):
 - No B-roll in the first 3 s (asserted). B-roll starts must equal a piece start EXACTLY (349.86 vs 349.84 = 1-frame flash).
 - "Like," / "you know" glued to a piece start: trim to the next word's aligned start and re-audition.
 
+### Dec 16 (night) — Dulude "jump / in-between when changing frames" (teeth, ghost, unique)
+Three different 1-frame glitches at cuts, all from the renderer (the source edit was clean at every join):
+1. JUMP-ZOOM FLICKER: the 6% punch-in on same-camera jump cuts was keyed on the SHOT INDEX. In a piece's first
+   frames the index flickered between two shots of the same camera -> zoom on for ONE frame, then off.
+   Fix (render.py): decide the zoom once per piece, keyed on the CAMERA group; inside a piece only a lasting
+   (>= 0.25 s) camera switch resets it.
+2. LATE CROP SWITCH: analyze() shot boundaries can sit a frame after the real camera switch, so the first frame
+   of a wide got the close-up's crop (a slice of table). Fix: crops change on the frame that VISIBLY cuts
+   (64x36 thumb diff > 14 takes the shot just after it); a plan change with no visible cut holds the old framing
+   (max 0.2 s).
+3. STRAY SOURCE FRAMES (dedupe.py): a run of <= 2 frames with a hard cut on both sides is held over.
+QA for every render: `clipkit/cutframes.py CLIP.mp4 sheet.png` = every cut as 2 frames before / 3 after (exact
+frames via select, never -ss seeking: seeking showed a fake glitch frame). Adjacent cut pairs (265,266) = an
+in-between frame. `clipkit/glitch.py` = isolated stray frames.
+LOVE EPISODE: single-person cameras; check who is on screen per piece by eye (tile 2 frames per piece) - a red-
+jacket colour detector was wrong. Host on screen while Guillaume talks = cover with B-roll. Clips that are mostly
+the host talking (the "negging" exchange) are not Guillaume clips: dropped. make3 does not censor captions: use
+spec "fixes" [[s_ws, "B*TCH"]].
+
 ## STANDING RULES from the user (Dec 15) — apply to every campaign
 - LENGTH: 15-40 s by default (40 s is the hard ceiling, only go near it if the moment needs it). A brief's MINIMUM
   wins if it is higher (Raw Law says 20 s -> 20-40 s). A brief's maximum never stretches us past 40 s.

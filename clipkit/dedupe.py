@@ -41,9 +41,20 @@ def smooth(src, out):
     th = np.frombuffer(raw, np.uint8).reshape(-1, 90, 160).astype(np.int16)
     d = np.abs(np.diff(th, axis=0)).mean(axis=(1, 2))
     dup = set((np.where(d < DUP)[0] + 1).tolist())
-    if len(dup) < max(3, 0.03 * len(th)):        # clean source (e.g. the love episode): nothing to do
-        print(f"  dedupe: {len(dup)} repeated frames of {len(th)} -> source is clean, skipped", flush=True)
-        return src
+    # Dec 16 (user: "a jump, an in-between when changing frames"): the source edit flashes 1-2 frames of another
+    # camera at some switches (a frame of the wide table between two close-ups). No real shot is that short, so a
+    # run of <= 2 frames with a hard cut on BOTH sides is a stray: show the frame before it instead.
+    stray = set()
+    for i in range(1, len(th) - 1):
+        for w in (1, 2):
+            if i + w < len(th) and d[i - 1] > CUT and d[i + w - 1] > CUT and all(d[i + k] <= CUT for k in range(w - 1)):
+                stray.update(range(i, i + w))
+    dup -= stray
+    if len(dup) < max(3, 0.03 * len(th)):        # clean source (e.g. the love episode): only strays to fix
+        dup = set()
+        if not stray:
+            print(f"  dedupe: source is clean, no stray frames, skipped", flush=True)
+            return src
     # pass 2: rebuild, frame count unchanged
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(src), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], stdout=subprocess.PIPE)
@@ -56,6 +67,10 @@ def smooth(src, out):
         if len(buf) < n:
             break
         f = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
+        if i in stray and prev is not None:
+            for _ in range(pend + 1):                           # copies waiting before it + the stray itself: hold
+                enc.stdin.write(prev.tobytes())
+            kept += pend; pend = 0; i += 1; continue
         if i in dup and prev is not None:
             pend += 1                                    # a copy: wait for the next real frame
         else:
@@ -73,7 +88,7 @@ def smooth(src, out):
     for _ in range(pend):                                # copies at the very end: nothing after them
         enc.stdin.write(prev.tobytes())
     enc.stdin.close(); enc.wait(); dec.wait()
-    print(f"  dedupe: {fixed} repeated frames replaced by in-betweens, {kept} kept (camera cut), of {i}", flush=True)
+    print(f"  dedupe: {fixed} repeated frames replaced by in-betweens, {kept} kept (camera cut), {len(stray)} stray frames held, of {i}", flush=True)
     return out
 
 

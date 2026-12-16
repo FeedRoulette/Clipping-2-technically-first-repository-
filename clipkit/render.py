@@ -602,6 +602,8 @@ def main(spec_path):
     face_log = {"frames": 0, "face_frames": 0, "caption_on_face": [], "hook_on_face": [], "speaker_shot_no_face": []}
     _f0_pending = False
     _fzN = int(round(float(spec.get("freeze_open", 0.0)) * FPS))   # Dec 9: the source cuts to the speaker a beat AFTER his first word ->
+    _dbg_frames = set(spec.get("debug_frames", []))
+    _vth_prev, _vc_piece, _vc_si, _vc_shot, _vc_sw = None, None, None, None, None
     _fzq, _fz_still = [], None                                       # hold his first frame under that word (never open on the listener)
     while True:
         if _fzN and i == 0:
@@ -625,23 +627,51 @@ def main(spec_path):
             si2, shot2 = M.shot_at(plan, ts + 0.12)      # use the camera that actually fills this piece (no 2-frame wrong framing)
             if si2 != si:
                 si, shot = si2, shot2
+        # Dec 16 (user: "a jump, an in-between when changing frames"): shot boundaries from analyze() can be a frame
+        # off the real camera switch, so the first frame of a wide got the close-up's crop (a slice of table). Crops
+        # now change only on a frame that VISIBLY cuts: a hard cut takes the shot just after it; a plan change with
+        # no visible cut keeps the old framing (max 0.2 s) until the picture really changes.
+        _th = cv2.cvtColor(cv2.resize(fr, (64, 36), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY).astype(np.int16)
+        _vcut = _vth_prev is not None and float(np.abs(_th - _vth_prev).mean()) > 14.0
+        _vth_prev = _th
+        if piece != _vc_piece:
+            _vc_piece, _vc_si, _vc_shot, _vc_sw = piece, si, shot, None   # piece start: handled by the rule above
+        elif _vcut:
+            _sn, _shn = M.shot_at(plan, ts + 0.1)
+            if _sn != _vc_si:
+                si, shot = _sn, _shn                                     # plan switched late: take the new shot now
+            _vc_si, _vc_shot, _vc_sw = si, shot, None
+        elif si != _vc_si:
+            if _vc_sw is None:
+                _vc_sw = t
+            if t - _vc_sw < 0.2:
+                si, shot = _vc_si, _vc_shot                              # plan switched early: hold the old framing
+            else:
+                _vc_si, _vc_shot, _vc_sw = si, shot, None
+        else:
+            _vc_sw = None
         if shot.get("mode") == "split" and spec.get("split_top") in ("left", "right"):   # the SPEAKER goes in the big top panel
             _a, _b = sorted([(shot["x1"], shot["y1"]), (shot["x2"], shot["y2"])])
             if spec["split_top"] == "right":
                 _a, _b = _b, _a
             shot = dict(shot, x1=_a[0], y1=_a[1], x2=_b[0], y2=_b[1])
-        if (si, piece) != prev_key:
-            if prev_key is not None and prev_key[0] == si and t - key_start < 0.25:
-                pass                                     # 2nd change within 0.25 s: never toggle the zoom twice (stutter)
-            elif prev_key is not None and prev_key[0] == si:
+        if i in _dbg_frames:
+            print(f"  DBG frame {i} t={t:.3f} ts={ts:.3f} piece={piece} si={si} cam={shot.get('cam')} mode={shot.get('mode')} prev_key={prev_key} base_z={base_z}", flush=True)
+        # Dec 16 (user: "a jump, an in-between when changing frames"): the jump-cut punch-in was keyed on the SHOT INDEX,
+        # which can flicker between two shots of the same camera in a piece's first frames -> the 6% zoom came on for
+        # ONE frame and went off again. Now: the zoom is decided once per piece, by CAMERA; inside a piece it only
+        # resets on a real camera switch that lasts (>= 0.25 s after the piece started).
+        _cam = shot.get("cam") if (shot.get("mode") == "single" and shot.get("cam") is not None) else ("s", si)
+        if prev_key is None or piece != prev_key[1]:
+            if prev_key is not None and prev_key[0] == _cam:
                 jumps += 1
-                if False and spec.get("jump_zoom"):                  # alternate punch-in on same-camera cuts: hides the head jump
-                    base_z = float(spec["jump_zoom"]) if jumps % 2 else 1.0
-                else:
-                    base_z = 1.0 if spec.get("edit") == "v3" else (1.06 if jumps % 2 else 1.0)
+                base_z = 1.0 if spec.get("edit") == "v3" else (1.06 if jumps % 2 else 1.0)
             else:
                 base_z, jumps = 1.0, 0
-            key_start, prev_key = t, (si, piece)
+            key_start = t
+        elif _cam != prev_key[0] and t - key_start >= 0.25:
+            base_z, jumps, key_start = 1.0, 0, t
+        prev_key = (_cam, piece)
         # punch-in on impacts
         pz, shake = 0.0, (0, 0)
         for pt, _ in punches:
