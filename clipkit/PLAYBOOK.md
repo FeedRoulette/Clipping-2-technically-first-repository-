@@ -805,3 +805,10 @@ User feedback and what changed (all now defaults in `examples/dulude_c7/mk.py`):
   sources and scratch previews, and use dedupe crf 14. A full disk silently kills renders and transcriptions.
 - Mixkit 1080 downloads now return 403 for many IDs; `fetch_assets.py` falls back to 720 (fine for B-roll).
   Preview a frame sheet first: some stock (e.g. 8461 smoke) is almost black.
+- **Word edges (Dec 16)**: run `wordedge.py WORDS EDL` before every render. It found 40+ edges sitting inside words
+  across 8 new clips ("fine", "kidnapped", "degrees", "horrible" were clipped in the first drafts). Then audition the
+  whole EDL and remove stutters with `audition.py` times on a short range (`[[a,b]]`). The aligner hides stutters.
+- Don't open on a listener/profile shot while the HOST speaks (ghost v1). Open on the guest's biggest line.
+- Mixkit stock is 16:9 and centre-cropped to 9:16: check the CROP (`crop=ih*9/16:ih`), not the full frame. The shower
+  head in 20718 was cropped out entirely.
+- An emoji pop must end before a B-roll starts (smoke v1: the rofl pop ran into the shower B-roll).
