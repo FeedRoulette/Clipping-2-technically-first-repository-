@@ -777,3 +777,11 @@ General lessons (apply everywhere):
 - Host interjection ("sure, yeah") can hide under a join: audition each candidate start, pick the one where it's gone.
 - New B-roll ids (Mixkit): 11138 croc lurking, 22160 croc open mouth, 32704 croc head, 4777 bees on hive,
   8597 bees entering hive, 11373 white goat, 34826 goat, 49334 river, 45547 african drum (dark).
+- B-roll edge rule, checked by script before rendering: every b-roll `from`/`to` within 0.15 s of a piece edge must sit
+  EXACTLY on it; a b-roll ending on a piece end gets `pad_out: 0.05` (else 1 frame of the old piece shows); two b-rolls
+  back to back share the same time (no 0.06 s gap = 1-frame face sliver). Found in prince, croc, bees, flinch.
+- A camera cut 0.1-0.3 s into a piece = 5-frame camera flicker (moscow 650.0, cut at 650.20): start the piece after the
+  cut, even if a filler word ("Like,") goes with it.
+- A doubled caption word ("AND AND") at a join = a word at the very edge of the previous piece: delete it from the
+  aligned json (audio is fine).
+- Batch delivered Dec 16: 1 prince, 2 head, 3 croc, 4 flinch, 5 moscow, 6 bees, 7 nuke, 8 unique (all tscheck PASS).
