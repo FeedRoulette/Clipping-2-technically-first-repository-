@@ -856,3 +856,15 @@ User feedback and what changed (all now defaults in `examples/dulude_c7/mk.py`):
 - Delivered Dec 16 (ranked): teeth, kidnap, smoke, jungle, cats, ghost, masai, unique (re-cut). Dropped baboon: it
   opened on a listener shot under the host's question and cut to the host mid-line; with both removed it ran under 15 s.
 - Whisper mishears pronouns ("he says" for "she says"). Read the caption words against the story before rendering.
+
+### Dec 16 (late): the "in-between frame" at joins — ROOT CAUSE (user: "a jump, an in-between when changing frames")
+Three separate 1-frame bugs, all at edit-piece joins. Found with a `debug_frames` render (per-frame piece/shot/crop print):
+1. **Float tie at the boundary.** `t = i/FPS` landed exactly on the piece offset (10.600 vs 10.6000001) -> `Map.src` returned
+   the OLD piece -> the first frame of the new piece was framed with the old piece's crop. Fix: map with `t + 0.25/FPS`.
+2. **Dedupe interpolated ACROSS a join.** The source repeats frames; a repeat right before a join on the same wide shot
+   (diff < CUT) got an optical-flow blend toward the next piece = a morph frame. Fix: `dedupe.smooth(..., joins=...)` —
+   a join is always a cut, repeats before it are held, never blended.
+3. **B-roll edge 1 frame off a join** (broll_snap off) -> 1 frame of the speaker before the b-roll. Fix: edges within 3 frames
+   of a join go ON the join, and b-roll windows sit on the frame grid (no float ties).
+Also: `cut()` now forces exactly round(d*FPS) frames per piece.
+QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. Pairs elsewhere = check by eye (hand motion, stock).

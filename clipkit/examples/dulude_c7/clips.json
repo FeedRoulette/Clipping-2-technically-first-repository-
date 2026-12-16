@@ -620,15 +620,16 @@
    ]
   ],
   "extra": {
-   "head_gap": 60,
-   "chin_off": -60,
+   "head_gap": 40,
+   "chin_off": 40,
    "focus_cap": 0.62,
    "fixes": [
     [
      1014.2,
      "B*TCH"
     ]
-   ]
+   ],
+   "fit": 0.66
   }
  }
 }

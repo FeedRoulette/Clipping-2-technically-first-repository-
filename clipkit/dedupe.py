@@ -30,7 +30,8 @@ def _between(a, b, k, dis):
     return cv2.addWeighted(wa, 1 - k, wb, k, 0)
 
 
-def smooth(src, out):
+def smooth(src, out, joins=()):
+    joins = set(int(j) for j in joins)              # Dec 16: first frame of each edit piece - NEVER interpolate across one
     st = json.loads(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",
                                     "stream=width,height,r_frame_rate", "-of", "json", str(src)],
                                    capture_output=True, text=True).stdout)["streams"][0]
@@ -50,6 +51,7 @@ def smooth(src, out):
             if i + w < len(th) and d[i - 1] > CUT and d[i + w - 1] > CUT and all(d[i + k] <= CUT for k in range(w - 1)):
                 stray.update(range(i, i + w))
     dup -= stray
+    dup -= joins
     if len(dup) < max(3, 0.03 * len(th)):        # clean source (e.g. the love episode): only strays to fix
         dup = set()
         if not stray:
@@ -75,7 +77,7 @@ def smooth(src, out):
             pend += 1                                    # a copy: wait for the next real frame
         else:
             if pend:
-                big = np.abs(_thumb(prev) - _thumb(f)).mean() > CUT
+                big = i in joins or np.abs(_thumb(prev) - _thumb(f)).mean() > CUT   # piece join = a cut even on the same wide shot
                 for j in range(1, pend + 1):
                     if big:
                         enc.stdin.write(prev.tobytes()); kept += 1

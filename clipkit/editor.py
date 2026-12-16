@@ -128,7 +128,10 @@ def cut(edl, out):
         d = e - s
         pre = min(1.0, s)
         inputs += ["-ss", f"{s - pre:.3f}", "-t", f"{d + pre + 0.5:.3f}", "-i", SRC]
-        parts.append(f"[{i}:v]trim=start={pre:.3f}:end={pre + d:.3f},setpts=PTS-STARTPTS,fps={FPS}[v{i}]")
+        # Dec 16: EXACTLY round(d*FPS) frames per piece, starting on the frame nearest s (no frame drift at joins).
+        nfr = max(1, int(round(d * FPS)))
+        parts.append(f"[{i}:v]trim=start={max(0.0, pre - 0.5 / FPS):.4f}:end={pre + d + 0.5:.3f},setpts=PTS-STARTPTS,fps={FPS},"
+                     f"trim=end_frame={nfr},setpts=PTS-STARTPTS[v{i}]")
         parts.append(f"[{i}:a]atrim=start={pre:.3f}:end={pre + d:.3f},asetpts=PTS-STARTPTS,"
                      f"afade=t=in:d=0.015,afade=t=out:st={d - 0.02:.3f}:d=0.02[a{i}]")
         lab += f"[v{i}][a{i}]"

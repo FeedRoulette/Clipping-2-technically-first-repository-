@@ -438,7 +438,10 @@ def main(spec_path):
     cutv = cutp                                          # Dec 16: sources that repeat frames (tribes: ~4/s) = constant stutter.
     if spec.get("dedupe", True):                         # Replace each repeated frame with an optical-flow in-between (same count/timing).
         import dedupe
-        cutv = dedupe.smooth(cutp, wd / "cut_dd.mp4")
+        _jn, _acc = [], 0
+        for a_, b_ in edl:
+            _jn.append(_acc); _acc += max(1, int(round((b_ - a_) * FPS)))
+        cutv = dedupe.smooth(cutp, wd / "cut_dd.mp4", joins=_jn[1:])
 
     ow = []
     for w in words:
@@ -487,9 +490,14 @@ def main(spec_path):
             _c0 = [c for c in _cuts if t0 - 0.8 <= c <= t0 + 0.3 and c < t1 - 1.0 and c >= spec.get("broll_min_t", 3.4)]
             if _c0:
                 _n = min(_c0, key=lambda c: abs(c - t0)); print(f"  b-roll entry snapped {t0:.2f} -> cut {_n:.2f}", flush=True); t0 = _n - 1.0 / FPS   # overlap 1 frame: no 1-frame sliver of the new piece
+        else:                                            # Dec 16 (user: "an in-between when changing frames"): even with snapping off,
+            for c in mp.off[1:]:                          # a b-roll edge 1-3 frames off a piece join = a 1-3 frame sliver. Put it ON the join.
+                if abs(t0 - c) <= 3.2 / FPS: t0 = c
+                if abs(t1 - c) <= 3.2 / FPS: t1 = c
         if t0 < spec.get("broll_min_t", spec.get("hook_seconds", 3.6) + 0.4):   # never cover the opening (override per spec when a listener cutaway must be covered)
             print(f"  WARNING b-roll SKIPPED (starts at {t0:.2f}s < broll_min_t): {b['file']} -- set broll_min_t if it covers a cutaway", flush=True)
             continue
+        t0, t1 = (round(t0 * FPS) - 0.25) / FPS, (round(t1 * FPS) - 0.25) / FPS   # on the frame grid: b0 <= i/FPS < b1 has no float ties
         cap = cv2.VideoCapture(b["file"])
         cap.set(cv2.CAP_PROP_POS_MSEC, b.get("offset", 1.0) * 1000)
         sfps = cap.get(cv2.CAP_PROP_FPS) or 30
@@ -582,7 +590,7 @@ def main(spec_path):
     if spec.get("edit") == "v3":
         keys_seq = []
         for fi in range(int(mp.total * FPS) + 1):
-            ts_, pc_ = mp.src(fi / FPS)
+            ts_, pc_ = mp.src((fi + 0.25) / FPS)
             keys_seq.append((M.shot_at(plan, ts_)[0], pc_))
         run_start = 0
         for fi in range(1, len(keys_seq) + 1):
@@ -619,7 +627,9 @@ def main(spec_path):
             break
         t = i / FPS
         fr = np.frombuffer(buf, np.uint8).reshape(H, W, 3)
-        ts, piece = mp.src(max(t, _fzN / FPS) if i < _fzN else t)
+        _tq = (max(t, _fzN / FPS) if i < _fzN else t) + 0.25 / FPS   # Dec 16: t ON a piece boundary (10.600) fell in the OLD piece by float error
+        ts, piece = mp.src(_tq)                                         # -> first frame of every piece got the previous piece's crop
+        # (ts keeps the +10 ms: never lands before the piece start)
         si, shot = M.shot_at(plan, ts)
         if piece != _cur_piece:                          # new piece of the edit: note when it started
             _cur_piece, _piece_t = piece, t
