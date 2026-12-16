@@ -95,18 +95,14 @@
  "out": "out_v3/l_dad.mp4",
  "music": "/tmp/claude-0/v2/music/587.mp3",
  "music_lufs": -31,
- "retx": true,
+ "retx": false,
  "force_x": [
   [
    0.0,
    -1
   ],
   [
-   0.71,
-   -1
-  ],
-  [
-   16.94,
+   16.49,
    -1
   ],
   [
@@ -119,10 +115,6 @@
   ],
   [
    24.66,
-   -1
-  ],
-  [
-   25.9,
    -1
   ]
  ],
@@ -160,7 +152,7 @@
    1.0
   ],
   [
-   1624.95,
+   1624.93,
    1626.14,
    "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/45702.mp4",
    1.0

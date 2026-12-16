@@ -717,6 +717,13 @@ General lessons (apply everywhere):
   (dad clip: 3.4 s) needs an extra line taken from a wide ("and I've been there a year, getting ready to get a big bonus").
 - The show's own lower-thirds on some shots ("THE FIRST OFFICE...") are fine when they match what's said.
 - Captions censor swears (SWEAR map); the audio is left as said.
+- brief3 HOLD RULE: a source camera cut within 0.5 s of a piece edge is moved to the edge (frames cloned), so a
+  force_x key must be the HELD shot start, not the raw cut. rl_wides.py models this. brief3 now also adds the exact
+  source cuts (shots.txt) that sit >= 0.5 s inside a piece (the scene detector can miss them).
+- The show burns its own lower-thirds into some close-ups; a square crop slices them in half ("g his / rm").
+  Check a 1 fps sheet; cover with B-roll or show that shot whole (force_x -1) so the graphic reads complete.
+- No B-roll in the first 3 s (asserted). B-roll starts must equal a piece start EXACTLY (349.86 vs 349.84 = 1-frame flash).
+- "Like," / "you know" glued to a piece start: trim to the next word's aligned start and re-audition.
 
 ## STANDING RULES from the user (Dec 15) — apply to every campaign
 - LENGTH: 15-40 s by default (40 s is the hard ceiling, only go near it if the moment needs it). A brief's MINIMUM

@@ -195,7 +195,13 @@ _pb, _c0 = [], 0.0
 for dq in DQ: _c0 += dq; _pb.append(_c0 / SP)          # piece boundaries (out s): always a hard cut
 _det = [float(x) for x in re.findall(r"pts_time:([0-9.]+)", sc)]
 _det = [x for x in _det if min(abs(x - y) for y in _pb) > 0.25]   # detector lags a few frames at joins -> snap to the join
-cuts = sorted(set([0.0] + [round(x, 3) for x in _pb[:-1] + _det] + [dur]))
+# Dec 16: the scene detector misses some wide<->close cuts mid-piece (l_dad: a close-up shown letterboxed, a wide
+# cropped). The source shot list (SH) is exact, so add every source cut that falls inside a piece, mapped to output s.
+_sc, _c1 = [], 0.0
+for (a, b), dq in zip(EDL, DQ):
+    _sc += [(_c1 + x - a) / SP for x in SH if a + 0.5 <= x <= b - 0.5]; _c1 += dq   # nearer an edge the hold moves the cut there
+_det = [x for x in _det if min([abs(x - y) for y in _sc] or [9]) > 0.25]
+cuts = sorted(set([0.0] + [round(x, 3) for x in _pb[:-1] + _det + _sc] + [dur]))
 GW, GH = 960, int(960 * SHh / SW)
 det = cv2.FaceDetectorYN.create(f"{CODE}/yunet.onnx", "", (GW, GH), 0.88, 0.3, 50)
 k_ = SW / GW                                   # detector px -> source px
