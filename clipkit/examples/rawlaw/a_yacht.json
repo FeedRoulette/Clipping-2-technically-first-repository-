@@ -70,7 +70,7 @@
   "SELL",
   "BUY"
  ],
- "out": "out/a_yacht.mp4",
+ "out": "out_v3/a_yacht.mp4",
  "phrase_fixes": [
   [
    "you bought",
@@ -82,19 +82,19 @@
   [
    2784.4,
    2786.53,
-   "clipkit/assets/stock/18249.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/18249.mp4",
    1.0
   ],
   [
    2805.61,
    2808.93,
-   "clipkit/assets/stock/4446.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/4446.mp4",
    1.0
   ],
   [
    2818.62,
    2822.71,
-   "clipkit/assets/stock/5369.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/5369.mp4",
    2.0
   ]
  ],
@@ -103,12 +103,13 @@
   14.6
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
+ "music_lufs": -31,
  "force_x": [
   [
    0.0,
    -1
   ]
  ],
- "retx": true
+ "retx": false,
+ "cap_size": 78
 }

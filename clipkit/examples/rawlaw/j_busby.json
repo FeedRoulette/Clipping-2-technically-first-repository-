@@ -1,0 +1,108 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   868.66,
+   870.18
+  ],
+  [
+   823.8,
+   831.74
+  ],
+  [
+   833.95,
+   835.91
+  ],
+  [
+   836.55,
+   840.53
+  ],
+  [
+   841.55,
+   846.05
+  ],
+  [
+   847.89,
+   849.75
+  ],
+  [
+   852.59,
+   860.72
+  ],
+  [
+   862.14,
+   863.1
+  ],
+  [
+   864.14,
+   866.98
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/j_busby.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   1.38,
+   -1
+  ],
+  [
+   22.03,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "WHAT DEFENDANTS THINK WHEN",
+  "THIS LAWYER SUES THEM"
+ ],
+ "hook_kw": [
+  "DEFENDANTS",
+  "SUES"
+ ],
+ "keywords": [
+  "PAY",
+  "LAWYER",
+  "BUZBEE",
+  "TEXAS",
+  "HOUSTON",
+  "PROBLEM",
+  "HOME",
+  "TURF",
+  "ONE",
+  "TWO",
+  "THREE"
+ ],
+ "vocab": "Tony Buzbee, Texas, Houston, home turf, opponent, aggrieved.",
+ "phrase_fixes": [
+  [
+   "Busby",
+   "Buzbee"
+  ],
+  [
+   "Buzby",
+   "Buzbee"
+  ]
+ ],
+ "broll_files": [
+  [
+   834.0,
+   835.9,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/47687.mp4",
+   2.0
+  ],
+  [
+   843.9,
+   846.05,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/4330.mp4",
+   1.0
+  ]
+ ],
+ "name_tag": [
+  3.3,
+  5.8
+ ]
+}

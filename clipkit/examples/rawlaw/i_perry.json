@@ -1,0 +1,104 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   606.88,
+   609.48
+  ],
+  [
+   610.28,
+   615.96
+  ],
+  [
+   616.62,
+   620.11
+  ],
+  [
+   630.37,
+   631.95
+  ],
+  [
+   635.21,
+   639.89
+  ],
+  [
+   641.01,
+   644.19
+  ],
+  [
+   644.96,
+   646.97
+  ],
+  [
+   648.49,
+   649.52
+  ],
+  [
+   651.96,
+   656.24
+  ],
+  [
+   657.06,
+   659.7
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/i_perry.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   8.96,
+   -1
+  ],
+  [
+   22.05,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "RICK PERRY FACED 99 YEARS",
+  "AND HIRED THIS LAWYER"
+ ],
+ "hook_kw": [
+  "99",
+  "YEARS"
+ ],
+ "keywords": [
+  "INDICTED",
+  "99",
+  "PRISON",
+  "1.3",
+  "MILLION",
+  "ME",
+  "JURORS",
+  "RAGS",
+  "RICHES",
+  "UNDERDOG",
+  "HIRED",
+  "GUN"
+ ],
+ "vocab": "Rick Perry, governor of Texas, indicted, 99 years, 1.3 million lawyers, jurors, rags to riches, underdog, hired gun.",
+ "phrase_fixes": [],
+ "broll_files": [
+  [
+   610.4,
+   613.3,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/46820.mp4",
+   2.0
+  ],
+  [
+   637.3,
+   639.85,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/9357.mp4",
+   2.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.2
+ ]
+}

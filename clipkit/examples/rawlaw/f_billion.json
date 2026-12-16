@@ -81,20 +81,20 @@
   "GOAL",
   "ENJOY"
  ],
- "out": "out/f_billion.mp4",
+ "out": "out_v3/f_billion.mp4",
  "phrase_fixes": [],
  "vocab": "Tony Buzbee, billionaire, John Morgan.",
  "broll_files": [
   [
    3079.62,
    3083.7,
-   "clipkit/assets/stock/18249.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/18249.mp4",
    1.0
   ],
   [
    3096.5,
    3098.5,
-   "clipkit/assets/stock/20425.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/20425.mp4",
    5.0
   ]
  ],
@@ -103,6 +103,7 @@
   16.3
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
- "retx": true
+ "music_lufs": -31,
+ "retx": false,
+ "cap_size": 78
 }

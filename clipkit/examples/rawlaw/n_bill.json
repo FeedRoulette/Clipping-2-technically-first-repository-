@@ -1,0 +1,127 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   292.78,
+   295.54
+  ],
+  [
+   295.95,
+   297.38
+  ],
+  [
+   298.28,
+   299.74
+  ],
+  [
+   304.21,
+   309.98
+  ],
+  [
+   311.54,
+   316.2
+  ],
+  [
+   316.86,
+   321.8
+  ],
+  [
+   328.49,
+   330.6
+  ],
+  [
+   332.47,
+   333.86
+  ],
+  [
+   340.72,
+   342.04
+  ],
+  [
+   343.6,
+   346.7
+  ],
+  [
+   349.84,
+   352.18
+  ],
+  [
+   353.08,
+   354.16
+  ],
+  [
+   371.23,
+   372.31
+  ],
+  [
+   373.71,
+   374.45
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/n_bill.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   10.38,
+   -1
+  ],
+  [
+   24.55,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "ONE BIG VERDICT IS WORTH",
+  "10 BILLBOARDS"
+ ],
+ "hook_kw": [
+  "VERDICT",
+  "BILLBOARDS"
+ ],
+ "keywords": [
+  "VERDICT",
+  "NEWSPAPER",
+  "BILLBOARDS",
+  "FREEWAYS",
+  "$10",
+  "$15",
+  "MILLION",
+  "MEDIA",
+  "TEXAS",
+  "NAME",
+  "JIM",
+  "ADLER",
+  "20",
+  "WORKED"
+ ],
+ "vocab": "verdict, newspaper, ten billboards, busiest freeways, crow about, media coverage, name ID, Texas, Jim Adler, 10 to 20 million.",
+ "phrase_fixes": [
+  [
+   "Jim Addler",
+   "Jim Adler"
+  ]
+ ],
+ "broll_files": [
+  [
+   295.97,
+   297.38,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/41540.mp4",
+   2.0
+  ],
+  [
+   349.86,
+   352.18,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/9357.mp4",
+   12.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.4
+ ]
+}

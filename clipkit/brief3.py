@@ -138,7 +138,7 @@ KW = {re.sub(r"[^A-Z0-9$]", "", k.upper()) for k in spec.get("keywords", [])}
 _cc = {}
 def render_caption(ci, toks, active):
     if (ci, active) in _cc: return _cc[(ci, active)]
-    base = spec.get("cap_size", 100)
+    base = spec.get("cap_size", 78)   # Raw Law admins (Dec 16): smaller captions (was 100)
     f0 = font(CAP_FONT, base); total = sum(f0.getlength(t) for t in toks) + f0.getlength(" ") * (len(toks) - 1)
     size = int(base * min(1.0, 880 / max(total, 1))); f = font(CAP_FONT, size)
     space = f.getlength(" "); widths = [f.getlength(t) for t in toks]; padx = int(size * 0.16)
@@ -367,7 +367,7 @@ mus = spec.get("music")
 if mus:
     ain += ["-stream_loop", "-1", "-i", mus]
     fl.append(f"[{k}:a]atrim=0:{TOT:.3f},asetpts=N/SR/TB,aformat=sample_rates=48000:channel_layouts=stereo,"
-              f"loudnorm=I={spec.get('music_lufs', -27)}:TP=-6,volume='if(gt(t,{dur:.3f}),1.585,1)':eval=frame,"
+              f"loudnorm=I={spec.get('music_lufs', -31)}:TP=-6,volume='if(gt(t,{dur:.3f}),1.585,1)':eval=frame,"
               f"afade=t=in:d=0.05,afade=t=out:st={TOT-0.3:.3f}:d=0.3[m]"); mix += "[m]"; k += 1
 sfx = [(0.0, spec.get("start_bing", "586"), spec.get("start_bing_vol", 0.6))] if spec.get("start_bing", "586") else []
 for b0, b1, *_ in BR: sfx += [(b0 - 0.004, "click", 0.55), (b1 - 0.25, "swoosh", 0.40)]

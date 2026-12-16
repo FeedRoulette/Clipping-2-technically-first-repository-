@@ -68,7 +68,7 @@
   "AHEAD",
   "WORKING"
  ],
- "out": "out/h_work.mp4",
+ "out": "out_v3/h_work.mp4",
  "phrase_fixes": [
   [
    "530",
@@ -92,19 +92,19 @@
   [
    933.0,
    935.8,
-   "clipkit/assets/stock/4043.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/4043.mp4",
    1.0
   ],
   [
    937.5,
    939.8,
-   "clipkit/assets/stock/39854.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/39854.mp4",
    1.0
   ],
   [
    976.9,
    978.66,
-   "clipkit/assets/stock/48503.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/48503.mp4",
    6.0
   ]
  ],
@@ -113,6 +113,7 @@
   5.6
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
- "retx": true
+ "music_lufs": -31,
+ "retx": false,
+ "cap_size": 78
 }

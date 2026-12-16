@@ -1,0 +1,182 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   1472.91,
+   1474.62
+  ],
+  [
+   1475.74,
+   1476.69
+  ],
+  [
+   1490.3,
+   1493.0
+  ],
+  [
+   1493.92,
+   1494.78
+  ],
+  [
+   1495.58,
+   1495.92
+  ],
+  [
+   1497.3,
+   1498.66
+  ],
+  [
+   1499.58,
+   1501.8
+  ],
+  [
+   1760.37,
+   1761.78
+  ],
+  [
+   1762.95,
+   1764.45
+  ],
+  [
+   1768.0,
+   1770.68
+  ],
+  [
+   1771.3,
+   1772.86
+  ],
+  [
+   1773.72,
+   1774.4
+  ],
+  [
+   1775.06,
+   1776.92
+  ],
+  [
+   1777.58,
+   1779.5
+  ],
+  [
+   1783.12,
+   1784.24
+  ],
+  [
+   1784.7,
+   1786.04
+  ],
+  [
+   1787.36,
+   1787.7
+  ],
+  [
+   1788.74,
+   1790.68
+  ],
+  [
+   1792.1,
+   1794.22
+  ],
+  [
+   1797.14,
+   1798.1
+  ],
+  [
+   1798.5,
+   1799.62
+  ],
+  [
+   1800.43,
+   1801.5
+  ],
+  [
+   1802.07,
+   1803.04
+  ],
+  [
+   1803.71,
+   1806.82
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/k_quit.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   0.0,
+   -1
+  ],
+  [
+   1.55,
+   -1
+  ],
+  [
+   7.27,
+   -1
+  ],
+  [
+   20.79,
+   -1
+  ],
+  [
+   22.01,
+   -1
+  ],
+  [
+   22.32,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "HE QUIT THE BEST FIRM",
+  "FOR A STRIP CENTER"
+ ],
+ "hook_kw": [
+  "QUIT",
+  "STRIP"
+ ],
+ "keywords": [
+  "HARVARD",
+  "YALE",
+  "PRESTIGIOUS",
+  "STRIP",
+  "CENTER",
+  "TWO",
+  "EMPLOYEES",
+  "BEST",
+  "OWN",
+  "IDIOT",
+  "DENTIST",
+  "CHIROPRACTOR",
+  "TEETH"
+ ],
+ "vocab": "Harvard, Yale, prestigious, strip center, suburbs, managing partner, dentist, chiropractor, teeth cleaned.",
+ "phrase_fixes": [
+  [
+   "cower proctor",
+   "chiropractor"
+  ]
+ ],
+ "broll_files": [
+  [
+   1490.35,
+   1493.0,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/4330.mp4",
+   4.0
+  ],
+  [
+   1805.0,
+   1806.82,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/12297.mp4",
+   1.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.8
+ ]
+}

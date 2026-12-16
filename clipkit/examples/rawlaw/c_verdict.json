@@ -62,7 +62,7 @@
   "INTANGIBLE",
   "REPLACE"
  ],
- "out": "out/c_verdict.mp4",
+ "out": "out_v3/c_verdict.mp4",
  "phrase_fixes": [
   [
    "$10 million and $15 million",
@@ -86,13 +86,13 @@
   [
    742.66,
    745.6,
-   "clipkit/assets/stock/47686.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/47686.mp4",
    2.0
   ],
   [
    747.8,
    750.42,
-   "clipkit/assets/stock/18249.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/18249.mp4",
    3.0
   ]
  ],
@@ -101,7 +101,7 @@
   2.3
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
+ "music_lufs": -31,
  "retx": false,
  "force_x": [
   [
@@ -112,5 +112,6 @@
    6.79,
    -1
   ]
- ]
+ ],
+ "cap_size": 78
 }

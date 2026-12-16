@@ -79,7 +79,7 @@
   "REUTERS",
   "EXHUMED"
  ],
- "out": "out/b_leg.mp4",
+ "out": "out_v3/b_leg.mp4",
  "phrase_fixes": [
   [
    "Rewarders",
@@ -95,13 +95,13 @@
   [
    454.81,
    459.0,
-   "clipkit/assets/stock/46748.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/46748.mp4",
    1.0
   ],
   [
    482.59,
    485.0,
-   "clipkit/assets/stock/42130.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/42130.mp4",
    3.5
   ]
  ],
@@ -110,12 +110,13 @@
   3.2
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
+ "music_lufs": -31,
  "retx": false,
  "force_x": [
   [
    24.5,
    -1
   ]
- ]
+ ],
+ "cap_size": 78
 }

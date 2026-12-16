@@ -67,7 +67,7 @@
   "FISHING",
   "GUIDE"
  ],
- "out": "out/e_burn.mp4",
+ "out": "out_v3/e_burn.mp4",
  "phrase_fixes": [
   [
    "been wrong",
@@ -83,19 +83,19 @@
   [
    1027.12,
    1029.93,
-   "clipkit/assets/stock/46365.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/46365.mp4",
    1.0
   ],
   [
    1060.3,
    1064.5,
-   "clipkit/assets/stock/28351.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/28351.mp4",
    2.0
   ],
   [
    1082.04,
    1083.98,
-   "clipkit/assets/stock/49187.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/49187.mp4",
    1.0
   ]
  ],
@@ -103,8 +103,8 @@
   0.3,
   2.8
  ],
- "music": "clipkit/assets/music/22.mp3",
- "music_lufs": -26,
+ "music": "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/music/22.mp3",
+ "music_lufs": -31,
  "retx": false,
  "force_x": [
   [
@@ -119,5 +119,6 @@
    30.56,
    -1
   ]
- ]
+ ],
+ "cap_size": 78
 }

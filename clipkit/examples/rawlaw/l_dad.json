@@ -1,0 +1,179 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   1407.48,
+   1408.26
+  ],
+  [
+   1409.0,
+   1410.62
+  ],
+  [
+   1414.0,
+   1415.1
+  ],
+  [
+   1415.74,
+   1417.74
+  ],
+  [
+   1418.38,
+   1420.2
+  ],
+  [
+   1420.86,
+   1421.32
+  ],
+  [
+   1422.22,
+   1423.64
+  ],
+  [
+   1424.9,
+   1425.52
+  ],
+  [
+   1426.7,
+   1431.4
+  ],
+  [
+   1432.16,
+   1434.98
+  ],
+  [
+   1436.8,
+   1437.6
+  ],
+  [
+   1438.2,
+   1440.6
+  ],
+  [
+   1441.18,
+   1441.98
+  ],
+  [
+   1624.93,
+   1626.14
+  ],
+  [
+   1628.38,
+   1630.76
+  ],
+  [
+   1631.5,
+   1632.78
+  ],
+  [
+   1649.08,
+   1650.0
+  ],
+  [
+   1650.64,
+   1652.0
+  ],
+  [
+   1652.95,
+   1653.74
+  ],
+  [
+   1656.33,
+   1657.33
+  ],
+  [
+   1658.2,
+   1660.6
+  ],
+  [
+   1661.27,
+   1662.08
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/l_dad.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   0.0,
+   -1
+  ],
+  [
+   0.71,
+   -1
+  ],
+  [
+   16.94,
+   -1
+  ],
+  [
+   18.67,
+   -1
+  ],
+  [
+   23.83,
+   -1
+  ],
+  [
+   24.66,
+   -1
+  ],
+  [
+   25.9,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "PARENTS MADE $30K",
+  "HE STARTED AT $250K"
+ ],
+ "hook_kw": [
+  "$30K",
+  "$250K"
+ ],
+ "keywords": [
+  "ALCOHOLIC",
+  "ABUSIVE",
+  "MOM",
+  "SCHOOL",
+  "BUS",
+  "MARINES",
+  "LIEUTENANT",
+  "MONEY",
+  "250K",
+  "30,000",
+  "BONUS",
+  "150,000",
+  "BIGGEST"
+ ],
+ "vocab": "mean alcoholic, physically abusive, school bus, Marines, lieutenant's salary, 250K, $30,000, first-year associates, $150,000 bonus.",
+ "phrase_fixes": [],
+ "broll_files": [
+  [
+   1432.2,
+   1434.98,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/23023.mp4",
+   1.0
+  ],
+  [
+   1624.95,
+   1626.14,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/45702.mp4",
+   1.0
+  ],
+  [
+   1658.2,
+   1660.6,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/9357.mp4",
+   6.0
+  ]
+ ],
+ "name_tag": [
+  1.0,
+  3.6
+ ]
+}

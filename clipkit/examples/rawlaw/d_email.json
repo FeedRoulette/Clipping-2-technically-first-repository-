@@ -78,7 +78,7 @@
   "ROCK",
   "STAR"
  ],
- "out": "out/d_email.mp4",
+ "out": "out_v3/d_email.mp4",
  "phrase_fixes": [
   [
    "some Babel that",
@@ -102,19 +102,19 @@
   [
    1172.0,
    1175.5,
-   "clipkit/assets/stock/46976.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/46976.mp4",
    2.0
   ],
   [
    1188.5,
    1190.4,
-   "clipkit/assets/stock/48503.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/48503.mp4",
    2.0
   ],
   [
    1191.97,
    1194.2,
-   "clipkit/assets/stock/28902.mp4",
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/28902.mp4",
    1.0
   ]
  ],
@@ -123,6 +123,7 @@
   8.2
  ],
  "music": "/tmp/claude-0/v2/music/587.mp3",
- "music_lufs": -27,
- "retx": true
+ "music_lufs": -31,
+ "retx": false,
+ "cap_size": 78
 }

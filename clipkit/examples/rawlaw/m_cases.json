@@ -1,0 +1,116 @@
+{
+ "src": "work/src.mp4",
+ "shots": "work/shots.txt",
+ "edl": [
+  [
+   1592.57,
+   1595.42
+  ],
+  [
+   1596.33,
+   1598.13
+  ],
+  [
+   1698.45,
+   1701.8
+  ],
+  [
+   1704.28,
+   1706.36
+  ],
+  [
+   1711.0,
+   1712.6
+  ],
+  [
+   1714.3,
+   1716.8
+  ],
+  [
+   1717.44,
+   1718.54
+  ],
+  [
+   1719.4,
+   1719.68
+  ],
+  [
+   1720.42,
+   1721.76
+  ],
+  [
+   1723.97,
+   1730.22
+  ],
+  [
+   1913.8,
+   1920.32
+  ]
+ ],
+ "speed": 1.1,
+ "out": "out_v3/m_cases.mp4",
+ "music": "/tmp/claude-0/v2/music/587.mp3",
+ "music_lufs": -31,
+ "retx": true,
+ "force_x": [
+  [
+   12.89,
+   -1
+  ],
+  [
+   13.89,
+   -1
+  ],
+  [
+   14.15,
+   -1
+  ],
+  [
+   21.05,
+   -1
+  ]
+ ],
+ "cap_size": 78,
+ "hook": [
+  "13 BAD CASES AND",
+  "NO BACKUP PLAN"
+ ],
+ "hook_kw": [
+  "13",
+  "BACKUP"
+ ],
+ "keywords": [
+  "13",
+  "CASES",
+  "MORTGAGE",
+  "BABY",
+  "WIFE",
+  "BANK",
+  "$100,000",
+  "CREDIT",
+  "IMPOSSIBLE",
+  "POSSIBLE",
+  "BACKUP",
+  "PLAN"
+ ],
+ "vocab": "13 cases, mortgage, community bank, bank president, $100,000 unsecured line of credit, backup plan.",
+ "phrase_fixes": [],
+ "broll_files": [
+  [
+   1714.3,
+   1716.8,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/45702.mp4",
+   3.0
+  ],
+  [
+   1724.0,
+   1727.2,
+   "/home/user/Clipping-2-technically-first-repository-/clipkit/assets/stock/46977.mp4",
+   2.0
+  ]
+ ],
+ "name_tag": [
+  0.3,
+  2.6
+ ]
+}

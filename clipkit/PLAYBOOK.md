@@ -703,6 +703,21 @@ General lessons (apply everywhere):
 - A full disk leaves 0-byte downloads that look "present": validate every asset with ffprobe.
 - Host stutters count too ("you, you still own it?"): if it can't be cut clean, drop the exchange.
 
+### Dec 16 — Raw Law round 3 (admin feedback) — Raw Law ONLY
+- Admins: "smaller captions" -> `cap_size` 78 (was 100, ~22% smaller); music "a bit quieter, don't remove it" ->
+  `music_lufs` -31 (was -27, ~4 dB down). Both are now brief3.py defaults (brief3 is Raw Law only; make3/default untouched).
+- Re-render of delivered clips without moving any caption: copy the spec, set `retx: false` and copy
+  `out_clean/NAME_work/words.json` into the new work dir (same EDL + speed = same timing).
+- EDGES FROM FORCED ALIGNMENT: full.json word times run ~0.2-0.3 s early, so pieces built from them clip words.
+  Align each region (`align.py SRC words.json OUT.al.json`), take start = word.s - 0.04, end = word.e + 0.06, never into
+  a neighbour, cut every stutter/restart as its own gap ("very abusive and- and mentally" -> two pieces), then audition
+  with pieces.py. energy-only snapping (efix/tight) fails in continuous speech.
+- `rl_wides.py NAME|edl.json`: lists the wides (cams.json face size < 0.15) a clip crosses, in output seconds, and
+  prints the ready `force_x` list + host seconds. Plan host time BEFORE rendering: a story that lives in close-ups
+  (dad clip: 3.4 s) needs an extra line taken from a wide ("and I've been there a year, getting ready to get a big bonus").
+- The show's own lower-thirds on some shots ("THE FIRST OFFICE...") are fine when they match what's said.
+- Captions censor swears (SWEAR map); the audio is left as said.
+
 ## STANDING RULES from the user (Dec 15) — apply to every campaign
 - LENGTH: 15-40 s by default (40 s is the hard ceiling, only go near it if the moment needs it). A brief's MINIMUM
   wins if it is higher (Raw Law says 20 s -> 20-40 s). A brief's maximum never stretches us past 40 s.
