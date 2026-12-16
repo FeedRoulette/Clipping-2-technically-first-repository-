@@ -30,14 +30,17 @@ HOOK_TOP_Y = 180          # just below TikTok/Shorts top bar
 HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
-THEME = {"accent": None}            # set per spec: {"accent": [r,g,b]} -> brand colour theme
+THEME = {"accent": None, "cap_style": "box"}   # cap_style "ghost" (Dec 16): no box, thinner letters - for clips where captions must sit on the face
+CAP_FONT_THIN = str(CODE / "fonts" / "Montserrat-VF.ttf")            # set per spec: {"accent": [r,g,b]} -> brand colour theme
 _f = {}
 
 
-def font(path, size):
-    k = (path, size)
+def font(path, size, wght=None):
+    k = (path, size, wght)
     if k not in _f:
         _f[k] = ImageFont.truetype(path, size)
+        if wght:
+            _f[k].set_variation_by_axes([wght])
     return _f[k]
 
 
@@ -219,6 +222,8 @@ def render_caption(ci, toks, active, keywords, bounce):
     key = (ci, active, round(bounce, 2))
     if key in _cc:
         return _cc[key]
+    if THEME.get("cap_style") == "ghost":
+        return render_caption_ghost(ci, toks, active, keywords, bounce, key)
     base = 158
     f0 = font(CAP_FONT, base)
     total = sum(f0.getlength(t) for t in toks) + f0.getlength(" ") * (len(toks) - 1) + 60 * len(toks)
@@ -258,6 +263,35 @@ def render_caption(ci, toks, active, keywords, bounce):
     return out
 
 
+def render_caption_ghost(ci, toks, active, keywords, bounce, key):
+    """User Dec 16: when the footage can't fit big captions AND a clear face, drop the box and thin the letters
+    for the WHOLE clip, so the face still shows through. Same size, Montserrat Bold (700), thin outline,
+    active word in the accent colour (lifted for legibility)."""
+    base = 158
+    f0 = font(CAP_FONT_THIN, base, 700)
+    total = sum(f0.getlength(t) for t in toks) + f0.getlength(" ") * (len(toks) - 1) + 40 * len(toks)
+    size = int(base * min(1.0, 980 / total))
+    f = font(CAP_FONT_THIN, size, 700)
+    acc = tuple(THEME["accent"]) if THEME["accent"] else YEL
+    acc = tuple(int(c + (255 - c) * 0.25) for c in acc)          # a touch lighter: reads on skin and on black
+    space = f.getlength(" ")
+    widths = [f.getlength(t) for t in toks]
+    W = int(sum(widths) + space * (len(toks) - 1) + 80)
+    H = int(size * 1.7)
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x = 40
+    sw = max(3, int(size * 0.03))
+    for j, (t, w) in enumerate(zip(toks, widths)):
+        plain = re.sub(r"[^A-Z0-9$]", "", t)
+        col = acc if j == active else (255, 255, 255)          # one colour job: the word being said
+        d.text((x + w / 2, H / 2), t, font=f, anchor="mm", fill=col, stroke_width=sw, stroke_fill=(0, 0, 0))
+        x += w + space
+    out = shadowed(im, blur=6, off=(3, 5), strength=0.55)
+    _cc[key] = out
+    return out
+
+
 # ------------------------------------------------------------------ b-roll card
 def card(frame_bgr, w=840, h=600, border=12, radius=44):
     img = M.cover(frame_bgr, w, h)
@@ -285,6 +319,7 @@ def stamp(text, color):
 def main(spec_path):
     spec = json.load(open(spec_path))
     THEME["accent"] = spec.get("theme", {}).get("accent")
+    THEME["cap_style"] = spec.get("cap_style", "box")
     _cc.clear()
     if spec.get("src"):
         M.SRC = spec["src"]
@@ -400,6 +435,10 @@ def main(spec_path):
     print(f"  cut edges snapped to camera switches: {moved}", flush=True)
     cutp = wd / "cut.mp4"
     M.cut(edl, cutp)
+    cutv = cutp                                          # Dec 16: sources that repeat frames (tribes: ~4/s) = constant stutter.
+    if spec.get("dedupe", True):                         # Replace each repeated frame with an optical-flow in-between (same count/timing).
+        import dedupe
+        cutv = dedupe.smooth(cutp, wd / "cut_dd.mp4")
 
     ow = []
     for w in words:
@@ -529,7 +568,7 @@ def main(spec_path):
     info = json.loads(M.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries",
                              "stream=width,height", "-of", "json", cutp]))["streams"][0]
     W, H = info["width"], info["height"]
-    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", cutp, "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", str(cutv), "-f", "rawvideo", "-pix_fmt", "bgr24", "-"],
                            stdout=subprocess.PIPE)
     enc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{OW}x{OH}",
                             "-r", str(FPS), "-i", "-", "-i", mix, "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-tune", "film",
