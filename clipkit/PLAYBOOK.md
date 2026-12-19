@@ -886,3 +886,14 @@ Three separate 1-frame bugs, all at edit-piece joins. Found with a `debug_frames
    of a join go ON the join, and b-roll windows sit on the frame grid (no float ties).
 Also: `cut()` now forces exactly round(d*FPS) frames per piece.
 QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. Pairs elsewhere = check by eye (hand motion, stock).
+
+### Dec 19: Drive "too many downloads" + a disk smaller than the episode (Plaz campaign)
+- Campaign files are shared to many clippers, so anonymous Drive quota is often gone. Ask the user to **Make a copy** in their
+  Drive and send that link: fresh quota. (The Composio Drive connection still 403s on files it didn't create.)
+- Download URL: fetch `https://drive.google.com/uc?export=download&id=ID`, take `uuid` from the warning page, then
+  `https://drive.usercontent.google.com/download?id=ID&export=download&confirm=t&uuid=UUID`. It needs a Range header
+  (`curl -r 0-`); HEAD/no-range returns an empty body. When quota is short, bounded ranges sometimes still pass: `rangecat.sh`.
+- Disk smaller than the file: never store the episode. Stream it once: `curl -r 0- URL | ffmpeg -i pipe:0` -> audio.m4a
+  (transcribe) + optional proxy. Then fetch ONLY the chosen moments at full res with `ffmpeg -ss A -i URL -t D` (HTTP seek),
+  one region file per clip, and use region-relative times everywhere (c8/mk8.py).
+- Brief says "real, unedited footage from the episode" -> no stock b-roll. Censor slurs/profanity in captions only (fixes).
