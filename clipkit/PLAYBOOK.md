@@ -26,6 +26,24 @@ You are the editor. The user sends a podcast (usually a Google Drive link) and w
 stop the scroll. Everything must stay **free** (no paid APIs, no subscriptions). Read `STYLE.md` first — those are
 the user's rules and they are not optional. Deliver finished MP4s in the chat (send the files), ranked best first.
 
+## RETENTION RULES (Dec 19 — from the user's YouTube retention graph: "50% retention is horrible")
+Data: "Top teeth first? They kill the baby" (27 s). 107% at 3.6 s (loop works) -> 43% at 13 s -> ~33% flat to the end.
+Everyone who survived 13 s stayed. ALL the loss was 3.6–13 s, which was:
+- the HOST retelling what the hook text already said ("raising somebody for a year... their top teeth came in, I got to kill them"),
+- an abstract filler line ("Humans believe in stuff... a belief is very resistant") under a drum b-roll,
+- the actual explanation (the demon) only at 16.8 s. The hook gave the answer away, then the clip repeated it 3 times.
+Rules (enforced by `retention_lint.py` before every render):
+1. **Open loop, not the answer.** Hook text = the question/stakes ("WHY THEY KILL BABIES OVER TEETH"), never the full answer.
+   The answer/payoff lands in the last 40% of the clip.
+2. **Second 0 = the main guest, face on camera, eyes up, saying the most surprising line.** Never a host retelling, never someone reading.
+3. **Zero repetition.** Nothing said twice, and the spoken body must not restate the hook text (3-word overlap after the first 4 s = fail; quoting the opening line is fine).
+4. **No abstract filler** ("humans believe in stuff", "it's crazy", "you know what I mean", generic morals) before the payoff.
+   Every sentence must add a NEW concrete fact, image, number or escalation, about one every 2–3 s.
+5. **Short wins.** Target 14–22 s; 25 s is the hard cap unless every second escalates (the 40 s ceiling is for rare stories).
+6. **End ON the punchline / twist.** Cut the moment it lands so the loop restarts (rewatches push the curve past 100%).
+7. **B-roll only where it adds information.** Never b-roll over a slow line to "hide" it: cut the line.
+8. Rank candidates by: shock of the first line × payoff strength ÷ seconds.
+
 ## 0. Setup (once per fresh environment)
 ```bash
 cd clipkit && ./setup.sh        # pip deps (opencv-contrib 4.10 — NOT 5.x), whisper models, Mixkit assets
