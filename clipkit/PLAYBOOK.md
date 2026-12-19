@@ -41,8 +41,11 @@ Rules (enforced by `retention_lint.py` before every render):
    Every sentence must add a NEW concrete fact, image, number or escalation, about one every 2–3 s.
 5. **Short wins.** Target 14–22 s; 25 s is the hard cap unless every second escalates (the 40 s ceiling is for rare stories).
 6. **End ON the punchline / twist.** Cut the moment it lands so the loop restarts (rewatches push the curve past 100%).
-   **NO end card.** Until Dec 19 every c7 clip ended on a 0.75 s "LIKE FOR MORE / insights" card (template `outro`): it breaks
-   the seamless loop and is a swipe cue. Specs must have `"outro": null, "loop": 0.45` (c8/mk8.py does this).
+   **END CARD IS REQUIRED: "FOLLOW FOR MORE / insights"** (user, Dec 19, after round 2: "you're forgetting to put the
+   follow for more insights thing"). This overrides the short-lived "no end card" rule. Spec:
+   `"outro": {"text": ["FOLLOW FOR MORE", "insights"]}` (c8/mk8.py does this). With an outro set, the music bed is
+   CONSTANT for the whole clip (no ducking) and carries on under the card. User: "you are forgetting to play the music
+   for the entire duration": the ducked bed (outro: null) dropped out under the voice. Never ship outro: null.
 7. **B-roll only where it adds information.** Never b-roll over a slow line to "hide" it: cut the line.
 8. Rank candidates by: shock of the first line × payoff strength ÷ seconds.
 

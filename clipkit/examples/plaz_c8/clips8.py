@@ -44,3 +44,26 @@ C.update({
 
 FIX = {"nigga": "N*GGA", "niggas": "N*GGAS", "erp": "", "fuck": "F*CK", "fucking": "F*CKING", "shit": "SH*T", "bitch": "B*TCH", "fairway": "FAIR WAY",
        "crawley": "CROWLEY", "dog": "DOG"}
+C.update({
+ "loyalty": dict(hook=["LOYALTY OR RESPECT?", "HIS ANSWER IS REAL"], accent=[255, 196, 0], music="122.mp3",
+    pieces=[(7.62, 10.34), (10.84, 11.80), (12.60, 13.34), (14.10, 15.08), (15.20, 16.48), (17.56, 19.20), (20.94, 21.62), (22.70, 25.78), (31.16, 31.89)],
+    kw=["LOYALTY", "RESPECT?", "RESPECT.", "STEAL", "WIFE", "MAD", "BACKDOOR", "PAPER."], emoji=[(18.0, "eyes"), (25.0, "fire")]),
+ "bigger": dict(hook=["HIS HOMIE SAID", "\"YOU BIGGER THAN ME\""], accent=[60, 200, 255], music="587.mp3",
+    pieces=[(2.26, 3.16), (5.70, 6.48), (7.26, 7.53), (8.43, 8.93), (11.09, 12.39), (13.53, 14.57), (15.57, 16.37), (18.07, 20.05), (23.88, 27.62), (29.96, 30.64)],
+    fixes=[[2.26, "ONE"]],
+    kw=["BIGGER", "PROBLEM.", "MADE", "TOGETHER,", "BELIEVE", "COMPETITION,", "WON", "ALREADY,", "STICK", "TOGETHER"], emoji=[(8.9, "flushed"), (16.0, "goat")]),
+ "speaker": dict(hook=["THE GIFT THAT STARTED", "HIS FREE CONCERTS"], accent=[255, 90, 160], music="595.mp3",
+    pieces=[(5.60, 8.68), (14.01, 14.54), (14.95, 16.57), (26.93, 28.71), (32.31, 33.27), (34.75, 35.21), (37.87, 39.09), (39.69, 40.65), (44.96, 49.22), (59.42, 60.14)],
+    fixes=[[5.60, "I"], [38.41, "VALENTINE'S"], [39.81, "JAMIE"]],
+    kw=["HOSPITAL,", "COVID.", "INTERNET,", "LEAVE", "SOMETHING", "VALENTINE'S", "JAMIE", "SPEAKER", "FREE", "CONCERTS", "COUSIN", "SURPRISE"], emoji=[(8.5, "siren"), (60.0, "exploding")]),
+})
+C.update({
+ "walmart": dict(hook=["HE PERFORMED IN A", "$56 WALMART FIT"], accent=[60, 170, 255], music="349.mp3",
+    pieces=[(2.80, 8.18), (18.10, 18.26), (18.62, 22.50), (25.18, 26.34), (27.30, 27.92), (32.24, 33.00), (37.60, 38.76), (40.16, 40.62), (41.34, 41.64), (43.93, 46.24)],
+    fixes=[[27.30, "$20"], [37.60, "AND"]],
+    kw=["WALMART", "OUTFIT", "SHOES,", "PANTS,", "SHIRT.", "BALANCES,", "A", "$20", "REEBOK", "$56", "BOOKED", "SESSION", "PAID"], emoji=[(8.0, "rofl"), (33.0, "joy")]),
+ "kehlani": dict(hook=["KEHLANI NEVER", "HIT HIM BACK..."], accent=[255, 80, 160], music="22.mp3",
+    pieces=[(1.54, 7.40), (15.24, 16.44), (33.75, 34.61), (36.11, 37.35), (38.63, 39.09), (42.57, 44.23), (50.27, 54.15), (65.38, 67.22), (70.32, 71.90)],
+    fixes=[[7.40, "HAND."], [36.11, "NAH,"], [42.57, "SHE"], [42.73, "NEVER"]],
+    kw=["CRAZY", "SONG,", "HAND.", "RIGHT", "TIME.", "STORY", "POSTS.", "NEVER", "FACE.", "INSTAGRAM,", "FACETIME", "FAST.", "15", "MILLION", "VIEWS"], emoji=[(7.3, "eyes"), (54.0, "flushed")]),
+})

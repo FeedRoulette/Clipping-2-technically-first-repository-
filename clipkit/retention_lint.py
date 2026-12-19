@@ -54,7 +54,8 @@ def main():
     if body and body[0]["s"] - E[0][0] > 0.35: warns.append(f"first word starts {body[0]['s'] - E[0][0]:.2f}s in")
     if "--spec" in sys.argv:
         sp = json.load(open(sys.argv[sys.argv.index("--spec") + 1]))
-        if sp.get("outro") is not None: fails.append("end card (outro) set: breaks the loop -> outro: null")
+        # user Dec 19 (overrides the earlier no-end-card rule): "you're forgetting to put the follow for more insights thing"
+        if sp.get("outro") is None: fails.append("no end card: spec needs outro {text: [FOLLOW FOR MORE, insights]}")
     for m in warns: print("WARN", m)
     for m in fails: print("FAIL", m)
     print("PASS" if not fails else "FAIL", f"{dur:.1f}s", " ".join(toks[:14]), "...")

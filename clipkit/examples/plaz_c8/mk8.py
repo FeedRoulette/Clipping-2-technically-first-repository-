@@ -23,7 +23,7 @@ for name in sys.argv[1:]:
               "out": f"{C8}/out/{name}.mp4", "start_bing": "586", "start_bing_vol": 0.9, "max_len": 30, "min_len": 10,
               "fit": 0.8, "head_gap": 15, "chin_off": 110, "lock_dx": 0.05, "chin_lock": True, "emoji_dy": 820,
               "hook_focus": "right", "broll_snap": False, "focus_cap": 0.3, "dedupe": True,
-              "sr": False, "fix_edges": False, "outro": None, "loop": 0.45, "broll_min_t": 3.4, "speed": 1.1})
+              "sr": False, "fix_edges": False, "outro": {"text": ["FOLLOW FOR MORE", "insights"]}, "broll_min_t": 3.4, "speed": 1.1})
     s["segments"] = s["edl"]
     for k in ("drop_at", "punch"): s[k] = []
     s.update(c.get("extra", {}))
