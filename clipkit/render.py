@@ -335,6 +335,25 @@ def compose_wide(fr, x, top, zoom=1.0, center=True):
     return out, top + vh
 
 
+def compose_side(fr, panels, top, ph, zoom=1.0, gap=8):
+    """TIER-BOARD shows: facecams cut out of the board graphic and set side by side across the full width (speaker
+    first, the reactor next to them) - faces big instead of thumbnails. panels = [[x0, y0, x1, y1], ...] fractions."""
+    H, W = fr.shape[:2]
+    bg = M.cover(cv2.resize(fr, (W // 8, H // 8)), OW // 8, OH // 8)
+    out = (cv2.resize(cv2.GaussianBlur(bg, (0, 0), 6), (OW, OH)) * 0.42).astype(np.uint8)
+    n = len(panels); pw = (OW - gap * (n - 1)) // n
+    for i, (x0, y0, x1, y1) in enumerate(panels):
+        cx, cy = (x0 + x1) / 2 * W, (y0 + y1) / 2 * H
+        cw, ch = (x1 - x0) * W, (y1 - y0) * H
+        if cw / ch > pw / ph:
+            cw = ch * pw / ph
+        else:
+            ch = cw * ph / pw
+        cw, ch = cw / max(1.0, zoom), ch / max(1.0, zoom)
+        out[top:top + ph, i * (pw + gap):i * (pw + gap) + pw] = M.warp(fr, cx, cy, cw, ch, pw, ph)
+    return out, top + ph
+
+
 def compose_stack(fr, panels, top, gap=0):
     """STREAM layout: crop panels out of the stream frame (facecam, gameplay, guest cam ...), each scaled to the full
     1080 width and stacked from `top` down over a blurred fill. panels = [[x0, y0, x1, y1], ...] as fractions of the
@@ -580,9 +599,10 @@ def main(spec_path):
     hl = [[x, "white" if i == 0 else "yellow"] if isinstance(x, str) else x for i, x in enumerate(hl)]
     hook = render_hook([tuple(x) for x in hl], spec.get("hook_emoji"), int(spec.get("hook_size", 112))) if hl else None
     hook_end = spec.get("hook_seconds", 9999.0)   # hook stays up the WHOLE clip: removing it at 3.6s caused the 4s retention cliff
-    pops = [(mp.out(p["at"]), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
-    punch_fx = {round(mp.out(p["at"]), 3) for p in spec.get("punch", []) if p.get("fx")}   # zoom+shake even when CALM
-    punches = ([] if CALM else [(0.0, None)]) + [(mp.out(p["at"]), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
+    _at = lambda p: float(p["at_out"]) if "at_out" in p else mp.out(p["at"])   # output time, or source time mapped
+    pops = [(_at(p), emoji_img(p["emoji"], 230)) for p in spec.get("emoji_pops", [])]
+    punch_fx = {round(_at(p), 3) for p in spec.get("punch", []) if p.get("fx")}   # zoom+shake even when CALM
+    punches = ([] if CALM else [(0.0, None)]) + [(_at(p), stamp(p["text"], tuple(p.get("color", THEME["accent"] or YEL))) if p.get("text") else None)
                for p in spec.get("punch", [])]
 
     brolls = []
@@ -794,7 +814,11 @@ def main(spec_path):
                 _mz = next((float(r[3]) for r in spec.get("movie_x", []) if r[0] <= ts < r[1] and len(r) > 3),
                            float(spec.get("movie_zoom", 1.3)))
                 _stk = next((r[2] for r in spec.get("stack_at", []) if r[0] <= ts < r[1]), spec.get("stack"))
-                if _stk:                                   # stream clip: facecam / gameplay / guest panels stacked
+                _sd = next((r[5] for r in spec.get("movie_x", []) if r[0] <= ts < r[1] and len(r) > 5 and r[5]), None)
+                if _sd:                                    # facecams side by side (tier-board shows)
+                    img, _fit_bottom = compose_side(fr, _sd, int(spec.get("side_top", spec.get("movie_top", 480))),
+                                                    int(spec.get("side_h", 822)), _mz * z)
+                elif _stk:                                 # stream clip: facecam / gameplay / guest panels stacked
                     img, _fit_bottom = compose_stack(fr, _stk, int(spec.get("movie_top", max(440, hook_bottom + 20))),
                                                      int(spec.get("stack_gap", 0)))
                 else:

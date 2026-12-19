@@ -202,6 +202,104 @@ C["c6_s_tier_purge"] = dict(
     pops=[(4096.4, "scream"), (4100.6, "skull"), (4092.0, "eyes"), (4114.1, "exploding"), (4133.3, "flushed")], hit=4095.7,
     xsfx=[(4088.62, "1093", 0.5)])
 
+# ---- v5 (user, Dec 19: "still falling asleep, make them better"): jump cuts on every pause, punch-in zoom on each jump
+# cut, and on the tier board the SPEAKER's facecam big next to the REACTOR instead of 4 thumbnails ----
+import subprocess
+CAMR = {k: [(x0 + 30) / 1920, (y0 + 20) / 1080, (x1 - 30) / 1920, (y0 + 385) / 1080]          # face + mic, no name/tier label
+        for k, (x0, y0, x1) in {"joel": (0, 0, 348), "bengal": (0, 540, 348), "desmond": (1572, 0, 1920), "hayes": (1572, 540, 1920)}.items()}
+_words = None
+def words():
+    global _words
+    _words = _words or sorted(json.load(open("tx/cfb.words.json")), key=lambda w: w["s"])
+    return _words
+
+def env(a, b):
+    """10 ms RMS (dB) of the source audio in [a, b]"""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{a:.3f}", "-to", f"{b:.3f}", "-i", SRC, "-ac", "1", "-ar", "16000",
+                          "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    n = len(x) // 160
+    return 20 * np.log10(np.sqrt((x[:n * 160].reshape(n, 160) ** 2).mean(1)) + 1e-6)
+
+def jump(segs, gap=0.5, pad=0.15):
+    """split each segment at word gaps > gap s, cutting out the pause (pad kept each side) ONLY if the audio there
+    is really quiet (no soft word the transcript missed). Returns (pieces, starts of the original segments)."""
+    out, heads = [], []
+    for a, b in segs:
+        e = env(a, b); floor = float(np.percentile(e, 15)); speech = float(np.percentile(e, 80))
+        ws = [w for w in words() if a - 0.05 < w["s"] and w["e"] < b + 0.05]
+        cur = a; heads.append(len(out))
+        for w0, w1 in zip(ws, ws[1:]):
+            g0, g1 = w0["e"] + pad, w1["s"] - pad
+            if w1["s"] - w0["e"] > gap and g1 - g0 > 0.12 and a < g0 and g1 < b:
+                q = e[int((g0 - a) * 100):int((g1 - a) * 100)]
+                if len(q) and q.max() < floor + 0.35 * (speech - floor):
+                    out.append((cur, round(g0, 3))); cur = round(g1, 3)
+        out.append((cur, b))
+    return out, heads
+
+def speakers(t0, t1):
+    """[(a, b, [speaker panel, reactor panel])] over a board stretch, 0.5 s windows, >= 1 s per choice"""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location("cams", os.path.join(os.path.dirname(os.path.abspath(__file__)), "clash_cfb_cams.py") if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "clash_cfb_cams.py")) else "/home/user/scan/cams.py"); cm = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(cm)
+    ts, m = cm.motion(t0, t1)
+    names = list(cm.CAMS)
+    if len(ts) < 3:
+        return [(t0, t1, None)]
+    win = []
+    for i in range(0, len(ts), 5):
+        w = m[i:i + 5].mean(0); o = np.argsort(w)[::-1]
+        win.append([ts[i], o[0], o[1]])
+    runs = []
+    for t, s0, s1 in win:                                # merge, then absorb runs shorter than 1 s into the previous one
+        if runs and runs[-1][1] == s0:
+            continue
+        runs.append([t, s0, s1])
+    runs[0][0] = t0
+    keep = [runs[0]]
+    for r in runs[1:]:
+        if r[0] - keep[-1][0] >= 1.0:
+            keep.append(r)
+    res = []
+    for i, (t, s0, s1) in enumerate(keep):
+        u = keep[i + 1][0] if i + 1 < len(keep) else t1
+        if u - t > 0.05:
+            a_, b_ = sorted([s0, s1])                     # fixed order (left column first): people never swap sides
+            pan = [CAMR[names[a_]], CAMR[names[b_]]]
+            if res and res[-1][2] == pan:
+                res[-1] = (res[-1][0], round(u, 3), pan)        # same two people: no cut
+            else:
+                res.append((round(t, 3), round(u, 3), pan))
+    if res and t1 - res[-1][0] < 1.0 and len(res) > 1:   # no sub-second tail
+        res[-2] = (res[-2][0], t1, res[-2][2]); res.pop()
+    return res
+
+def movie_x5(pieces, heads):
+    rows = []
+    for k, (a, b) in enumerate(pieces):
+        zf = 1.0 if (k in heads or k % 2 == 0) else 1.12          # punch-in on every jump cut
+        for r in movie_x([[a, b, "exact"]]):
+            t, u = r[0], r[1]
+            if r[4] == BOARD_TOP and u - t > 0.6:                  # tier board -> speaker + reactor cams
+                for sa, sb, pan in speakers(t, u):
+                    rows.append([sa, sb, 0.5, ZOOM * zf, TOP, pan] if pan else [sa, sb, 0.5, 1.0 * zf, BOARD_TOP])
+            else:
+                rows.append([t, u, r[2], r[3] * zf, r[4]])
+    return rows
+
+def out_t5(pieces, t):
+    acc, nxt = 0.0, None
+    for a, b in pieces:
+        if a <= t <= b:
+            return acc + t - a
+        if a > t and a - t < 1.5 and (nxt is None or a < nxt[0]):
+            nxt = (a, acc)                               # effect fell in a removed pause: fire at the next piece
+        acc += b - a
+    if nxt:
+        return nxt[1]
+    raise SystemExit(f"time {t} not inside the clip")
+
 def out_t(segs, t):
     acc = 0.0
     for a, b in segs:
@@ -210,7 +308,41 @@ def out_t(segs, t):
         acc += b - a
     raise SystemExit(f"time {t} not inside the segments")
 
+def main5(names):
+    fw = fixed_words()
+    os.makedirs("v5", exist_ok=True)
+    base = {"edit": "raw", "layout": "movie", "work_dir": "v5", "max_len": 41, "trim_dead": 0, "hook_top": 60, "hook_size": 150,
+            "movie_zoom": ZOOM, "movie_top": TOP, "side_top": 440, "side_h": 680, "loop": 0.0, "cap_fixed_y": 1180,
+            "pop_y": 1470, "pop_dx": 300, "stamp_y": 1460}
+    for n in names:
+        d = C[n]
+        pieces, heads = jump(d["segs"])
+        segs = [[a, b, "exact"] for a, b in pieces]
+        joins, acc = [], 0.0                              # whoosh only where the ORIGINAL segments meet
+        for k, (a, b) in enumerate(pieces):
+            if k in heads and k > 0:
+                joins.append(acc)
+            acc += b - a
+        stamps = [t for t, x in d["punch"] if x]
+        to = lambda t: round(out_t5(pieces, t), 3)
+        sfx = OPEN + [{"at_out": 0.12, "id": "2908", "vol": 0.6}] \
+            + [{"at_out": round(max(0.0, j - 0.18), 3), "id": "1492", "vol": 0.55} for j in joins] \
+            + [{"at_out": to(d["hit"]), "id": "788", "vol": 0.7, "align": "peak"}] \
+            + [{"at_out": to(t), "id": "772", "vol": 0.5} for t in stamps if abs(t - d["hit"]) > 0.4] \
+            + [{"at_out": to(t), "id": i, "vol": v} for t, i, v in d.get("xsfx", [])]
+        # effects use OUTPUT times here (pauses are gone), so convert punch / pops too
+        s = dict(base, name=n, src=SRC, words=fw, out=f"out5/{n}.mp4", segments=segs,
+                 hook_lines=[[x, "white"] for x in d["hook"]], keywords=d["kw"],
+                 punch=[{"at_out": to(t), "fx": True, **({"text": x} if x else {})} for t, x in d["punch"]],
+                 emoji_pops=[{"at_out": to(t), "emoji": e} for t, e in d["pops"]], sfx=sfx, look=d["look"],
+                 movie_x=movie_x5(pieces, heads), music=f"music/{d['music']}.mp3", music_db=-20, duck_ratio=4)
+        json.dump(s, open(f"v5/{n}.json", "w"), indent=1)
+        print(n, round(sum(b - a for a, b in d["segs"]), 1), "->", round(sum(b - a for a, b in pieces), 1), "s,",
+              len(pieces) - len(d["segs"]), "jump cuts,", sum(1 for r in s["movie_x"] if len(r) > 5), "cam rows")
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "v5":
+        main5(sys.argv[2:]); raise SystemExit
     words = fixed_words()
     os.makedirs("v3", exist_ok=True); os.makedirs("v4", exist_ok=True)
     base = {"edit": "raw", "layout": "movie", "work_dir": "v4", "max_len": 41, "trim_dead": 0, "hook_top": 60, "hook_size": 150,
