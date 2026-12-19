@@ -6,7 +6,7 @@ C = {
     fixes=[[36.81, "50%"], [43.01, "50%"]],
     kw=["50", "50%", "SONG", "VOICE", "DANCE", "VIDEO", "CRAZY", "WAIT", "TIME", "OUT", "REAL"], emoji=[(33.05, "eyes"), (44.13, "exploding")]),
  "speed": dict(hook=["I ASKED ISHOWSPEED", "FOR $5,000..."], accent=[60, 200, 255], music="22.mp3",
-    pieces=[(6.86, 8.14), (9.22, 11.28), (15.96, 19.70), (28.14, 31.26), (40.84, 46.82), (48.10, 49.58)],
+    pieces=[(6.86, 8.14), (9.22, 11.28), (15.96, 19.70), (40.84, 46.82), (48.10, 49.58)],
     fixes=[[6.86, "ISHOWSPEED"], [6.96, ""], [7.16, ""], [16.32, "5,000"], [16.78, ""]],
     kw=["KID", "PRISON", "5,000", "NEVER", "16,", "15", "$10", "MILLION", "HOUSE", "HAND.", "TEENAGER"], emoji=[(19.2, "flushed"), (43.3, "exploding")]),
  "vote": dict(hook=["HOW HIS DANCE", "HELPED WIN AN ELECTION"], accent=[120, 230, 90], music="349.mp3",

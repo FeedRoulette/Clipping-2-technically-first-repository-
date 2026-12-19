@@ -899,3 +899,7 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   (transcribe) + optional proxy. Then fetch ONLY the chosen moments at full res with `ffmpeg -ss A -i URL -t D` (HTTP seek),
   one region file per clip, and use region-relative times everywhere (c8/mk8.py).
 - Brief says "real, unedited footage from the episode" -> no stock b-roll. Censor slurs/profanity in captions only (fixes).
+- Listener cutaways under the guest's words when stock b-roll is banned: `cutaway_find.py SRC EDL REF_T` lists non-speaker
+  runs (histogram vs a speaker frame); `cutaway_patch.py SRC OUT a,b,donor ...` swaps the picture in [a,b) for the speaker's
+  own camera from a nearby donor span (audio untouched). Check the donor span is ALL speaker (run cutaway_find on it), widen
+  windows ~0.05 s each side, re-run cutaway_find on the patched file: only the other person's OWN lines may remain.
