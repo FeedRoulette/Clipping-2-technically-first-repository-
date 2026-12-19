@@ -19,7 +19,7 @@ def grams(ws, n=4):
 
 
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    a = [x for i, x in enumerate(sys.argv[1:], 1) if not x.startswith("--") and sys.argv[i - 1] not in ("--speed", "--spec")]
     speed = float(sys.argv[sys.argv.index("--speed") + 1]) if "--speed" in sys.argv else 1.1
     W, E, hook = json.load(open(a[0])), json.load(open(a[1])), a[2] if len(a) > 2 else ""
     body = [w for a_, b_ in E for w in W if a_ <= (w["s"] + w["e"]) / 2 < b_]
@@ -52,6 +52,9 @@ def main():
         k = txt.find(f)
         if 0 <= k < cut: fails.append(f"filler before the payoff: '{f}'")
     if body and body[0]["s"] - E[0][0] > 0.35: warns.append(f"first word starts {body[0]['s'] - E[0][0]:.2f}s in")
+    if "--spec" in sys.argv:
+        sp = json.load(open(sys.argv[sys.argv.index("--spec") + 1]))
+        if sp.get("outro") is not None: fails.append("end card (outro) set: breaks the loop -> outro: null")
     for m in warns: print("WARN", m)
     for m in fails: print("FAIL", m)
     print("PASS" if not fails else "FAIL", f"{dur:.1f}s", " ".join(toks[:14]), "...")
