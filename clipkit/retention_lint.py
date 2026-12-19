@@ -7,7 +7,7 @@ import json, re, sys
 
 FILLER = ["believe in stuff", "it's crazy", "you know what i mean", "at the end of the day", "it is what it is",
           "to be honest", "if that makes sense", "long story short", "basically", "and stuff", "or whatever",
-          "kind of thing", "i don't know"]
+          "kind of thing"]
 
 
 def norm(t):
