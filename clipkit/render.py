@@ -544,7 +544,14 @@ def main(spec_path):
     has_outro = spec.get("outro") is not None
     osecs = float((spec.get("outro") or {}).get("secs", 0.75)) if has_outro else 0.0
     mlen = tot + osecs
-    fc = [f"[0:a]highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
+    # Dec 19 (user: "blur out the N-word, I don't want that on my channel"): bleep = mute the word + 1 kHz tone, output times
+    _bl = []
+    for a_, b_ in spec.get("bleep", []):
+        for (s_, e_), o_ in zip(mp.edl, mp.off):
+            if a_ < e_ and b_ > s_:
+                _bl.append((o_ + max(a_, s_) - s_, o_ + min(b_, e_) - s_))
+    _mute = ("volume=enable='" + "+".join(f"between(t,{x:.3f},{y:.3f})" for x, y in _bl) + "':volume=0," if _bl else "")
+    fc = [f"[0:a]{_mute}highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120:makeup=2,"
           f"loudnorm=I=-14:TP=-1.5:LRA=9,aformat=sample_rates=48000,aformat=channel_layouts=stereo,asplit=2[v][sc]"]
     if has_outro:
         mdb = spec.get("music_const_db", -26)
@@ -564,6 +571,13 @@ def main(spec_path):
         trim = f"atrim=start={-t:.3f},asetpts=PTS-STARTPTS," if t < 0 else ""
         fc.append(f"[{k + 2}:a]{trim}aformat=sample_rates=48000,aformat=channel_layouts=stereo,volume={vol},adelay={ms}|{ms}[s{k}]")
         labs.append(f"[s{k}]")
+    for k, (x, y) in enumerate(_bl):
+        inputs += ["-f", "lavfi", "-i", f"sine=frequency=1000:sample_rate=48000:duration={y - x:.3f}"]
+        ms = int(x * 1000)
+        fc.append(f"[{2 + len(sfx) + k}:a]aformat=sample_rates=48000,aformat=channel_layouts=stereo,volume=0.22,"
+                  f"afade=t=in:d=0.01,afade=t=out:st={max(0.0, y - x - 0.01):.3f}:d=0.01,adelay={ms}|{ms}[b{k}]")
+        labs.append(f"[b{k}]")
+    if _bl: print(f"  bleeped {len(_bl)} words", flush=True)
     fc.append(f"{''.join(labs)}amix=inputs={len(labs)}:normalize=0:duration=first,alimiter=limit=0.89[out]")
     mix = wd / "mix.m4a"
     json.dump({"mstart": float(mstart), "music": str(spec["music"]), "tot": float(tot)}, open(str(spec["out"]) + ".meta.json", "w"))

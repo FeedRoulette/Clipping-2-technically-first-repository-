@@ -46,6 +46,14 @@ Rules (enforced by `retention_lint.py` before every render):
 7. **B-roll only where it adds information.** Never b-roll over a slow line to "hide" it: cut the line.
 8. Rank candidates by: shock of the first line × payoff strength ÷ seconds.
 
+
+### Clean-language + articulation rules (Dec 19, Plaz round 2 feedback)
+- **N-word is ALWAYS bleeped**: audio muted under the word + a soft 1 kHz tone (spec `"bleep": [[s,e],...]`, render.py mixes it), and the caption shows `N*GGA`. mk8.py builds the bleep list automatically from every aligned word starting with "nigg". Check the log says `bleeped N words` whenever a kept piece contains one.
+- **No ums, uhs, "like," stutters, restarts or half-sentences.** Cut at word level so every sentence reads cleanly on its own (e.g. "they was like, no, hey, bro, look, don't trip, just keep it, just give us 50%" becomes "they was like, just give us 50%").
+- If two pieces say the same thing ("give it to him… gave it to him", "I don't got to worry… I ain't got to worry"), keep ONE. retention_lint fails on any 4-gram said twice.
+- Drop a moment rather than pad it: under 12 s with no payoff means it's not a clip (Plaz "ciara" was dropped).
+- Run cutaway_find with a reference frame of the SPEAKER (not the first frame, which can be a wide or the host asking).
+
 ## 0. Setup (once per fresh environment)
 ```bash
 cd clipkit && ./setup.sh        # pip deps (opencv-contrib 4.10 — NOT 5.x), whisper models, Mixkit assets

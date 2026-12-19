@@ -1,9 +1,9 @@
 # Plaz x Steve Da Stoner. Pieces = (start time of first word, start time of last word) in the region file's seconds.
 C = {
  "dance50": dict(hook=["THEY TRIED TO TAKE HALF", "SO I FLIPPED IT ON THEM"], accent=[255, 196, 0], music="595.mp3",
-    pieces=[(3.82, 5.86), (12.36, 12.48), (14.80, 14.80), (16.12, 19.10), (20.06, 20.72), (25.32, 26.83), (29.15, 31.39), (32.49, 33.79),
+    pieces=[(3.82, 5.86), (12.36, 12.48), (14.80, 14.80), (18.10, 19.10), (20.06, 20.72), (25.32, 26.83), (29.15, 31.39), (32.49, 33.79),
             (35.39, 38.85), (39.93, 44.31)],
-    fixes=[[36.81, "50%"], [43.01, "50%"]],
+    fixes=[[18.50, "50%"], [18.70, ""], [36.81, "50%"], [43.01, "50%"]],
     kw=["50", "50%", "SONG", "VOICE", "DANCE", "VIDEO", "CRAZY", "WAIT", "TIME", "OUT", "REAL"], emoji=[(33.05, "eyes"), (44.13, "exploding")]),
  "speed": dict(hook=["I ASKED ISHOWSPEED", "FOR $5,000..."], accent=[60, 200, 255], music="22.mp3",
     pieces=[(6.86, 8.14), (9.22, 11.28), (15.96, 19.70), (40.84, 46.82), (48.10, 49.58)],
@@ -26,5 +26,21 @@ C = {
     pieces=[(6.24, 7.96), (10.44, 12.22), (12.95, 15.22), (17.85, 18.91), (19.11, 19.51), (21.71, 22.21), (22.77, 23.45), (24.23, 26.19), (34.77, 36.27)],
     kw=["PACKERS", "LOUISVILLE", "FOOTBALL", "CHUCK", "E.", "CHEESE", "CHEESE?", "MICKEY", "MOUSE", "MADE"], emoji=[(18.3, "joy"), (25.7, "rofl")]),
 }
+C.update({
+ "kai": dict(hook=["KAI CENAT VS ISHOWSPEED", "WHO REALLY SHOWED LOVE?"], accent=[60, 200, 255], music="22.mp3",
+    pieces=[(3.16, 5.10), (7.12, 7.74), (9.40, 10.64), (30.87, 32.15), (33.23, 35.29), (39.97, 43.71), (65.21, 70.83), (72.11, 73.59)],
+    fixes=[[30.87, "ISHOWSPEED"], [30.97, ""], [31.17, ""], [40.33, "$5,000"], [40.79, ""]],
+    kw=["KAI", "CENAT?", "BLEW", "TURN", "DOWN,", "KID.", "PRISON,", "$5,000", "NEVER", "$10", "MILLION", "HOUSE", "HAND."], emoji=[(7.4, "fire"), (43.2, "flushed"), (67.3, "exploding")]),
+ "luda": dict(hook=["LUDACRIS WANTED", "HIS NUMBER..."], accent=[255, 170, 30], music="595.mp3",
+    pieces=[(8.92, 15.38), (21.20, 22.76), (23.44, 24.94), (27.96, 29.30), (36.07, 39.27), (42.69, 46.33)],
+    kw=["LUDACRIS", "NUMBER,", "MILWAUKEE,", "FREE", "CONCERT", "GRAND", "FINALE.", "VIRAL", "PLANNED."], emoji=[(12.3, "eyes"), (39.0, "fire")]),
+ "ciara": dict(hook=["THE CELEB WHO SHOCKED HIM", "DOING HIS DANCE"], accent=[255, 80, 160], music="349.mp3",
+    pieces=[(2.52, 5.92), (11.73, 11.73), (12.01, 12.59), (15.23, 16.57), (17.11, 17.11), (22.79, 24.92), (26.86, 26.86)],
+    kw=["CIARA.", "CIARA", "PREGNANT.", "CHRIS", "BROWN", "GOATS.", "DANCE"], emoji=[(16.5, "exploding"), (26.9, "goat")]),
+ "drugs": dict(hook=["FROM THE STREETS", "TO GOING VIRAL"], accent=[120, 230, 90], music="122.mp3",
+    pieces=[(10.12, 13.28), (16.54, 19.34), (22.22, 24.22), (26.32, 28.06), (32.50, 33.66), (34.46, 36.77), (39.78, 41.69)],
+    kw=["EASIER", "DRUGS.", "SHOULDER.", "ROBBED.", "NOTHING.", "CITIES", "BOOKED", "ROAD"], emoji=[(13.2, "eyes"), (19.3, "police")]),
+})
+
 FIX = {"nigga": "N*GGA", "niggas": "N*GGAS", "erp": "", "fuck": "F*CK", "fucking": "F*CKING", "shit": "SH*T", "bitch": "B*TCH", "fairway": "FAIR WAY",
        "crawley": "CROWLEY", "dog": "DOG"}

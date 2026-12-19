@@ -19,7 +19,7 @@ for name in sys.argv[1:]:
     s.update({"name": name, "src": f"{C8}/src/{name}.mp4", "words": f"{C8}/w2/{name}.aligned.json", "edl": edl,
               "music": MU + c["music"], "theme": {"accent": c["accent"]},
               "hook_lines": [[c["hook"][0], "white"], [c["hook"][1], "accent"]], "keywords": kw(c["kw"]),
-              "broll": [], "emoji_pops": [{"at": t, "emoji": e} for t, e in c["emoji"]], "fixes": fixes + c.get("fixes", []),
+              "broll": [], "emoji_pops": [{"at": t, "emoji": e} for t, e in c["emoji"]], "fixes": fixes + c.get("fixes", []), "bleep": [[w["s"] - 0.02, w["e"] + 0.02] for w in W if w["w"].lower().startswith(("nigg", "nigger"))],
               "out": f"{C8}/out/{name}.mp4", "start_bing": "586", "start_bing_vol": 0.9, "max_len": 30, "min_len": 10,
               "fit": 0.8, "head_gap": 15, "chin_off": 110, "lock_dx": 0.05, "chin_lock": True, "emoji_dy": 820,
               "hook_focus": "right", "broll_snap": False, "focus_cap": 0.3, "dedupe": True,
