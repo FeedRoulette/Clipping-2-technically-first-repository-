@@ -9,6 +9,9 @@ H = {
     "blind": [(1143.67, 1145.17), (1167.67, 1169.17)],
     "nuclear": [(1285.17, 1286.67), (1309.17, 1310.67), (1354.67, 1356.17)],
     "five": [(1402.67, 1404.17), (1424.17, 1425.67), (1432.67, 1435.17), (1469.17, 1470.67), (1475.67, 1477.17)],
+    "sell": [(1067.625, 1069.125), (1097.125, 1098.625)],
+    "overshare": [(2970.667, 2972.167), (2975.667, 2977.167), (2985.167, 2986.167), (2987.667, 2992.167), (2997.167, 2998.667),
+                  (3022.667, 3027.667), (3061.667, 3063.167)],
     "enough": [(3440.17, 3441.67), (3449.67, 3451.17), (3463.17, 3464.67), (3466.17, 3467.67), (3473.17, 3474.67),
                (3484.17, 3485.67), (3518.17, 3520.67), (3529.17, 3530.67)],
 }
@@ -88,4 +91,22 @@ C = {
                 (3524.52, 3527.60)],                 # I am managing that and it improved like 80 percent.
         kw=["impatience.", "suitcase", "broken,", "lost", "wife's", "relax.", "huge", "argument", "enough,", "right.", "decision", "80", "percent."],
         emoji=[(3514.0, "angry"), (3527.6, "muscle")]),
+    "sell": dict(hook=["WHY YOU CAN'T STAY", "IN LOVE FOREVER"], accent=[255, 120, 190], music="587.mp3",
+        pieces=[(1057.14, 1057.76, {"e": 1058.62}), (1059.56, 1062.66, {"s": 1059.48}),  # (0.9 s pause cut)                  # In North America, we want to feel in love, this infatuation, this obsession,
+                (1069.09, 1072.55, {"s": 1069.13}),  # We're really obsessed about maintaining this feeling.
+                (1073.29, 1078.01),                  # Once you access this feeling, you want to maintain this feeling, but it's just not possible.
+                (1080.99, 1083.13),                  # That's why you can make a lot of money when you sell love,
+                (1083.55, 1087.51)],                 # because you say, no, I have a way to feel love all the time. It's like being young forever.
+        kw=["love,", "infatuation,", "obsession,", "obsessed", "maintain", "possible.", "money", "love", "forever."],
+        emoji=[(1078.0, "no"), (1083.2, "heart")]),
+    "overshare": dict(hook=["OVERSHARING ON A DATE", "ISN'T INTIMACY"], accent=[80, 220, 200], music="595.mp3",
+        pieces=[(2977.62, 2980.66),                  # It's not because you're talking about sexual stuff or about
+                (2981.84, 2984.36),                  # your difficult childhood that it creates intimacy.
+                (2993.22, 2996.70, {"emax": 2997.15}),  # It's a crutch. You want to create something but you don't have the right tool.
+                (2999.07, 3001.26, {"smin": 2998.70}),  # Are we intimate now? No, we're not intimate.
+                (3002.03, 3002.68),                  # I see what you're doing.
+                (3015.71, 3017.99),                  # Men will compliment too much.
+                (3020.39, 3022.15, {"emax": 3022.64})],  # It's an excuse. It's a manipulation process.
+        fixes=[[2993.46, "CRUTCH."]], kw=["sexual", "childhood", "intimacy.", "CRUTCH.", "tool.", "intimate", "doing.", "compliment", "excuse.", "manipulation"],
+        emoji=[(3001.0, "no"), (3021.3, "eyes")]),
 }
