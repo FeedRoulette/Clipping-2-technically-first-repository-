@@ -712,7 +712,8 @@ def main(spec_path):
             ch_p = min(Hs * float(spec.get("focus_cap", 0.62)), shot["fh"] * Hs * 3.2)   # focus_cap < 0.62 = tighter guest crop on wide two-shots
             if spec.get("split_fit"):                    # Dec 21: frame the guest's half like a single camera: pulled back to split_fit,
                 _sf = float(spec["split_fit"])           # face top locked under the title, caption under the chin (one layout per clip)
-                _sh = {"mode": "single", "x": pr[0], "y": pr[1]}
+                _cwf = Hs * OW / OH / _sf / fr.shape[1] / 2 + float(spec.get("split_margin", 0.012))   # half crop width + divider margin
+                _sh = {"mode": "single", "x": max(pr[0], 0.5 + _cwf) if hf == "right" else min(pr[0], 0.5 - _cwf), "y": pr[1]}   # crop never reaches the divider
                 if "splitfocus" not in _layout:
                     _fb = face_boxes(compose_fit(fr, _sh, _sf))
                     if _fb:
@@ -926,6 +927,8 @@ def main(spec_path):
                     _sfl = _layout.get("splitfocus")
                     _sfc = min(cap_hi - 110, _sfl[2] + _sfl[1] + float(spec.get("chin_off", -30))) if _sfl else None
                     _cap_ci, _cap_target, _hit = ci, float(spec.get("split_cap_y", _spk_cap_y or _sfc or 1330)), False
+                    if _sfc and _spk_cap_y is None:
+                        _spk_cap_y = float(_sfc)                 # b-roll right after a split-only opening keeps this height (it jumped to 960)
                     s, rot = 1.0, 0.0
                 elif _br_full and _spk_cap_y is not None and spec.get("fixed_caps", True):
                     _cap_ci, _cap_target, _hit = ci, _spk_cap_y, False   # b-roll over a wide/host shot used THAT shot's layout -> caption jumped ~300px

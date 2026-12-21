@@ -15,7 +15,7 @@ H = {
 C = {
     "namibia": dict(hook=["HE CRASHED 10 TIMES", "CROSSING THE DESERT"], accent=[255, 170, 40], music="595.mp3",
         pieces=[(217.59, 218.71, {"s": 217.47}),                    # I crashed like 10 times.
-                (183.06, 184.86), (185.84, 188.00),  # The goal was to cross Namibia on paramotor. No one has ever done it before, it's really hard.
+                (182.90, 184.86), (185.84, 188.00),  # The goal was to cross Namibia on paramotor. No one has ever done it before, it's really hard.
                 (210.73, 211.21),                    # We didn't succeed.
                 (215.05, 215.05), (215.83, 217.33, {"emax": 217.47}),  # My [uh] engine was failing all the time.
                 (221.29, 223.68),                    # There's nothing over there, so nobody's gonna help you.
