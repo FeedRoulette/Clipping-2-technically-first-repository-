@@ -9,7 +9,7 @@ from pathlib import Path
 spec_p = Path(sys.argv[1]); code = Path(__file__).parent
 MAX_FRAMES = 8                    # ~0.3 s of overlap allowed (single-frame detector noise at cuts)
 for attempt in range(2):
-    subprocess.run([sys.executable, str(code / "make3.py"), str(spec_p)], check=True)
+    subprocess.run([sys.executable, str(code / "render.py"), str(spec_p)], check=True)
     spec = json.load(open(spec_p))
     log = json.load(open(str(spec["out"]) + ".faces.json"))
     intr, n = log.get("max_chin_intrusion_px", -999), len(log.get("caption_on_face", []))

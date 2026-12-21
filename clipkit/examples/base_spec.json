@@ -1,0 +1,9 @@
+{
+ "_note": "Base style template (replaces the lost /tmp g1_v6_g_salt.json). Campaign builders load this, then override per clip.",
+ "edit": "v3", "pause": 0.4, "bottom_fade": 420, "grade": [1.06, 4, 0.95, 1.1],
+ "music_db": -17, "duck_ratio": 2.5, "music_const_db": -26,
+ "drop_at": [], "punch": [], "fixes": [],
+ "start_bing": "586", "start_bing_vol": 0.9, "max_len": 41, "min_len": 15,
+ "outro": {"text": ["FOLLOW FOR MORE", "insights"]},
+ "speed": 1.1, "dedupe": true, "sr": false, "fix_edges": false
+}

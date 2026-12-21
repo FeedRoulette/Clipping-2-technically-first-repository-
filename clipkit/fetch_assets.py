@@ -10,7 +10,7 @@ MUSIC = {122: "Slow Rain (moody beat)", 349: "Basketball Training (energetic)", 
          595: "Secret Garden (playful)", 22: "Piano Reflections (sad piano)"}
 SFX = {1489: "whoosh (b-roll in)", 2358: "pop (emoji)", 1143: "boom (impact / first frame)",
        2568: "interface click tone (caption key-word tick)", 1125: "typewriter soft click (name-tag reveal)",
-       2182: "low thump (layered into snapD start hit)"}
+       2182: "low thump (layered into snapD start hit)", 586: "start bell (frame 0, vol 0.9)"}
 STOCK = {  # id: what it shows
     46991: "bitcoin stack", 38731: "golden bitcoins", 47799: "bitcoin circuit", 45704: "bitcoin + cash + chart",
     18305: "banknotes falling", 18249: "$100 bills rotating", 47005: "pile of cash", 9520: "dollars falling",

@@ -9,13 +9,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 sys.path.insert(0, str(Path(__file__).parent))
-import make as M
+import editor as M
 
 CODE = Path(__file__).parent
 CAP_FONT = str(CODE / "fonts" / "Montserrat-Black.ttf")
 HOOK_FONT = str(CODE / "fonts" / "Anton-Regular.ttf")
 EMOJI = CODE / "emoji"
-SFX = Path("/tmp/claude-0/v2/sfx")
+SFX = CODE / "assets" / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
 _grade_lut = None

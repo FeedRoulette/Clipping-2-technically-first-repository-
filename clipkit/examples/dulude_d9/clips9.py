@@ -1,0 +1,91 @@
+"""Guillaume Dulude on Pantelis (Dec 21, 65 min). Pieces = (first word start, last word start[, {emax/smin}]) in episode s.
+broll = (first piece idx, last piece idx, stock file in d9/stock, offset s) -> full-screen insert exactly on piece edges.
+H = host-only camera shots (cuts.txt + frame sheets); mk9 flags any that show under Guillaume's words."""
+D9 = "/tmp/claude-0/s/875476344105/scratchpad/d9"
+H = {
+    "namibia": [(175, 177.67), (190.17, 191.67), (237.67, 239.67)],
+    "lovewife": [(997.17, 998.67), (1012.67, 1016.17), (1017.67, 1019.17), (1043.12, 1046)],
+    "firstdate": [(2790, 2793.17), (2803.17, 2804.67), (2816.67, 2818.17), (2819.67, 2829.17), (2841.17, 2842.67), (2854.67, 2856)],
+    "blind": [(1143.67, 1145.17), (1167.67, 1169.17)],
+    "nuclear": [(1285.17, 1286.67), (1309.17, 1310.67), (1354.67, 1356.17)],
+    "five": [(1402.67, 1404.17), (1424.17, 1425.67), (1432.67, 1435.17), (1469.17, 1470.67), (1475.67, 1477.17)],
+    "enough": [(3440.17, 3441.67), (3449.67, 3451.17), (3463.17, 3464.67), (3466.17, 3467.67), (3473.17, 3474.67),
+               (3484.17, 3485.67), (3518.17, 3520.67), (3529.17, 3530.67)],
+}
+C = {
+    "namibia": dict(hook=["HE CRASHED 10 TIMES", "CROSSING THE DESERT"], accent=[255, 170, 40], music="595.mp3",
+        pieces=[(217.59, 218.71),                    # I crashed like 10 times.
+                (183.06, 184.86), (185.84, 188.00),  # The goal was to cross Namibia on paramotor. No one has ever done it before, it's really hard.
+                (210.73, 211.21),                    # We didn't succeed.
+                (215.05, 215.05), (215.83, 217.33),  # My [uh] engine was failing all the time.
+                (221.29, 223.68),                    # There's nothing over there, so nobody's gonna help you.
+                (229.28, 232.58)],                   # It took us like three months and we were supposed to do it in three weeks.
+        kw=["crashed", "10", "Namibia", "paramotor", "No", "succeed", "engine", "failing", "nothing", "nobody's", "help", "months", "weeks"],
+        emoji=[(218.3, "boom"), (230.0, "skull")],
+        broll=[(6, 6, "4149.mp4", 1.0)]),
+    "lovewife": dict(hook=["I ASKED TRIBESMEN", "\"DO YOU LOVE YOUR WIFE?\""], accent=[255, 90, 120], music="595.mp3",
+        pieces=[(1001.76, 1003.74),                  # Do you love your wife? I ask a man.
+                (1005.92, 1006.16), (1007.14, 1007.37), (1008.23, 1008.81),  # I need translator / and they discuss / for 15 minutes.
+                (1009.21, 1010.65),                  # I'm like, that's such an easy question.
+                (1012.75, 1014.49),                  # He's like, it's easy for you to know how annoying this bitch is.  (host shot -> b-roll)
+                (1023.79, 1024.71), (1027.65, 1028.49),  # And I come back and say / do you really love?
+                (1029.35, 1031.82),                  # And they're like, what the hell? What do you mean?
+                (1035.18, 1036.52),                  # They're like, I don't know.
+                (1038.74, 1040.62)],                 # Yeah, I love her. She's my wife.
+        kw=["love", "wife?", "15", "minutes.", "easy", "annoying", "B*TCH", "really", "hell?", "know.", "wife."],
+        fixes=[[1014.25, "B*TCH"]], emoji=[(1014.3, "joy"), (1036.0, "thinking")],
+        broll=[(5, 5, "40601.mp4", 2.0)]),
+    "firstdate": dict(hook=["WHY YOUR FIRST DATE", "NEVER GETS A SECOND"], accent=[90, 200, 255], music="587.mp3",
+        pieces=[(2799.40, 2800.54),                  # Men talk the whole date.
+                (2801.68, 2802.92, {"emax": 2803.16}),                  # They speak all the time.
+                (2805.49, 2806.91),                  # The main feedback I have from
+                (2808.59, 2809.39),                  # women that go on dates
+                (2811.71, 2812.25),                  # it didn't really click.
+                (2812.57, 2812.87), (2813.27, 2814.05),  # It was just / talking all the time.
+                (2833.45, 2836.01),                  # They don't know when to listen. They don't know how to shine.
+                (2843.60, 2847.84),                  # How do you create this intimacy where you want to see each other again on the second date?
+                (2848.44, 2849.72)],                 # It's a very precise dance.
+        kw=["whole", "date.", "speak", "feedback", "women", "click.", "talking", "listen.", "shine.", "intimacy", "second", "dance."],
+        emoji=[(2812.2, "yawning_face")]),
+    "blind": dict(hook=["LOVE IS BLIND", "THE RELATIONSHIP ISN'T"], accent=[200, 120, 255], music="587.mp3",
+        pieces=[(1162.67, 1165.51),                  # Love is blind, but not the relationship.
+                (1166.81, 1170.03),                  # The relationship starts after they see each other. (host shot -> b-roll)
+                (1170.73, 1172.83),                  # When they don't see each other, they're in love.
+                (1181.45, 1185.15),                  # Love is a projection. It's something you build yourself.
+                (1188.66, 1189.14),                  # You need a story.
+                (1199.56, 1204.68)],                 # It's going to break my heart to say that, but you don't even need a human to feel in love.
+        kw=["blind,", "relationship.", "see", "love.", "projection.", "yourself.", "story.", "heart", "human"],
+        emoji=[(1200.4, "broken_heart")],
+        broll=[(1, 1, "4636.mp4", 1.0)]),
+    "nuclear": dict(hook=["THE BIGGEST DIVORCES", "WERE THE CRAZIEST LOVERS"], accent=[255, 60, 60], music="595.mp3",
+        pieces=[(1333.73, 1340.27),                  # The biggest divorces are people that are crazy and obsessed with each other.
+                (1293.92, 1296.18),                  # If I'm in love with you, I have this whole potential of energy.
+                (1313.59, 1315.19),                  # If you betray me,
+                (1326.79, 1331.81),                  # it's nuclear energy, but it will flip on the other side of the coin, which will be hate.
+                (1348.06, 1349.72),                  # You will have a nuclear war
+                (1351.52, 1352.72)],                 # and it can flip back in love.
+        kw=["biggest", "divorces", "crazy", "obsessed", "love", "energy.", "betray", "nuclear", "hate.", "war", "flip", "love."],
+        emoji=[(1349.5, "boom")]),
+    "five": dict(hook=["IF YOU'RE A 5", "YOU WON'T DATE A 9"], accent=[120, 230, 120], music="587.mp3",
+        pieces=[(1457.09, 1461.45),                  # If you're a five, you're not going to select a nine because the chances of rejection are too high.
+                (1462.89, 1464.40),                  # Your brain will just not let you.
+                (1465.20, 1465.50),                  # You're not saying
+                (1467.08, 1468.26),                  # I am dating Rihanna
+                (1469.96, 1470.60),                  # this year, it's going to happen. (host shot -> b-roll over both)
+                (1440.79, 1442.59), (1444.31, 1447.71),  # Most of the time men and women / will select each other with the same kind of hierarchy number.
+                (1451.23, 1452.01)],                 # It's called a match hypothesis.
+        kw=["five,", "nine", "rejection", "brain", "Rihanna", "year,", "same", "hierarchy", "match", "hypothesis."],
+        emoji=[(1468.3, "joy")],
+        broll=[(3, 4, "51657.mp4", 3.0)]),
+    "enough": dict(w="coffee", hook=["HIS WIFE SAID", "\"THAT'S ENOUGH\""], accent=[255, 200, 60], music="595.mp3",
+        pieces=[(3436.14, 3437.16), (3438.20, 3438.96, {"emax": 3440.14}),  # What I'm working on for the last / two years is impatience.
+                (3497.01, 3499.27),                  # My suitcase is broken, they have lost these things.
+                (3488.15, 3489.17), (3489.65, 3490.03), (3490.55, 3491.55), (3492.51, 3493.35),  # These are the moments where / I have to / hold my wife's hand / no, relax.
+                (3509.83, 3511.82),                  # We got into a huge argument two years ago
+                (3512.20, 3514.72),                  # and she was like, that's enough, I'm not putting up with this.
+                (3517.12, 3518.00, {"emax": 3518.16}),  # but she was right.
+                (3522.30, 3523.16),                  # I took the decision right there.
+                (3524.52, 3527.60)],                 # I am managing that and it improved like 80 percent.
+        kw=["impatience.", "suitcase", "broken,", "lost", "wife's", "relax.", "huge", "argument", "enough,", "right.", "decision", "80", "percent."],
+        emoji=[(3514.0, "rage"), (3527.6, "muscle")]),
+}

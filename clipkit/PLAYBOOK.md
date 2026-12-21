@@ -914,3 +914,10 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   runs (histogram vs a speaker frame); `cutaway_patch.py SRC OUT a,b,donor ...` swaps the picture in [a,b) for the speaker's
   own camera from a nearby donor span (audio untouched). Check the donor span is ALL speaker (run cutaway_find on it), widen
   windows ~0.05 s each side, re-run cutaway_find on the patched file: only the other person's OWN lines may remain.
+
+## New container setup (Dec 21)
+- `setup.sh` can fail building docopt (from num2words): run `pip install --upgrade setuptools` first, then install packages one by one.
+- The start bell is Mixkit sfx 586: `fetch_assets.py` now fetches it into assets/sfx.
+- The renderer is `render.py` (uses `editor.py`); the base spec template is `examples/base_spec.json` (end card + full-length music on).
+- Mixkit tag pages can return a Cloudflare challenge. Direct video URLs (`assets.mixkit.co/videos/ID/ID-720.mp4`) still work, so keep a list of known IDs.
+- mk9 pieces take an optional `{"emax"/"smin"}` clamp, so a piece can stop before a host-only shot starts. mk9 also flags any host shot left visible that is not under B-roll.
