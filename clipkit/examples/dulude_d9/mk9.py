@@ -18,18 +18,20 @@ for name in sys.argv[1:]:
         if j + 1 < len(W): e = min(e, W[j + 1]["s"] - 0.01)
         if "emax" in o: e = min(e, o["emax"])        # stop before a host-only shot starts
         if "smin" in o: s = max(s, o["smin"])        # start after a host-only shot ends
+        if "e" in o: e = o["e"]                      # hard end (aligner cut a word's tail short)
+        if "s" in o: s = o["s"]                      # hard start (aligner squeezed a short word, e.g. "I", into the previous word)
         edl.append([round(s, 3), round(e, 3)])
     s = json.load(open(CK + "/examples/base_spec.json")); s.pop("_note", None)
     s.update({"name": name, "src": c.get("src", f"{D9}/ep.mp4"), "words": f"{D9}/w2/{c.get('w', name)}.aligned.json", "edl": edl,
               "music": MU + c["music"], "theme": {"accent": c["accent"]},
               "hook_lines": [[c["hook"][0], "white"], [c["hook"][1], "accent"]], "keywords": kw(c["kw"]),
-              "broll": [], "emoji_pops": [{"at": t, "emoji": e} for t, e in c.get("emoji", [])], "fixes": c.get("fixes", []),
+              "broll": [], "emoji_pops": [{"at": t, "emoji": e} for t, e in c.get("emoji", [])], "fixes": [[(lambda w: w.get("s_ws", w["s"]))(min(W, key=lambda w: abs(w["s"] - t))), x] for t, x in c.get("fixes", [])],
               "out": f"{D9}/out/{name}.mp4", "fit": 0.8, "head_gap": 15, "chin_off": 110, "lock_dx": 0.05, "chin_lock": True,
               "emoji_dy": 820, "hook_focus": "right", "broll_snap": False, "focus_cap": 0.3,
-              "broll_min_t": 3.4,
+              "broll_min_t": 3.4, "lock_dfh": 0.15, "broll_hard": True,
               "bleep": [[w["s"] - 0.02, w["e"] + 0.02] for w in W if w["w"].lower().strip(",.?!").startswith("nigg")]})
     s["broll"] = [dict({"from": edl[i][0], "to": edl[j][1], "file": D9 + "/stock/" + f, "offset": off, "style": "full"},
-                       **({"pad_out": 0.05} if len(b) < 5 else b[4])) for b in c.get("broll", []) for i, j, f, off in [b[:4]]]
+                       **({"pad_out": 0.17} if len(b) < 5 else b[4])) for b in c.get("broll", []) for i, j, f, off in [b[:4]]]
     s["segments"] = s["edl"]
     # host-only shots (from cuts.txt + frame sheets) that land in the EDL and are not under b-roll = listener cutaway -> FAIL
     cov = [(edl[b[0]][0], edl[b[1]][1]) for b in c.get("broll", [])]

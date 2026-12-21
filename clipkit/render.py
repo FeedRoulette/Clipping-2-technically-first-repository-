@@ -12,9 +12,9 @@ sys.path.insert(0, str(Path(__file__).parent))
 import editor as M
 
 CODE = Path(__file__).parent
-CAP_FONT = str(CODE / "fonts" / "Montserrat-Black.ttf")
-HOOK_FONT = str(CODE / "fonts" / "Anton-Regular.ttf")
-EMOJI = CODE / "emoji"
+CAP_FONT = str(CODE / "assets" / "fonts" / "Montserrat-Black.ttf")
+HOOK_FONT = str(CODE / "assets" / "fonts" / "Anton-Regular.ttf")
+EMOJI = CODE / "assets" / "emoji"
 SFX = CODE / "assets" / "sfx"
 OW, OH, FPS = M.OW, M.OH, M.FPS
 _bf_mask = None
@@ -31,7 +31,7 @@ HOOK_DROP = 430
 PALETTE = [(34, 197, 94), (139, 92, 246), (249, 115, 22), (236, 72, 153), (14, 165, 233)]
 YEL = (255, 230, 0)
 THEME = {"accent": None, "cap_style": "box"}   # cap_style "ghost" (Dec 16): no box, thinner letters - for clips where captions must sit on the face
-CAP_FONT_THIN = str(CODE / "fonts" / "Montserrat-VF.ttf")            # set per spec: {"accent": [r,g,b]} -> brand colour theme
+CAP_FONT_THIN = str(CODE / "assets" / "fonts" / "Montserrat-VF.ttf")            # set per spec: {"accent": [r,g,b]} -> brand colour theme
 _f = {}
 
 
@@ -142,7 +142,7 @@ def face_boxes(img):
     """speaker faces in a 1080x1920 frame as (x0, y0, x1, y1), padded to include forehead and chin"""
     global _fdet
     if _fdet is None:
-        _fdet = cv2.FaceDetectorYN.create(str(M.CODE / "yunet.onnx"), "", (270, 480), 0.6, 0.3, 50)
+        _fdet = cv2.FaceDetectorYN.create(str(M.ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (270, 480), 0.6, 0.3, 50)
     _fdet.setInputSize((270, 480))
     d = _fdet.detect(cv2.resize(img, (270, 480)))[1]
     out = []
@@ -725,6 +725,8 @@ def main(spec_path):
         lk = ("clip", shot["mode"], shot.get("cam", 0))
         fb0 = face_boxes(img)
         _br_on = any(b0 <= t < b1 for b0, b1, *_ in brolls)
+        if _br_on or shot["mode"] == "split":             # Dec 21: the held frame is from BEFORE the b-roll / another camera ->
+            _prev_base, _nf_run = None, 0                  # holding it on the b-roll fade-out showed a 1-frame sliver of the old shot
         if not _br_on and shot["mode"] != "split":
             if not fb0 and _prev_base is not None and _nf_run < 3:   # speaker vanishes for 1-3 frames (bad frame at a camera cut): hold
                 img, fb0, _nf_run = _prev_base.copy(), _prev_fb0, _nf_run + 1
@@ -805,7 +807,7 @@ def main(spec_path):
             if prev_key is not None and t - key_start < 3 / FPS and _held is not None and i not in _hold_frames:
                 global _fdet
                 if _fdet is None:
-                    _fdet = cv2.FaceDetectorYN.create(str(M.CODE / "yunet.onnx"), "", (270, 480), 0.6, 0.3, 50)
+                    _fdet = cv2.FaceDetectorYN.create(str(M.ASSETS / "models" / "face_detection_yunet_2023mar.onnx"), "", (270, 480), 0.6, 0.3, 50)
                 _sm = cv2.resize(img, (270, 480))
                 if _fdet.detect(_sm)[1] is None:          # mid-dissolve / empty frame: keep the last good picture
                     _hold_frames.add(i)
@@ -857,7 +859,7 @@ def main(spec_path):
                 zz = ((1.25 - 0.25 * ease_back(u, 1.2)) if u < 1 else 1.0 + 0.06 * (t - t0) / max(0.1, t1 - t0)) if spec.get("broll_zoom", False) else 1.0   # NO zoom by default (user: no zooms/punch-ins)
                 full = M.cover(fb, OW, OH, zz)
                 # click/swoosh style = HARD cuts both ways (Dec 7: the sideways smear + 80 ms crossfade read as jitter)
-                a = 1.0 if spec.get("broll_sfx") else min(1.0, (t1 - t) / 0.08)
+                a = 1.0 if (spec.get("broll_sfx") or spec.get("broll_hard")) else min(1.0, (t1 - t) / 0.08)   # broll_hard (Dec 21): the fade frame showed the speaker frame without its layout (1 zoomed frame)
                 img = full if a >= 1 else cv2.addWeighted(full, a, img, 1 - a, 0)
                 img = np.ascontiguousarray(img)
                 continue
