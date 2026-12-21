@@ -921,3 +921,11 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
 - The renderer is `render.py` (uses `editor.py`); the base spec template is `examples/base_spec.json` (end card + full-length music on).
 - Mixkit tag pages can return a Cloudflare challenge. Direct video URLs (`assets.mixkit.co/videos/ID/ID-720.mp4`) still work, so keep a list of known IDs.
 - mk9 pieces take an optional `{"emax"/"smin"}` clamp, so a piece can stop before a host-only shot starts. mk9 also flags any host shot left visible that is not under B-roll.
+- Split-screen podcasts (host left / guest right): use `hook_focus` + `split_fit: 0.8` + `focus_cap: 0.62`. `focus_cap 0.3`
+  zoomed about 1.7× into the guest half (forehead cut off, caption on the mouth). split_fit frames the half like a single camera.
+- B-roll exits: `broll_hard: true` + `pad_out` >= 0.17 at 24 fps (pads under 3.2 frames get snapped back onto the join).
+  The 2-frame fade-out showed one speaker frame without its layout (zoomed): a visible glitch.
+- Camera maps from 2 fps sampling are fine for planning. Use frame-diff (d9/sw.py) for exact switch times.
+- Caption `fixes` match on the word's Whisper start (`s_ws`), not the aligned `s`. mk9 converts this automatically.
+- The aligner squeezes short words ("I", "we") into the previous word, which drops them at a cut. Always re-transcribe the
+  rendered clip and compare it to the intended text. Fix with the piece's `{"s": ...}` / `{"e": ...}` overrides, using RMS to place them.
