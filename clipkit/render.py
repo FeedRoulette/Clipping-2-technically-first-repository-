@@ -111,7 +111,7 @@ def off_face(cx, cy, w, h, fbs, lo, hi):
     return cy
 
 
-def compose_fit(fr, shot, zf):
+def compose_fit(fr, shot, zf, dy=0):
     if zf >= 1.0 or shot["mode"] == "split":
         return M.compose(fr, shot, max(zf, 1.0) if shot["mode"] != "split" else zf)
     H, W = fr.shape[:2]
@@ -125,9 +125,10 @@ def compose_fit(fr, shot, zf):
     bgsrc = M.warp(fr, cx, H / 2, cw, H, OW, min(OH, int(round(OW * H / cw))))
     bg = cv2.resize(cv2.GaussianBlur(cv2.resize(bgsrc, (OW // 12, max(2, bgsrc.shape[0] // 12))), (0, 0), 2.0), (OW, OH))
     out = (bg * 0.5).astype(np.uint8)
-    y0 = (OH - sh) // 3
+    y0 = (OH - sh) // 3 + int(round(dy))           # dy: move the pulled-back panel down (split_fit: face top under the title)
     x0 = (OW - ow_) // 2
-    out[y0:y0 + sh, x0:x0 + ow_] = small
+    a0, a1 = max(0, y0), min(OH, y0 + sh)
+    out[a0:a1, x0:x0 + ow_] = small[a0 - y0:a1 - y0]
     return out
 
 
@@ -709,7 +710,20 @@ def main(spec_path):
             Hs = fr.shape[0]
             pr = sorted([(shot["x1"], shot["y1"]), (shot["x2"], shot["y2"])])[1 if hf == "right" else 0]
             ch_p = min(Hs * float(spec.get("focus_cap", 0.62)), shot["fh"] * Hs * 3.2)   # focus_cap < 0.62 = tighter guest crop on wide two-shots
-            img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
+            if spec.get("split_fit"):                    # Dec 21: frame the guest's half like a single camera: pulled back to split_fit,
+                _sf = float(spec["split_fit"])           # face top locked under the title, caption under the chin (one layout per clip)
+                _sh = {"mode": "single", "x": pr[0], "y": pr[1]}
+                if "splitfocus" not in _layout:
+                    _fb = face_boxes(compose_fit(fr, _sh, _sf))
+                    if _fb:
+                        _dy = max(-400.0, min(760.0, hook_bottom + float(spec.get("head_gap", 8)) - min(b[1] for b in _fb)))
+                        _layout["splitfocus"] = [_sf, _dy, max(b[3] for b in _fb), 0]   # same shape as a single-camera layout:
+                        print(f"  split_fit layout @ {t:.2f}s: fit {_sf:.2f} drop {_dy:.0f} chin {_layout['splitfocus'][2] + _dy:.0f}", flush=True)
+                img = compose_fit(fr, _sh, _sf)          # the shared drop step below moves it under the title
+                if "splitfocus" in _layout:
+                    _cur_lay = _layout["splitfocus"]
+            else:
+                img = M.compose(fr, {"mode": "single", "x": pr[0], "y": pr[1]}, max(1.002, Hs / (2.0 * ch_p)) * (1 + pz))
             if face_boxes(img):                          # Dec 15: at a camera switch the decoded frame can already be the NEXT camera
                 _hf_prev = img.copy()                    # while the shot is still the two-shot -> crop lands on black. Hold the last good frame.
             else:
@@ -909,7 +923,9 @@ def main(spec_path):
                 if not _br_on and shot["mode"] != "split" and _lay_cap_y is not None:
                     _spk_cap_y = float(_lay_cap_y)               # Dec 10: remember the SPEAKER's caption height
                 if hf and shot["mode"] == "split" and t < hook_end + 0.3 and not _br_full:   # Dec 15: guest-only crop of a split shot -> fixed height under the chin (it fell back to ABOVE the face)
-                    _cap_ci, _cap_target, _hit = ci, float(spec.get("split_cap_y", _spk_cap_y or 1330)), False
+                    _sfl = _layout.get("splitfocus")
+                    _sfc = min(cap_hi - 110, _sfl[2] + _sfl[1] + float(spec.get("chin_off", -30))) if _sfl else None
+                    _cap_ci, _cap_target, _hit = ci, float(spec.get("split_cap_y", _spk_cap_y or _sfc or 1330)), False
                     s, rot = 1.0, 0.0
                 elif _br_full and _spk_cap_y is not None and spec.get("fixed_caps", True):
                     _cap_ci, _cap_target, _hit = ci, _spk_cap_y, False   # b-roll over a wide/host shot used THAT shot's layout -> caption jumped ~300px

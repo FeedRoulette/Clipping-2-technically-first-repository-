@@ -81,10 +81,10 @@ C = {
         pieces=[(3436.14, 3437.16), (3438.20, 3438.96, {"emax": 3440.14}),  # What I'm working on for the last / two years is impatience.
                 (3497.01, 3499.27),                  # My suitcase is broken, they have lost these things.
                 (3488.15, 3489.17), (3489.65, 3490.03), (3490.55, 3491.55), (3492.51, 3493.35),  # These are the moments where / I have to / hold my wife's hand / no, relax.
-                (3509.83, 3511.82),                  # We got into a huge argument two years ago
+                (3509.83, 3511.82, {"s": 3509.66}),                  # We got into a huge argument two years ago
                 (3512.20, 3514.72),                  # and she was like, that's enough, I'm not putting up with this.
                 (3517.12, 3518.00, {"emax": 3518.16}),  # but she was right.
-                (3522.30, 3523.16),                  # I took the decision right there.
+                (3522.24, 3523.16, {"s": 3522.03}),                  # I took the decision right there.
                 (3524.52, 3527.60)],                 # I am managing that and it improved like 80 percent.
         kw=["impatience.", "suitcase", "broken,", "lost", "wife's", "relax.", "huge", "argument", "enough,", "right.", "decision", "80", "percent."],
         emoji=[(3514.0, "angry"), (3527.6, "muscle")]),
