@@ -15,9 +15,10 @@ G = {  # Gary-only camera shots (shot sheets c10/ss) inside the chosen ranges
 C = {
     "never": dict(w="neverx", hook=["His best team could have quit after 9/11.", "Instead, they showed up at his home"],
         pieces=[(507.87, 508.47), (510.11, 511.45),                      # They all stand up and they surround me and they say we're never leaving.
-                (438.87, 441.41), (442.33, 447.56),                      # So my LA office, it's my best office. These guys are outrageously successful producers in equity...
+                (438.87, 441.41, {"e": 442.10}), (442.33, 444.51, {"e": 445.00}), (446.08, 447.56, {"s": 445.98}),  # So my LA office, it's my best office. These guys are outrageously successful producers in equity...
+                                                                         # (his "okay?" fillers at 442.16 + 445.36 cut; the aligner had no words for them, large-v3 timings)
                 (467.70, 471.00),                                        # They could go across the street. They could work for anybody and make tons of dough.
-                (471.80, 474.46), (475.44, 477.68), (478.72, 481.02), (481.50, 484.98),  # And I know what they're gonna do ... I'm screwed.
+                (471.80, 474.46), (475.44, 477.68, {"e": 477.99}), (478.72, 481.02), (481.50, 484.98),   # "you know" 477.98-478.68 cut  # And I know what they're gonna do ... I'm screwed.
                 (485.66, 485.66), (486.88, 487.32),                      # So we have this memorial.
                 (488.29, 489.08), (490.99, 492.13),                      # It's a monstrous thing, incredibly emotional and brutal.
                 (492.89, 493.57), (495.55, 496.03), (497.27, 498.41), (499.23, 500.01),  # So I go back to my apartment, they're all there, the whole office, 12 guys, and they're all in my living room.
@@ -30,7 +31,7 @@ C = {
                 (546.64, 549.06), (550.98, 552.60),                      # The only way a guy like me can rebuild, you gotta realize it's on the shoulders of other people.
                 (553.20, 559.34, {"emax": 559.50})],                     # If anybody says, oh Howard, you did it, it's like, no, no. What we did is you reap the seeds that you sow.
         kw=["never", "leaving", "best", "anybody", "screwed", "12", "heart", "superheroes", "million", "thousand", "families", "rebuild", "shoulders", "sow"],
-        broll=[(21, 22, "cov1.mp4", 0.3)]),
+        broll=[(22, 23, "cov1.mp4", 0.3)]),
     "pct": dict(hook=["His employees gave part of their pay", "to 9/11 families they never met.", "So he gave them part of his company"],
         pieces=[(1707.64, 1709.86), (1710.86, 1712.12), (1712.76, 1715.96),  # How do I go forward in my life and try to become a successful guy when I have all my employees, they all gave 25% of their pay.
                 (1718.82, 1720.58),                                      # So I employed someone for 200 grand.
@@ -38,11 +39,11 @@ C = {
                 (1728.96, 1732.71), (1733.41, 1734.21),                  # So that person's giving $350,000 to my families. And they didn't even know them.
                 (1738.93, 1741.27),                                      # So I got all these employees, they're just fantastic human beings.
                 (1742.11, 1744.37), (1745.53, 1748.35), (1748.85, 1749.31),  # How do I go on with my life, become some rich guy when I have all these people give that? So I can't do it. So here's what I do.
-                (1750.55, 1754.17), (1755.11, 1762.11),                  # It's 2008 ... the financial crisis. But my company's strong enough ... But it's a weird IPO.
+                (1750.55, 1754.17, {"e": 1754.44}), (1755.11, 1762.11),   # Gary's "yep" 1754.44-1754.72 cut                  # It's 2008 ... the financial crisis. But my company's strong enough ... But it's a weird IPO.
                 (1763.45, 1763.61), (1765.29, 1767.61),                  # I give those employees 15% of the company from mine.
                 (1768.55, 1769.19), (1770.27, 1770.59),                  # I just give it to them in the IPO.
                 (1778.65, 1779.64), (1781.42, 1782.48),                  # And then of course I double it, because they saved my life.
-                (1784.76, 1785.60), (1786.14, 1786.14), (1786.92, 1788.56),  # My insides were shredded and it was them who sewed it back together again.
+                (1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # My insides were shredded and it was them who sewed it back together again. ("sh" onset 1786.09 by RMS: aligner start clipped it -> "dreaded")
                 (1791.00, 1792.36),                                      # My employees, they own 30% of the company.
                 (1793.84, 1794.24), (1795.86, 1796.40), (1797.50, 1798.46), (1799.58, 1799.58)],  # What do they own now? 30% of the company. What was my turnover like? Zero.
         kw=["25%", "200", "350,000", "know", "fantastic", "rich", "2008,", "IPO.", "15%", "double", "saved", "life.", "30%", "Zero."],
@@ -82,7 +83,7 @@ C = {
         broll=[(13, 13, "cov2.mp4", 0.3)], speed=1.05),
     "msft": dict(hook=["After 9/11 his firm's systems were gone.", "Then Microsoft and Cisco", "showed up for free"],
         pieces=[(1158.66, 1160.26),                                      # Right after 9/11, we have passwords.
-                (1165.92, 1167.68), (1168.58, 1168.74),                  # We have a password depository at the firm
+                (1165.92, 1166.20, {"e": 1166.76}), (1167.68, 1167.68, {"s": 1167.66, "e": 1168.36}), (1168.58, 1168.74),  # We have a password depository at the firm ("uh" 1166.62-1167.22 cut, large-v3 + RMS)
                 (1171.27, 1174.91),                                      # and then we had offsite under Two World Trade Center, by the way, 15 minute walk.
                 (1175.95, 1180.93),                                      # So everybody's dead, the repository's dead and the offsite repository is destroyed.
                 (1181.63, 1182.07), (1183.27, 1184.75),                  # So you know what we did? Microsoft sent me 50 people

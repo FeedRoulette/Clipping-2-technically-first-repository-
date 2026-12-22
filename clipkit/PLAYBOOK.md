@@ -953,3 +953,10 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
 - Whisper splits "25 %" and "$350 ,000" into two tokens. mk10 merges them into one caption word automatically.
 - The small-model re-transcription can hallucinate words at the end of a clip ("Of course"). Re-check a doubtful tail
   with large-v3-turbo on the last 4 s before cutting anything.
+- ALWAYS re-transcribe the rendered clip with large-v3-turbo (`c10/tools/txl.py`, kept as `examples/lutnick_c10/txl.py`).
+  The aligner has no words for fillers ("okay?", "uh", "yep", "you know"), so a piece end silently runs on through them.
+  This campaign caught 4 of those plus a clipped "sh" ("shredded" -> "dreaded") that the small model missed or misheard.
+  Fix with `{"e": ...}` / `{"s": ...}` from the large model's word times, checked against RMS at 25–50 ms.
+- Long renders: queue at most 2. Chain with `while pgrep -f "render_clear.py SPEC"`; grepping done.txt raced and started a 3rd.
+- Delivered Dec 22 (Part 2): 1 never leaving 59 s, 2 they saved my life 53 s, 3 killed with kindness 35 s,
+  4 $92 million 35 s, 5 Microsoft + Cisco 35 s. Not cut: dinner/double stake (3 Gary cutaways), hired 4,000 (too short), pivot, pick one thing.
