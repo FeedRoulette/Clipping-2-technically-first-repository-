@@ -939,7 +939,10 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
 - Positive framing only: no allegations, hostile questions or "destroyed" framing in hooks. Tragedy is never the selling point.
 - Builder: `examples/lutnick_c10/mk10.py` + `clips10.py`. White sentence-case hook boxes (`hook_lines` all "white",
   `hook_max` 70); name line = `logo` PNG (cy 1640, width 720; captions stop above it); music 587 with `music_start` 30;
-  `fit` 0.66 + `chin_off` 170 (at fit 0.8 the bearded face filled the frame and captions sat on the chin -> ghost fallback).
+  `fill: true` + `fit` 1.0 + `split_fit` 1.0 + `hook_max` 50 + `hook_top` 150 + `chin_off` 190 + `bottom_fade` 220.
+  The brief wants "full screen 9:16, no black bars". Any fit < 1, and any `drop`, shrinks or shifts the 16:9 frame and pads the
+  gap with a dark blur, which reads as a black bar (fit 0.62 left ~15% dark at the bottom). `fill` (render.py, Dec 22) forces
+  drop 0 and only allows zooming in. The compact hook then sits over the top of the hair, exactly like the brief's examples.
 - Length check: mk10 prints the post-speed speech length and flags anything outside 30.5–88 s. The end card adds 0.75 s.
   Short stories use `speed` 1.05 instead of padding with extra material.
 - `music_start`: the renderer's default (loudest point of the track) can start ~95 s into 587. A 35 s clip then runs into

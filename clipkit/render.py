@@ -718,6 +718,7 @@ def main(spec_path):
                     _fb = face_boxes(compose_fit(fr, _sh, _sf))
                     if _fb:
                         _dy = max(-400.0, min(760.0, hook_bottom + float(spec.get("head_gap", 8)) - min(b[1] for b in _fb)))
+                        if spec.get("fill"): _dy = 0.0     # Dec 22 (Lutnick brief "full screen 9:16, no black bars"): never shift the picture
                         _layout["splitfocus"] = [_sf, _dy, max(b[3] for b in _fb), 0]   # same shape as a single-camera layout:
                         print(f"  split_fit layout @ {t:.2f}s: fit {_sf:.2f} drop {_dy:.0f} chin {_layout['splitfocus'][2] + _dy:.0f}", flush=True)
                 img = compose_fit(fr, _sh, _sf)          # the shared drop step below moves it under the title
@@ -755,11 +756,13 @@ def main(spec_path):
                 f_ = max(float(spec.get("min_fit", 0.72)), min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # webcam close-ups need min_fit ~0.55   # sized on the UNzoomed face: jump-cut punch-ins stay visible
                 if spec.get("fit"):                             # ONE size for every camera in the clip (no box size change at camera switches)
                     f_ = float(spec["fit"])
-                if f_ < 0.995:                                  # re-frame wider once, then measure again
+                if f_ < 0.995 or (spec.get("fill") and f_ > 1.005):   # re-frame once (fill: zoom IN only, the frame stays covered), then measure again
                     img = compose_fit(fr, shot, z * f_)
                     fb0 = face_boxes(img) or fb0
                     top_ = min(b[1] for b in fb0)
                 _layout[lk] = [f_, max(-400.0, min(760.0, hook_bottom + float(spec.get("head_gap", 8)) - top_)), max(b[3] for b in fb0), 0]
+                if spec.get("fill"):                            # fill: no drop (the drop pads the gap with a dark blur = a black bar);
+                    _layout[lk][1] = 0.0                        # the compact hook sits over the hair instead, like the brief's examples
                 print(f'  layout {lk} @ {t:.2f}s: fit {f_:.2f} drop {_layout[lk][1]:.0f} face top {top_:.0f} bottom {_layout[lk][2]:.0f} hook_bottom {hook_bottom} cap_hi {cap_hi:.0f}', flush=True)
             else:                                               # safety: only if he leans under the title for 6+ frames
                 L_ = _layout[lk]
