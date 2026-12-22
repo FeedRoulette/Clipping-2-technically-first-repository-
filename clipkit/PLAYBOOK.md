@@ -929,3 +929,24 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
 - Caption `fixes` match on the word's Whisper start (`s_ws`), not the aligned `s`. mk9 converts this automatically.
 - The aligner squeezes short words ("I", "we") into the previous word, which drops them at a cut. Always re-transcribe the
   rendered clip and compare it to the intended text. Fix with the piece's `{"s": ...}` / `{"e": ...}` overrides, using RMS to place them.
+
+## Dec 22: Howard Lutnick campaign (brief overrides the house length rule)
+- Brief rules: 30–90 s; ONLY the brief's approved moments (its example clips + timestamp list); Howard the main speaker;
+  one story per clip; hook text in the first second; captions the whole clip; name line
+  "Howard Lutnick | US Commerce Secretary" under the captions; calm music or none; no "drama" edits; only the 3 named
+  videos (no stock B-roll); never splice his words into a new sentence. Cutting fillers, false starts, pauses and the
+  host's interjections is fine; whole sentences can be dropped; the payoff line may be repeated as a cold open (brief example 1 does this).
+- Positive framing only: no allegations, hostile questions or "destroyed" framing in hooks. Tragedy is never the selling point.
+- Builder: `examples/lutnick_c10/mk10.py` + `clips10.py`. White sentence-case hook boxes (`hook_lines` all "white",
+  `hook_max` 70); name line = `logo` PNG (cy 1640, width 720; captions stop above it); music 587 with `music_start` 30;
+  `fit` 0.66 + `chin_off` 170 (at fit 0.8 the bearded face filled the frame and captions sat on the chin -> ghost fallback).
+- Length check: mk10 prints the post-speed speech length and flags anything outside 30.5–88 s. The end card adds 0.75 s.
+  Short stories use `speed` 1.05 instead of padding with extra material.
+- `music_start`: the renderer's default (loudest point of the track) can start ~95 s into 587. A 35 s clip then runs into
+  the track's fade-out and the end card goes near silent (-35 dB). Pin `music_start` so start + clip length stays clear of the fade.
+- Gary-only camera shots under Howard's words: no stock allowed, so cover them with Howard LISTENING (mouth closed) from
+  the same video, pre-cropped to 9:16 (`c10/stock/cov1.mp4` from 1848.3 s, `cov2.mp4` from 1860.1 s). Split pieces so a
+  piece edge falls at the shot change, and pass the covered piece indices as `broll`.
+- Whisper splits "25 %" and "$350 ,000" into two tokens. mk10 merges them into one caption word automatically.
+- The small-model re-transcription can hallucinate words at the end of a clip ("Of course"). Re-check a doubtful tail
+  with large-v3-turbo on the last 4 s before cutting anything.
