@@ -988,3 +988,9 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   New `split_half: true` (render.py) crops ONLY the guest's half; the panel shrinks to fit with blurred sides. Check every split shot on the sheet.
 - Missing emoji PNGs crash the render (snake, broken_heart, zzz): use names from assets/emoji only.
 - render.py stops at "too long" (raw > 40 s before speed): trim in clips9, don't raise the cap.
+- Dec 23 (2) user: "articulated a bit poorly... jump straight into the moment, no mumbling, no jumble in the beginning."
+  Pick passages where the speaker is FLUENT (non-native speakers stutter a lot: "if you, if you're, if you're"). Before rendering,
+  run the large model on the concatenated EDL audio (ffmpeg each piece -> one array -> transcribe) and read the first sentence:
+  it must be a clean, complete, punchy statement ("You are your own person. You're not a couple. The couple doesn't exist.").
+  No "basically", "you know", "like", restarts or a list-start in the first 3 s. Fewer, longer pieces beat many small jump cuts.
+  Delivered round 4: couple, exclude (b-roll 4661 over the host shots under "everyone's not allowed in my love life"), workshop.

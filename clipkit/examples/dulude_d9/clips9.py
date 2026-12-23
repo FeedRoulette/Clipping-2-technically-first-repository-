@@ -22,7 +22,12 @@ H = {
     "change": [(1768.67, 1778.17), (1781.67, 1783.67), (1790.17, 1792.67), (1814.67, 1816.17), (1834.17, 1836.67), (1840.67, 1842.17),
                (1847.67, 1849.17), (1867.17, 1868.67)],
     "bored": [(2895.67, 2897.17), (2905.17, 2906.67), (2934.17, 2935.67)],
+    "couple": [(1915, 1930.17), (1946.17, 1947.67), (1969.17, 1970.67), (1982.67, 1984.17), (1995.17, 1996.67), (2024.17, 2026)],
+    "exclude": [(1469.17, 1470.67), (1475.67, 1477.17), (1496.17, 1497.17), (1498.67, 1501.17), (1525.67, 1527.17), (1543.17, 1544.17),
+                (1545.17, 1546.67), (1550.67, 1552.17), (1561.67, 1563.17), (1574.17, 1575.67)],
+    "workshop": [(2724.17, 2725.17), (2726.67, 2729.17), (2751.17, 2752.67), (2781.67, 2783.17), (2789.17, 2793.17)],
 }
+G9 = None
 C = {
     "namibia": dict(hook=["HE CRASHED 10 TIMES", "CROSSING THE DESERT"], accent=[255, 170, 40], music="595.mp3",
         pieces=[(217.59, 218.71, {"s": 217.47}),                    # I crashed like 10 times.
@@ -156,4 +161,35 @@ C = {
                 (2924.89, 2926.59), (2927.29, 2928.66, {"e": 2929.05}), (2929.59, 2929.72)],  # And it feels like everybody is boring. But no, not everybody is boring.
         kw=["bored,", "love.", "anything.", "impossible.", "mindset.", "hungry", "open", "mystery,", "feel", "shut", "down", "boring.", "boring"],
         emoji=[(2901.0, "cry"), (2923.0, "flushed")]),
+    # ---- Dec 23 (2): user "articulated a bit poorly ... jump straight into the moment, no mumbling" -> fluent full-sentence openers, few cuts
+    "couple": dict(hook=["THE COUPLE", "DOESN'T EXIST"], accent=[255, 120, 190], music="587.mp3",
+        pieces=[(1940.56, 1941.61), (1942.92, 1944.94, {"emax": 1945.60}),   # COLD OPEN: You are your own person. You're not a couple. The couple doesn't exist.
+                (1947.79, 1948.41), (1949.31, 1952.39),                  # There's no third party that is called a couple. It's just this person, this person.
+                (1952.97, 1958.71),                                      # There's some kind of interaction agreements and function between you two, but you need to have a vision of your future self.
+                (1979.17, 1982.53, {"emax": 1982.65}),                   # And now you use the partnership to say, can you help me work on that?
+                (2005.72, 2012.44),                                      # So now you have something that is exciting, it's more intimate, and you renew this feeling of love,
+                (2013.58, 2023.40)],                                     # love happens only in uncertainty and in part of the unknown. So if your life is an adventure and your couple is an adventure, you will maintain this spark.
+        kw=["own", "person.", "couple.", "couple", "exist.", "third", "vision", "future", "help", "exciting,", "intimate,", "love", "uncertainty", "unknown.", "adventure", "spark."],
+        emoji=[(1944.5, "no"), (2022.8, "fire")]),
+    "exclude": dict(hook=["NOT EVERYONE IS ALLOWED", "IN YOUR LOVE LIFE"], accent=[255, 200, 40], music="595.mp3",
+        pieces=[(1487.48, 1487.48), (1488.88, 1489.64),                  # COLD OPEN: Selection is an exclusion process.
+                (1491.56, 1495.64, {"emax": 1496.15}),                   # Most people don't want to hear that because exclusion is bad and everything, but we need exclusion
+                (1496.30, 1500.16),                                      # because there are 9 billion people on the planet. Everyone's not allowed in my love life. That's crazy.  (host shots -> b-roll)
+                (1501.55, 1510.09),                                      # So you need to be very good at excluding partners that are not good for you and to have a very precise criteria that might be good for you.
+                (1539.35, 1540.19), (1540.67, 1541.89, {"emax": 1543.10}),  # ("like" cut)                   # You need a kick to say, okay, let's forget everything else.
+                (1547.31, 1548.95, {"e": 1549.17}),                                    # That's the love. That's the falling in love.
+                (1580.18, 1587.78),                                      # We're trying to say that the love must be extended as long as possible, but it's impossible.
+                (1589.28, 1590.90)],                                     # The love is in the initial phase.
+        kw=["Selection", "exclusion", "bad", "billion", "allowed", "love", "life.", "crazy.", "excluding", "precise", "kick", "forget", "falling", "impossible.", "initial"],
+        emoji=[(1499.9, "eyes"), (1587.6, "no")],
+        broll=[(3, 3, "4661.mp4", 1.0)]),
+    "workshop": dict(hook=["1,000 PEOPLE SIGNED UP", "TO LEARN THE FIRST DATE"], accent=[80, 220, 200], music="595.mp3",
+        pieces=[(2738.49, 2740.83), (2742.07, 2742.93), (2743.75, 2745.15),  # COLD OPEN: I created a workshop and there was like a thousand people that registered for that. Only the first date.
+                (2719.64, 2722.64),                                      # So many people are like, I don't know what to do in the first date, especially guys.
+                (2745.59, 2750.53, {"emax": 2751.12}),                   # What do you do? What do you talk about? Where do you look? Are you allowed to touch? When?
+                (2753.75, 2756.05),                                      # The proximity, how do you get close?
+                (2773.47, 2777.92, {"e": 2778.40}),                                    # Men have the pressure to seduce, to show their skills, to be selected.
+                (2785.48, 2788.60, {"s": 2785.41, "emax": 2789.12})],                  # In nature, the male has to display what it has to offer.
+        kw=["workshop", "thousand", "registered", "first", "date.", "guys.", "touch?", "When?", "proximity,", "close?", "pressure", "seduce,", "skills,", "selected.", "nature,", "display", "offer."],
+        emoji=[(2740.5, "exploding"), (2749.9, "eyes")]),
 }
