@@ -714,14 +714,22 @@ def main(spec_path):
                 _sf = float(spec["split_fit"])           # face top locked under the title, caption under the chin (one layout per clip)
                 _cwf = Hs * OW / OH / _sf / fr.shape[1] / 2 + float(spec.get("split_margin", 0.012))   # half crop width + divider margin
                 _sh = {"mode": "single", "x": max(pr[0], 0.5 + _cwf) if hf == "right" else min(pr[0], 0.5 - _cwf), "y": pr[1]}   # crop never reaches the divider
+                _src = fr
+                if spec.get("split_half"):               # Dec 23: a pulled-back crop is WIDER than the guest's half -> it showed the divider and a
+                    _m = float(spec.get("split_margin", 0.012))   # sliver of the host. Crop ONLY the guest's half; compose_fit shrinks the panel
+                    _W = fr.shape[1]                     # to fit and fills the sides with a blur of the same half.
+                    _a = int(_W * (0.5 + _m)) if hf == "right" else 0
+                    _b = _W if hf == "right" else int(_W * (0.5 - _m))
+                    _src = np.ascontiguousarray(fr[:, _a:_b])
+                    _sh = {"mode": "single", "x": min(1.0, max(0.0, (pr[0] * _W - _a) / (_b - _a))), "y": pr[1]}
                 if "splitfocus" not in _layout:
-                    _fb = face_boxes(compose_fit(fr, _sh, _sf))
+                    _fb = face_boxes(compose_fit(_src, _sh, _sf))
                     if _fb:
                         _dy = max(-400.0, min(760.0, hook_bottom + float(spec.get("head_gap", 8)) - min(b[1] for b in _fb)))
                         if spec.get("fill"): _dy = 0.0     # Dec 22 (Lutnick brief "full screen 9:16, no black bars"): never shift the picture
                         _layout["splitfocus"] = [_sf, _dy, max(b[3] for b in _fb), 0]   # same shape as a single-camera layout:
                         print(f"  split_fit layout @ {t:.2f}s: fit {_sf:.2f} drop {_dy:.0f} chin {_layout['splitfocus'][2] + _dy:.0f}", flush=True)
-                img = compose_fit(fr, _sh, _sf)          # the shared drop step below moves it under the title
+                img = compose_fit(_src, _sh, _sf)        # the shared drop step below moves it under the title
                 if "splitfocus" in _layout:
                     _cur_lay = _layout["splitfocus"]
             else:

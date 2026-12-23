@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from clips9 import C, D9, H
 CK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MU = CK + "/assets/music/"
+MID = {"court", "danger", "change", "bored"}
 def kw(ws): return sorted({w + p for w in ws for p in ["", ",", ".", "?", "!"]})
 for name in sys.argv[1:]:
     c = C[name]
@@ -40,6 +41,8 @@ for name in sys.argv[1:]:
             x0, x1 = max(a, h0), min(b, h1)
             if x1 > x0 and not any(c0 <= x0 and x1 <= c1 for c0, c1 in cov):
                 print(f"  !! HOST SHOT {h0}-{h1} visible {x0:.2f}-{x1:.2f} in piece {a}-{b}")
+    if name in MID:   # Dec 23: user "captions in the MIDDLE, stop zooming in" -> Lutnick layout: face size capped, captions under the chin mid-screen
+        s.pop("fit", None); s.update({"max_face_h": 540, "min_fit": 0.45, "chin_off": 60, "split_fit": 0.52, "split_half": True})
     s.update(c.get("extra", {}))
     os.makedirs(f"{D9}/specs", exist_ok=True); os.makedirs(f"{D9}/edl", exist_ok=True); os.makedirs(f"{D9}/out", exist_ok=True)
     json.dump(edl, open(f"{D9}/edl/{name}.json", "w"))

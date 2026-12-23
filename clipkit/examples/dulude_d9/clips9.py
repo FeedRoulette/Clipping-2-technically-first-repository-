@@ -122,7 +122,6 @@ C = {
         pieces=[(579.47, 580.67), (590.77, 593.69), (597.11, 600.05),   # COLD OPEN: She says basically that / I'm some kind of predator that is abusing people / luring people and weak women inside my course
                 (564.04, 564.73), (566.18, 567.64), (568.26, 569.47), (571.54, 572.30),  # There's a journalist / who is a psychologist also / and she has written like a paper / and it's basically defamation.  (newspaper name cut)
                 (663.33, 672.55, {"emax": 673.10}),                      # So when you attack someone publicly ... you use your anger and your aggression to exclude ... a form of death.
-                (674.85, 678.07),                                        # So that's why the cancel culture, that's how it works.
                 (694.55, 697.51),                                        # So I decided like this has to stop at a certain time.
                 (710.37, 713.39),                                        # It's never going to go away. So at a certain point you need to stand up.
                 (801.12, 807.54)],                                       # In the article she admits herself that she couldn't stop sleeping because she's thinking about my videos.
@@ -138,7 +137,7 @@ C = {
                 (349.68, 353.68),                                        # What's scary, because anything can happen. You can get poisoned, can be bitten by something.
                 (357.44, 361.82, {"emax": 362.10})],                     # I would say this is scarier than the human part. The human part, that's my job.
         kw=["Nope,", "humans,", "job.", "danger", "nose", "plotting,", "dangerous", "bad", "services", "helicopter", "own.", "scary,", "poisoned,", "bitten", "scarier"],
-        emoji=[(262.5, "brain"), (352.5, "snake")]),
+        emoji=[(262.5, "brain"), (352.5, "skull")]),
     "change": dict(hook=["YOUR PERSONALITY IS SET", "BY AGE 20"], accent=[120, 200, 255], music="587.mp3",
         pieces=[(1795.47, 1802.47),                                      # COLD OPEN: Your personality traits are crystallized around 18, 20 years old; you're gonna stick to the same five personality traits all the rest of your life.
                 (1788.16, 1789.77, {"emax": 1790.10}),                   # First, we don't change much.
@@ -156,5 +155,5 @@ C = {
                 (2916.53, 2924.29),                                      # But most of the time people, for non-conscious and involuntary process, they shut themselves down so nothing can happen.
                 (2924.89, 2926.59), (2927.29, 2928.66, {"e": 2929.05}), (2929.59, 2929.72)],  # And it feels like everybody is boring. But no, not everybody is boring.
         kw=["bored,", "love.", "anything.", "impossible.", "mindset.", "hungry", "open", "mystery,", "feel", "shut", "down", "boring.", "boring"],
-        emoji=[(2901.0, "broken_heart"), (2923.0, "zzz")]),
+        emoji=[(2901.0, "cry"), (2923.0, "flushed")]),
 }

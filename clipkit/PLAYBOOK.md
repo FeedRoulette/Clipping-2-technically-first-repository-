@@ -975,3 +975,16 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   or the vivid image ("20 18-wheelers with every piece of equipment known to mankind"). Never a setup line ("So my LA office...",
   "Right after 9/11 we have passwords", "Fidelity, the giant money manager"). If the cold-open line would play twice and it isn't the payoff, cut the later copy.
   Start the cold open on a clean word onset (10 ms RMS dip), not mid-"and".
+
+## Dec 23: Dulude Pantelis round 3 (the BLUE-set episode = Drive 1jnvBvr..., d9/ep.mp4; the other Dulude podcast is off limits)
+- New clips: court (journalist called him a predator -> standing up -> "she couldn't sleep thinking about my videos"),
+  danger (are you scared a tribe will kill you -> "Nope, I know humans... no one is coming to pick you up"),
+  change (personality set by 20, "the Pantelis I'm looking at, in 40 years, it's going to be you"), bored (bored = can't fall in love).
+  Each opens cold on its most intense line. Host-only shots mapped with d9/sw.py + one frame per shot (d9/map2/*.png) -> H in clips9.py.
+- MID-SCREEN CAPTIONS for this show (mk9 `MID` set): no `fit`; `max_face_h` 540, `min_fit` 0.45, `chin_off` 60 -> captions ~58% height.
+  Old d9 layout (fit 0.8, chin_off 110) put them at ~88% = covered by the app UI. Never reuse it.
+- Split-screen shots must match the single camera's face size (`split_fit` 0.52 here) or the fixed caption height lands on the mouth.
+  But a pulled-back split crop is WIDER than the guest's half and showed the divider + a slice of the host.
+  New `split_half: true` (render.py) crops ONLY the guest's half; the panel shrinks to fit with blurred sides. Check every split shot on the sheet.
+- Missing emoji PNGs crash the render (snake, broken_heart, zzz): use names from assets/emoji only.
+- render.py stops at "too long" (raw > 40 s before speed): trim in clips9, don't raise the cap.
