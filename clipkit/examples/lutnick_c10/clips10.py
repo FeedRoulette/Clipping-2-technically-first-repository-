@@ -28,7 +28,7 @@ C = {
                 (546.64, 549.06), (550.98, 552.60, {"emax": 553.10})],   # The only way a guy like me can rebuild, you gotta realize it's on the shoulders of other people.
         kw=["never", "leaving.", "best", "anybody", "sorry,", "12", "heart", "superheroes.", "million", "thousand", "rebuild", "shoulders"]),
     "pct": dict(hook=["HIS STAFF PAID 9/11 FAMILIES", "SO HE GAVE THEM HIS COMPANY"],
-        pieces=[(1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # COLD OPEN: My insides were shredded and it was them who sewed it back together again.
+        pieces=[(1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.05}), (1786.92, 1788.56),  # COLD OPEN: My insides were shredded and it was them who sewed it back together again.
                 (1707.64, 1709.86), (1710.86, 1712.12), (1712.76, 1715.96),  # How do I go forward in my life and try to become a successful guy when I have all my employees, they all gave 25% of their pay.
                 (1718.82, 1720.58),                                      # So I employed someone for 200 grand.
                 (1721.50, 1727.51),                                      # They gave 50 grand ... because they keep getting raises.
