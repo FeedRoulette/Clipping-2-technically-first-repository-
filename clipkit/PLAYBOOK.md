@@ -960,3 +960,12 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
 - Long renders: queue at most 2. Chain with `while pgrep -f "render_clear.py SPEC"`; grepping done.txt raced and started a 3rd.
 - Delivered Dec 22 (Part 2): 1 never leaving 59 s, 2 they saved my life 53 s, 3 killed with kindness 35 s,
   4 $92 million 35 s, 5 Microsoft + Cisco 35 s. Not cut: dinner/double stake (3 Gary cutaways), hired 4,000 (too short), pivot, pick one thing.
+
+## Dec 23: Lutnick round 2 — "follow OUR playbook, not the exemplar clips"
+- User: the brief's example clips "look like shit". Copy the brief's RULES, never its LOOK. Our playbook layout wins unless the brief explicitly forbids it.
+  So: big word captions in the MIDDLE under the chin (they were low at y~1500 and got covered by the app UI), our 2-line hook (white + yellow), no name line, no `fill`.
+- Length for this campaign: 30–40 s (user), even though the brief allows 90. mk10 flags anything outside 30.5–39.2 s.
+- "Stop zooming in": the episode has tight close-up cameras; `fill`/fit 1.0 blew them up. New spec `max_face_h` (render.py): each camera's
+  fit = min(1, max_face_h / face height), floor `min_fit`, so every camera shows the same face size. Lutnick: max_face_h 720, min_fit 0.45.
+- Gary-only shots under Howard's words: patch them ONCE in the source (`cutaway_patch.py ep.mp4 ep_patched.mp4 a,b,d ...`) with Howard listening
+  from the same episode, then render from the patched file. No b-roll layer = no layout jump.

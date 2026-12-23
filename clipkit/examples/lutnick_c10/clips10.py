@@ -6,49 +6,42 @@ Pieces = (first word start, last word start[, {emax, smin, s, e}]) in EPISODE se
 broll = (first piece idx, last piece idx, cover file in c10/stock, offset s): Gary-only camera shots under Howard's words
 are covered with Howard LISTENING (mouth closed) from the same video (cov1 = 1848.3 s, cov2 = 1860.1 s)."""
 C10 = "/tmp/claude-0/s/875476344105/scratchpad/c10"
-G = {  # Gary-only camera shots (shot sheets c10/ss) inside the chosen ranges
+G_SRC = {  # Gary-only camera shots in the ORIGINAL file (patched in ep_patched.mp4 with cutaway_patch.py) (shot sheets c10/ss) inside the chosen ranges
     "never": [(530.63, 535.87), (559.53, 570.10)],
     "fid": [(1330.33, 1333.37), (1361.06, 1365.36)],
     "money": [(905.04, 909.71)],
     "pct": [], "msft": [],
 }
+G = {}
 C = {
-    "never": dict(w="neverx", hook=["His best team could have quit after 9/11.", "Instead, they showed up at his home"],
+    "never": dict(w="neverx", hook=["HIS BEST TEAM COULD HAVE QUIT", "HERE'S WHAT THEY DID INSTEAD"],
         pieces=[(507.87, 508.47), (510.11, 511.45),                      # They all stand up and they surround me and they say we're never leaving.
-                (438.87, 441.41, {"e": 442.10}), (442.33, 444.51, {"e": 445.00}), (446.08, 447.56, {"s": 445.98}),  # So my LA office, it's my best office. These guys are outrageously successful producers in equity...
-                                                                         # (his "okay?" fillers at 442.16 + 445.36 cut; the aligner had no words for them, large-v3 timings)
+                (438.87, 441.41, {"e": 442.10}),                         # So my LA office, it's my best office.
                 (467.70, 471.00),                                        # They could go across the street. They could work for anybody and make tons of dough.
-                (471.80, 474.46), (475.44, 477.68, {"e": 477.99}), (478.72, 481.02), (481.50, 484.98),   # "you know" 477.98-478.68 cut  # And I know what they're gonna do ... I'm screwed.
-                (485.66, 485.66), (486.88, 487.32),                      # So we have this memorial.
-                (488.29, 489.08), (490.99, 492.13),                      # It's a monstrous thing, incredibly emotional and brutal.
-                (492.89, 493.57), (495.55, 496.03), (497.27, 498.41), (499.23, 500.01),  # So I go back to my apartment, they're all there, the whole office, 12 guys, and they're all in my living room.
+                (471.80, 474.46), (475.44, 475.76), (477.68, 477.68, {"e": 477.99}), (478.72, 479.04),  # And I know what they're gonna do. They're gonna tell me, I'm sorry, Howard. We love you. But we got to go.
+                (492.89, 493.57), (495.55, 496.03), (497.27, 498.41),    # So I go back to my apartment, they're all there, the whole office, 12 guys.
                 (501.37, 505.41),                                        # So I walk in the living room and my heart is exploded out of my chest because I know this is it.
                 (507.79, 508.47), (510.11, 511.45),                      # And they all stand up, and they surround me and they say we're never leaving.
                 (528.89, 529.21),                                        # These are superheroes.
-                (530.73, 531.73), (532.93, 535.50),                      # This is someone who went from making five million dollars a year to making a hundred thousand  (Gary shot -> cover)
-                (535.96, 536.84), (537.72, 538.82), (540.68, 541.06),    # so he could help other people and build their families back up and they never left.
+                (530.73, 531.73), (532.93, 535.50), (535.96, 536.84),    # This is someone who went from making five million dollars a year to making a hundred thousand so he could help other people  (Gary shot patched in source)
                 (541.94, 544.60),                                        # They stayed with me and they never left and they helped us rebuild the company.
-                (546.64, 549.06), (550.98, 552.60),                      # The only way a guy like me can rebuild, you gotta realize it's on the shoulders of other people.
-                (553.20, 559.34, {"emax": 559.50})],                     # If anybody says, oh Howard, you did it, it's like, no, no. What we did is you reap the seeds that you sow.
-        kw=["never", "leaving", "best", "anybody", "screwed", "12", "heart", "superheroes", "million", "thousand", "families", "rebuild", "shoulders", "sow"],
-        broll=[(22, 23, "cov1.mp4", 0.3)]),
-    "pct": dict(hook=["His employees gave part of their pay", "to 9/11 families they never met.", "So he gave them part of his company"],
+                (546.64, 549.06), (550.98, 552.60, {"emax": 553.10})],   # The only way a guy like me can rebuild, you gotta realize it's on the shoulders of other people.
+        kw=["never", "leaving.", "best", "anybody", "sorry,", "12", "heart", "superheroes.", "million", "thousand", "rebuild", "shoulders"]),
+    "pct": dict(hook=["HIS STAFF PAID 9/11 FAMILIES", "SO HE GAVE THEM HIS COMPANY"],
         pieces=[(1707.64, 1709.86), (1710.86, 1712.12), (1712.76, 1715.96),  # How do I go forward in my life and try to become a successful guy when I have all my employees, they all gave 25% of their pay.
                 (1718.82, 1720.58),                                      # So I employed someone for 200 grand.
                 (1721.50, 1727.51),                                      # They gave 50 grand ... because they keep getting raises.
                 (1728.96, 1732.71), (1733.41, 1734.21),                  # So that person's giving $350,000 to my families. And they didn't even know them.
-                (1738.93, 1741.27),                                      # So I got all these employees, they're just fantastic human beings.
-                (1742.11, 1744.37), (1745.53, 1748.35), (1748.85, 1749.31),  # How do I go on with my life, become some rich guy when I have all these people give that? So I can't do it. So here's what I do.
-                (1750.55, 1754.17, {"e": 1754.44}), (1755.11, 1762.11),   # Gary's "yep" 1754.44-1754.72 cut                  # It's 2008 ... the financial crisis. But my company's strong enough ... But it's a weird IPO.
+                (1748.85, 1749.31),                                      # So here's what I do.
+                (1759.91, 1760.91), (1761.23, 1762.11),                  # We take the company public. But it's a weird IPO.
                 (1763.45, 1763.61), (1765.29, 1767.61),                  # I give those employees 15% of the company from mine.
                 (1768.55, 1769.19), (1770.27, 1770.59),                  # I just give it to them in the IPO.
                 (1778.65, 1779.64), (1781.42, 1782.48),                  # And then of course I double it, because they saved my life.
-                (1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # My insides were shredded and it was them who sewed it back together again. ("sh" onset 1786.09 by RMS: aligner start clipped it -> "dreaded")
-                (1791.00, 1792.36),                                      # My employees, they own 30% of the company.
+                (1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # My insides were shredded and it was them who sewed it back together again.
                 (1793.84, 1794.24), (1795.86, 1796.40), (1797.50, 1798.46), (1799.58, 1799.58)],  # What do they own now? 30% of the company. What was my turnover like? Zero.
-        kw=["25%", "200", "350,000", "know", "fantastic", "rich", "2008,", "IPO.", "15%", "double", "saved", "life.", "30%", "Zero."],
+        kw=["25%", "200", "350,000", "know", "IPO.", "15%", "double", "saved", "life.", "30%", "Zero."],
         fixes=[[1719.36, "employed"], [1766.27, "15%"]]),
-    "fid": dict(hook=["The day his firm reopened after 9/11,", "Fidelity made a call", "nobody on Wall Street expected"],
+    "fid": dict(hook=["THE DAY HIS FIRM REOPENED", "FIDELITY MADE THIS CALL"],
         pieces=[(1304.90, 1306.46),                                      # Fidelity, the giant money manager, we all know.
                 (1307.32, 1307.44), (1308.28, 1309.12),                  # The guy who runs it calls me
                 (1309.56, 1310.74), (1312.02, 1312.38), (1313.46, 1315.01),  # and he says, listen, our board has met and we've decided we're going to do all our business with you today.
@@ -65,9 +58,9 @@ C = {
                 (1354.34, 1356.86, {"s": 1354.22}),                                      # I announced I was hungry and everyone in the world stuck a piece of bread in my mouth.
                 (1357.68, 1359.42)],                                     # And that doesn't really work out for the guy with the bread in his mouth.
         kw=["Fidelity,", "board", "all", "today.", "don't", "cool", "orders.", "luck,", "mayhem", "unbelievable.", "help", "kindness.", "hungry", "bread"],
-        broll=[(12, 12, "cov2.mp4", 0.3)], speed=1.05,   # "I" onset of "I announced" at 1354.25 by RMS
+        speed=1.05,   # "I" onset of "I announced" at 1354.25 by RMS
         fixes=[[1354.76, "was hungry"]]),
-    "money": dict(hook=["After 9/11 his firm was bleeding money.", "He sent the families", "$92 million anyway"],
+    "money": dict(hook=["HIS FIRM WAS BLEEDING MONEY", "HE STILL SENT FAMILIES $92M"],
         pieces=[(855.52, 856.12), (857.54, 857.84),                      # We were giving 25% of our payroll.
                 (859.80, 861.85),                                        # But I'm not gonna announce that, that's not the way it works.
                 (863.28, 865.69), (865.85, 865.85), (867.19, 869.79),    # If we offered you a job for $200,000, I said, listen, I can only give you 150, but we're gonna send 50 to the family.
@@ -80,8 +73,8 @@ C = {
                 (903.62, 904.66, {"emax": 905.0}),                       # because what do you do
                 (905.18, 906.60)],                                       # when someone does what they say they're going to do?  (Gary shot -> cover)
         kw=["25%", "payroll.", "announce", "150,", "50", "two", "weeks,", "survive", "$100", "$92", "October.", "stops.", "say", "do?"],
-        broll=[(13, 13, "cov2.mp4", 0.3)], speed=1.05),
-    "msft": dict(hook=["After 9/11 his firm's systems were gone.", "Then Microsoft and Cisco", "showed up for free"],
+        speed=1.05),
+    "msft": dict(hook=["9/11 WIPED OUT HIS SYSTEMS", "MICROSOFT AND CISCO SHOWED UP"],
         pieces=[(1158.66, 1160.26),                                      # Right after 9/11, we have passwords.
                 (1165.92, 1166.20, {"e": 1166.76}), (1167.68, 1167.68, {"s": 1167.66, "e": 1168.36}), (1168.58, 1168.74),  # We have a password depository at the firm ("uh" 1166.62-1167.22 cut, large-v3 + RMS)
                 (1171.27, 1174.91),                                      # and then we had offsite under Two World Trade Center, by the way, 15 minute walk.

@@ -756,6 +756,8 @@ def main(spec_path):
                 f_ = max(float(spec.get("min_fit", 0.72)), min(1.0, (CAP_GOAL - 120 - (hook_bottom + 20)) / (fh_ / z)))   # webcam close-ups need min_fit ~0.55   # sized on the UNzoomed face: jump-cut punch-ins stay visible
                 if spec.get("fit"):                             # ONE size for every camera in the clip (no box size change at camera switches)
                     f_ = float(spec["fit"])
+                if spec.get("max_face_h"):                      # Dec 23 (user: "stop zooming in, it zooms in so much it's unwatchable"):
+                    f_ = max(float(spec.get("min_fit", 0.5)), min(1.0, float(spec["max_face_h"]) / (fh_ / z)))   # the source's tight close-up cams are pulled back to the medium cams' face size
                 if f_ < 0.995 or (spec.get("fill") and f_ > 1.005):   # re-frame once (fill: zoom IN only, the frame stays covered), then measure again
                     img = compose_fit(fr, shot, z * f_)
                     fb0 = face_boxes(img) or fb0

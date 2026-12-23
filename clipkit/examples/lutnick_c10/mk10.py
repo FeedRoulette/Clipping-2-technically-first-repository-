@@ -30,13 +30,13 @@ for name in sys.argv[1:]:
         if W[k]["w"][:1] in "%," and W[k]["w"][1:2] in ("", "0", ".", ",") and not any(abs(f[0] - sw(W[k - 1])) < 1e-6 for f in fixes):
             fixes += [[sw(W[k - 1]), W[k - 1]["w"] + W[k]["w"]], [sw(W[k]), ""]]
     s = json.load(open(CK + "/examples/base_spec.json")); s.pop("_note", None)
-    s.update({"name": name, "src": f"{C10}/dl/ep.mp4", "words": f"{C10}/w2/{c.get('w', name)}.aligned.json", "edl": edl,
+    s.update({"name": name, "src": f"{C10}/ep_patched.mp4", "words": f"{C10}/w2/{c.get('w', name)}.aligned.json", "edl": edl,
               "music": MU + c.get("music", "587.mp3"), "theme": {"accent": c.get("accent", [255, 214, 0])},
-              "hook_lines": [[h, "white"] for h in c["hook"]], "hook_max": c.get("hook_max", 50), "keywords": kw(c["kw"]),
-              "logo": {"file": f"{C10}/nameline.png", "width": 720, "cy": 1640}, "music_start": 30.0,
-              "broll": [], "emoji_pops": [], "fixes": fixes, "speed": c.get("speed", SPEED), "max_len": 95, "min_len": 30,
-              "out": f"{C10}/out/{name}.mp4", "fit": 1.0, "fill": True, "bottom_fade": 220, "head_gap": 15, "chin_off": 190, "hook_top": 150, "lock_dx": 0.05, "chin_lock": True,
-              "hook_focus": "right", "broll_snap": False, "focus_cap": 0.62, "split_fit": 1.0,
+              "hook_lines": [[c["hook"][0], "white"], [c["hook"][1], "accent"]], "keywords": kw(c["kw"]),
+              "music_start": 30.0,
+              "broll": [], "emoji_pops": [], "fixes": fixes, "speed": c.get("speed", SPEED), "max_len": 45, "min_len": 30,
+              "out": f"{C10}/out/{name}.mp4", "min_fit": 0.45, "max_face_h": 720, "head_gap": 15, "chin_off": 75, "hook_top": 150, "lock_dx": 0.05, "chin_lock": True,
+              "hook_focus": "right", "broll_snap": False, "focus_cap": 0.62, "split_fit": 0.75,
               "broll_min_t": 3.4, "lock_dfh": 0.15, "broll_hard": True,
               "bleep": [[w["s"] - 0.02, w["e"] + 0.02] for w in W if w["w"].lower().strip(",.?!").startswith("nigg")]})
     s["broll"] = [dict({"from": edl[i][0], "to": edl[j][1], "file": C10 + "/stock/" + f, "offset": off, "style": "full"},
@@ -54,4 +54,4 @@ for name in sys.argv[1:]:
     json.dump(s, open(f"{C10}/specs/{name}.json", "w"), indent=1)
     dur = sum(b - a for a, b in edl) / s["speed"]
     txt = " ".join(w["w"] for w in W if any(a - 0.01 <= w["s"] <= b + 0.01 for a, b in edl))
-    print(name, len(edl), "pieces", f"{dur:.1f}s", "" if 30.5 <= dur <= 88 else "!! OUTSIDE 30-90 s", "::", txt)
+    print(name, len(edl), "pieces", f"{dur:.1f}s", "" if 30.5 <= dur <= 39.2 else "!! OUTSIDE 30-40 s", "::", txt)
