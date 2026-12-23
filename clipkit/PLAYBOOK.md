@@ -969,3 +969,9 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   fit = min(1, max_face_h / face height), floor `min_fit`, so every camera shows the same face size. Lutnick: max_face_h 720, min_fit 0.45.
 - Gary-only shots under Howard's words: patch them ONCE in the source (`cutaway_patch.py ep.mp4 ep_patched.mp4 a,b,d ...`) with Howard listening
   from the same episode, then render from the patched file. No b-roll layer = no layout jump.
+- Dec 23 (2) user: "the first 2–3 seconds aren't captivating — start in the high-intensity moment." EVERY clip opens COLD on its most intense
+  complete sentence (2–4 s), then the story from the top: emotion ("my heart is exploding out of my chest... this is it"), a visceral line
+  ("my insides were shredded"), the payoff phrase ("we were killed with kindness"), the big number ("I send $92 million out to the families"),
+  or the vivid image ("20 18-wheelers with every piece of equipment known to mankind"). Never a setup line ("So my LA office...",
+  "Right after 9/11 we have passwords", "Fidelity, the giant money manager"). If the cold-open line would play twice and it isn't the payoff, cut the later copy.
+  Start the cold open on a clean word onset (10 ms RMS dip), not mid-"and".

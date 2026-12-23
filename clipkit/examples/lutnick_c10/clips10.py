@@ -15,12 +15,12 @@ G_SRC = {  # Gary-only camera shots in the ORIGINAL file (patched in ep_patched.
 G = {}
 C = {
     "never": dict(w="neverx", hook=["HIS BEST TEAM COULD HAVE QUIT", "HERE'S WHAT THEY DID INSTEAD"],
-        pieces=[(507.87, 508.47), (510.11, 511.45),                      # They all stand up and they surround me and they say we're never leaving.
+        pieces=[(502.29, 505.41, {"s": 502.29}),                                      # COLD OPEN (Dec 23, user: "start in that high intensity moment"): My heart is exploded out of my chest because I know this is it.
                 (438.87, 441.41, {"e": 442.10}),                         # So my LA office, it's my best office.
                 (467.70, 471.00),                                        # They could go across the street. They could work for anybody and make tons of dough.
                 (471.80, 474.46), (475.44, 475.76), (477.68, 477.68, {"e": 477.99}), (478.72, 479.04),  # And I know what they're gonna do. They're gonna tell me, I'm sorry, Howard. We love you. But we got to go.
                 (492.89, 493.57), (495.55, 496.03), (497.27, 498.41),    # So I go back to my apartment, they're all there, the whole office, 12 guys.
-                (501.37, 505.41),                                        # So I walk in the living room and my heart is exploded out of my chest because I know this is it.
+                (501.37, 502.03),                                        # So I walk in the living room  (heart line is the cold open)
                 (507.79, 508.47), (510.11, 511.45),                      # And they all stand up, and they surround me and they say we're never leaving.
                 (528.89, 529.21),                                        # These are superheroes.
                 (530.73, 531.73), (532.93, 535.50), (535.96, 536.84),    # This is someone who went from making five million dollars a year to making a hundred thousand so he could help other people  (Gary shot patched in source)
@@ -28,7 +28,8 @@ C = {
                 (546.64, 549.06), (550.98, 552.60, {"emax": 553.10})],   # The only way a guy like me can rebuild, you gotta realize it's on the shoulders of other people.
         kw=["never", "leaving.", "best", "anybody", "sorry,", "12", "heart", "superheroes.", "million", "thousand", "rebuild", "shoulders"]),
     "pct": dict(hook=["HIS STAFF PAID 9/11 FAMILIES", "SO HE GAVE THEM HIS COMPANY"],
-        pieces=[(1707.64, 1709.86), (1710.86, 1712.12), (1712.76, 1715.96),  # How do I go forward in my life and try to become a successful guy when I have all my employees, they all gave 25% of their pay.
+        pieces=[(1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # COLD OPEN: My insides were shredded and it was them who sewed it back together again.
+                (1707.64, 1709.86), (1710.86, 1712.12), (1712.76, 1715.96),  # How do I go forward in my life and try to become a successful guy when I have all my employees, they all gave 25% of their pay.
                 (1718.82, 1720.58),                                      # So I employed someone for 200 grand.
                 (1721.50, 1727.51),                                      # They gave 50 grand ... because they keep getting raises.
                 (1728.96, 1732.71), (1733.41, 1734.21),                  # So that person's giving $350,000 to my families. And they didn't even know them.
@@ -37,12 +38,12 @@ C = {
                 (1763.45, 1763.61), (1765.29, 1767.61),                  # I give those employees 15% of the company from mine.
                 (1768.55, 1769.19), (1770.27, 1770.59),                  # I just give it to them in the IPO.
                 (1778.65, 1779.64), (1781.42, 1782.48),                  # And then of course I double it, because they saved my life.
-                (1784.76, 1785.60), (1786.14, 1786.14, {"s": 1786.085}), (1786.92, 1788.56),  # My insides were shredded and it was them who sewed it back together again.
                 (1793.84, 1794.24), (1795.86, 1796.40), (1797.50, 1798.46), (1799.58, 1799.58)],  # What do they own now? 30% of the company. What was my turnover like? Zero.
         kw=["25%", "200", "350,000", "know", "IPO.", "15%", "double", "saved", "life.", "30%", "Zero."],
         fixes=[[1719.36, "employed"], [1766.27, "15%"]]),
     "fid": dict(hook=["THE DAY HIS FIRM REOPENED", "FIDELITY MADE THIS CALL"],
-        pieces=[(1304.90, 1306.46),                                      # Fidelity, the giant money manager, we all know.
+        pieces=[(1352.14, 1352.74),                                      # COLD OPEN: We were killed with kindness.
+                (1304.90, 1306.46),                                      # Fidelity, the giant money manager, we all know.
                 (1307.32, 1307.44), (1308.28, 1309.12),                  # The guy who runs it calls me
                 (1309.56, 1310.74), (1312.02, 1312.38), (1313.46, 1315.01),  # and he says, listen, our board has met and we've decided we're going to do all our business with you today.
                 (1315.68, 1316.48), (1319.37, 1319.91),                  # And I'm like, no, no, no, don't do it.
@@ -61,7 +62,8 @@ C = {
         speed=1.05,   # "I" onset of "I announced" at 1354.25 by RMS
         fixes=[[1354.76, "was hungry"]]),
     "money": dict(hook=["HIS FIRM WAS BLEEDING MONEY", "HE STILL SENT FAMILIES $92M"],
-        pieces=[(855.52, 856.12), (857.54, 857.84),                      # We were giving 25% of our payroll.
+        pieces=[(896.08, 898.82, {"s": 895.98}),                                      # COLD OPEN: I send $92 million out to the families in October.
+                (855.52, 856.12), (857.54, 857.84),                      # We were giving 25% of our payroll.
                 (859.80, 861.85),                                        # But I'm not gonna announce that, that's not the way it works.
                 (863.28, 865.69), (865.85, 865.85), (867.19, 869.79),    # If we offered you a job for $200,000, I said, listen, I can only give you 150, but we're gonna send 50 to the family.
                 (870.09, 872.11),                                        # So every two weeks we start sending money to the families.
@@ -75,7 +77,8 @@ C = {
         kw=["25%", "payroll.", "announce", "150,", "50", "two", "weeks,", "survive", "$100", "$92", "October.", "stops.", "say", "do?"],
         speed=1.05),
     "msft": dict(hook=["9/11 WIPED OUT HIS SYSTEMS", "MICROSOFT AND CISCO SHOWED UP"],
-        pieces=[(1158.66, 1160.26),                                      # Right after 9/11, we have passwords.
+        pieces=[(1203.23, 1207.14),                                      # COLD OPEN: They sent 20 18-wheelers with every piece of equipment known to mankind
+                (1158.66, 1160.26),                                      # Right after 9/11, we have passwords.
                 (1165.92, 1166.20, {"e": 1166.76}), (1167.68, 1167.68, {"s": 1167.66, "e": 1168.36}), (1168.58, 1168.74),  # We have a password depository at the firm ("uh" 1166.62-1167.22 cut, large-v3 + RMS)
                 (1171.27, 1174.91),                                      # and then we had offsite under Two World Trade Center, by the way, 15 minute walk.
                 (1175.95, 1180.93),                                      # So everybody's dead, the repository's dead and the offsite repository is destroyed.
