@@ -129,15 +129,15 @@ C = {
         fixes=[[600.05, "course"]], emoji=[(569.0, "eyes"), (806.5, "joy")]),
     "danger": dict(hook=["ARE YOU SCARED A TRIBE", "WILL KILL YOU?"], accent=[255, 120, 40], music="595.mp3",
         pieces=[(258.88, 258.88), (259.98, 259.98), (261.78, 262.92),  # Nope, because I know humans, that's my job.
-                (264.64, 266.20), (266.38, 267.32), (267.64, 269.52), # I know what to do and what not to do. I know the danger thing. I have a good nose to see
-                (273.72, 278.55),                                        # just before they're plotting, or before a dangerous situation might occur.
+                (264.64, 266.20), (266.38, 267.32), (267.64, 267.86, {"e": 267.93}), (268.68, 269.52, {"s": 268.69}),  # ("good, you know, good nose" -> "a good nose") # I know what to do and what not to do. I know the danger thing. I have a good nose to see
+                (273.72, 275.12, {"e": 275.64}), (277.20, 278.55, {"s": 277.21}),  # ("em... you know" 276.0-277.2 cut)                                       # just before they're plotting, or before a dangerous situation might occur.
                 (278.82, 284.45, {"emax": 285.0}),                       # You can see that there are certain factors that, if they keep growing, this will be a bad situation.
                 (326.67, 327.53), (329.51, 330.47), (331.25, 331.81, {"emax": 332.10}),   # What is dangerous is also the lack of services if something happens.
                 (343.74, 348.72),                                        # No one says that they're really going to come pick you up, or helicopter or anything. So you're really on your own.
                 (349.68, 353.68),                                        # What's scary, because anything can happen. You can get poisoned, can be bitten by something.
-                (357.44, 361.82, {"emax": 362.10})],                     # I would say this is scarier than the human part. The human part, that's my job.
+                (357.44, 360.62, {"e": 360.78}), (361.30, 361.82, {"s": 361.28, "emax": 362.10})],  # "you know" cut                     # I would say this is scarier than the human part. The human part, that's my job.
         kw=["Nope,", "humans,", "job.", "danger", "nose", "plotting,", "dangerous", "bad", "services", "helicopter", "own.", "scary,", "poisoned,", "bitten", "scarier"],
-        emoji=[(262.5, "brain"), (352.5, "skull")]),
+        fixes=[[275.12, "before a"]], emoji=[(262.5, "brain"), (352.5, "skull")]),
     "change": dict(hook=["YOUR PERSONALITY IS SET", "BY AGE 20"], accent=[120, 200, 255], music="587.mp3",
         pieces=[(1795.47, 1802.47),                                      # COLD OPEN: Your personality traits are crystallized around 18, 20 years old; you're gonna stick to the same five personality traits all the rest of your life.
                 (1788.16, 1789.77, {"emax": 1790.10}),                   # First, we don't change much.
