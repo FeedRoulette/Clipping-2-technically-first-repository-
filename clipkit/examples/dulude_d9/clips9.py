@@ -14,6 +14,14 @@ H = {
                   (3022.667, 3027.667), (3061.667, 3063.167)],
     "enough": [(3440.17, 3441.67), (3449.67, 3451.17), (3463.17, 3464.67), (3466.17, 3467.67), (3473.17, 3474.67),
                (3484.17, 3485.67), (3518.17, 3520.67), (3529.17, 3530.67)],
+    "court": [(490.17, 494.17), (522.17, 531.17), (544.17, 545.67), (546.67, 548.17), (573.17, 574.17), (575.67, 578.67), (605.67, 609.17),
+              (610.67, 615.17), (616.67, 621.67), (648.67, 652.17), (673.17, 674.67), (684.67, 686.67), (704.67, 706.17), (731.17, 748.67),
+              (760.67, 762.67), (770.17, 771.67), (790.67, 799.67), (821.17, 823.67), (826.17, 828.67)],
+    "danger": [(238, 239.67), (251.17, 257.67), (271.17, 272.67), (286.67, 288.17), (294.17, 295.17), (296.67, 315.17), (332.17, 333.67),
+               (362.17, 366.17), (368.17, 373.67)],
+    "change": [(1768.67, 1778.17), (1781.67, 1783.67), (1790.17, 1792.67), (1814.67, 1816.17), (1834.17, 1836.67), (1840.67, 1842.17),
+               (1847.67, 1849.17), (1867.17, 1868.67)],
+    "bored": [(2895.67, 2897.17), (2905.17, 2906.67), (2934.17, 2935.67)],
 }
 C = {
     "namibia": dict(hook=["HE CRASHED 10 TIMES", "CROSSING THE DESERT"], accent=[255, 170, 40], music="595.mp3",
@@ -109,4 +117,44 @@ C = {
                 (3020.39, 3022.15, {"emax": 3022.64})],  # It's an excuse. It's a manipulation process.
         fixes=[[2993.46, "CRUTCH."]], kw=["sexual", "childhood", "intimacy.", "CRUTCH.", "tool.", "intimate", "doing.", "compliment", "excuse.", "manipulation"],
         emoji=[(3001.0, "no"), (3021.3, "eyes")]),
+    # ---- Dec 23 round: more clips from this (blue-set Pantelis) episode; every clip opens COLD on its most intense line
+    "court": dict(hook=["SHE CALLED ME A PREDATOR", "SO I TOOK HER TO COURT"], accent=[255, 200, 40], music="595.mp3",
+        pieces=[(579.47, 580.67), (590.77, 593.69), (597.11, 600.05),   # COLD OPEN: She says basically that / I'm some kind of predator that is abusing people / luring people and weak women inside my course
+                (564.04, 564.73), (566.18, 567.64), (568.26, 569.47), (571.54, 572.30),  # There's a journalist / who is a psychologist also / and she has written like a paper / and it's basically defamation.  (newspaper name cut)
+                (663.33, 672.55, {"emax": 673.10}),                      # So when you attack someone publicly ... you use your anger and your aggression to exclude ... a form of death.
+                (674.85, 678.07),                                        # So that's why the cancel culture, that's how it works.
+                (694.55, 697.51),                                        # So I decided like this has to stop at a certain time.
+                (710.37, 713.39),                                        # It's never going to go away. So at a certain point you need to stand up.
+                (801.12, 807.54)],                                       # In the article she admits herself that she couldn't stop sleeping because she's thinking about my videos.
+        kw=["predator", "abusing", "weak", "women", "journalist", "psychologist", "defamation.", "publicly,", "anger", "aggression", "death.", "cancel", "stop", "stand", "sleeping", "videos."],
+        fixes=[[600.05, "course"]], emoji=[(569.0, "eyes"), (806.5, "joy")]),
+    "danger": dict(hook=["ARE YOU SCARED A TRIBE", "WILL KILL YOU?"], accent=[255, 120, 40], music="595.mp3",
+        pieces=[(258.88, 258.88), (259.98, 259.98), (261.78, 262.92),  # Nope, because I know humans, that's my job.
+                (264.64, 266.20), (266.38, 267.32), (267.64, 269.52), # I know what to do and what not to do. I know the danger thing. I have a good nose to see
+                (273.72, 278.55),                                        # just before they're plotting, or before a dangerous situation might occur.
+                (278.82, 284.45, {"emax": 285.0}),                       # You can see that there are certain factors that, if they keep growing, this will be a bad situation.
+                (326.67, 327.53), (329.51, 330.47), (331.25, 331.81, {"emax": 332.10}),   # What is dangerous is also the lack of services if something happens.
+                (343.74, 348.72),                                        # No one says that they're really going to come pick you up, or helicopter or anything. So you're really on your own.
+                (349.68, 353.68),                                        # What's scary, because anything can happen. You can get poisoned, can be bitten by something.
+                (357.44, 361.82, {"emax": 362.10})],                     # I would say this is scarier than the human part. The human part, that's my job.
+        kw=["Nope,", "humans,", "job.", "danger", "nose", "plotting,", "dangerous", "bad", "services", "helicopter", "own.", "scary,", "poisoned,", "bitten", "scarier"],
+        emoji=[(262.5, "brain"), (352.5, "snake")]),
+    "change": dict(hook=["YOUR PERSONALITY IS SET", "BY AGE 20"], accent=[120, 200, 255], music="587.mp3",
+        pieces=[(1795.47, 1802.47),                                      # COLD OPEN: Your personality traits are crystallized around 18, 20 years old; you're gonna stick to the same five personality traits all the rest of your life.
+                (1788.16, 1789.77, {"emax": 1790.10}),                   # First, we don't change much.
+                (1821.61, 1833.85, {"emax": 1834.12}),                   # So for example, the Pantelis I'm looking at right now, in 40 years, it's gonna be you. There's no way, like, "I changed". No. It's gonna be Pantelis with some little different things.
+                (1842.69, 1847.08, {"emax": 1847.60}),                   # Do we need to change much to get what we want? No.
+                (1850.82, 1852.90), (1853.34, 1855.06),                  # But even the small changes are hard to do because you need to select what are the right change.
+                (1856.50, 1861.86)],                                     # You need to actualize how to live it on a daily basis so it becomes a habit.
+        kw=["personality", "crystallized", "18", "20", "life.", "change", "40", "years", "No.", "small", "hard", "habit."],
+        fixes=[[1822.65, "Pantelis"], [1831.45, "Pantelis"]], emoji=[(1826.0, "joy"), (1847.0, "no")]),
+    "bored": dict(hook=["IF YOU'RE BORED", "YOU CAN'T FALL IN LOVE"], accent=[255, 110, 160], music="587.mp3",
+        pieces=[(2898.91, 2904.41),                                      # COLD OPEN: When you're bored, you cannot fall in love. You cannot feel anything. If you're bored, it's impossible.
+                (2883.56, 2883.92),                                      # You need a mindset.
+                (2892.16, 2892.98), (2893.64, 2895.20, {"emax": 2895.62}),                   # You're not hungry to really be open to something.
+                (2907.73, 2907.73), (2908.81, 2909.43), (2910.17, 2911.25, {"e": 2911.50}), (2913.47, 2913.91), (2915.13, 2916.11),  # If you trigger some mystery, you don't know where this can go, you can feel more things.
+                (2916.53, 2924.29),                                      # But most of the time people, for non-conscious and involuntary process, they shut themselves down so nothing can happen.
+                (2924.89, 2926.59), (2927.29, 2928.66, {"e": 2929.05}), (2929.59, 2929.72)],  # And it feels like everybody is boring. But no, not everybody is boring.
+        kw=["bored,", "love.", "anything.", "impossible.", "mindset.", "hungry", "open", "mystery,", "feel", "shut", "down", "boring.", "boring"],
+        emoji=[(2901.0, "broken_heart"), (2923.0, "zzz")]),
 }
