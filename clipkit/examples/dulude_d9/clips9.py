@@ -26,6 +26,9 @@ H = {
     "exclude": [(1469.17, 1470.67), (1475.67, 1477.17), (1496.17, 1497.17), (1498.67, 1501.17), (1525.67, 1527.17), (1543.17, 1544.17),
                 (1545.17, 1546.67), (1550.67, 1552.17), (1561.67, 1563.17), (1574.17, 1575.67)],
     "workshop": [(2724.17, 2725.17), (2726.67, 2729.17), (2751.17, 2752.67), (2781.67, 2783.17), (2789.17, 2793.17)],
+    "hate": [(1647.17, 1648.67), (1654.67, 1656.67), (1689.67, 1691.17), (1695.67, 1697.17), (1707.17, 1708.67), (2240, 2244.17)],
+    "self": [(2150.17, 2151.67), (2170.17, 2173.67), (2188.67, 2192), (3386.67, 3388.17), (3406.17, 3407.67)],
+    "trust": [(3625, 3629.17), (3648.17, 3649.67), (3655.17, 3657.17), (3658.17, 3659.67), (3663.67, 3665.17), (3686.67, 3688)],
 }
 G9 = None
 C = {
@@ -192,4 +195,31 @@ C = {
                 (2785.48, 2788.60, {"s": 2785.41, "emax": 2789.12})],                  # In nature, the male has to display what it has to offer.
         kw=["workshop", "thousand", "registered", "first", "date.", "guys.", "touch?", "When?", "proximity,", "close?", "pressure", "seduce,", "skills,", "selected.", "nature,", "display", "offer."],
         emoji=[(2740.5, "exploding"), (2749.9, "eyes")]),
+    # ---- Dec 24: "more moments" (blue-set episode only); fluent cold opens, few cuts
+    "hate": dict(w="hate_m", hook=["LOVE CAN TURN TO HATE", "VERY FAST"], accent=[255, 80, 80], music="595.mp3",
+        pieces=[(1704.64, 1706.12, {"emax": 1706.60}),                  # COLD OPEN: Love can go to hate very fast.
+                (1662.64, 1664.17),                                      # I'm a huge fan of falling in love,
+                (1678.27, 1679.31),                                      # but we have to be careful.
+                (1681.33, 1688.39),                                      # If you're trying to have a grasp only on this feeling, it's going to start being very anxious.
+                (1691.53, 1694.79, {"emax": 1695.30}),                   # And disengagement will happen, and whoops, it can flip to hate.
+                (2246.08, 2266.68)],                                     # There's some characteristics that predict ... this person loves you now, but be careful, this can flip easily.
+        kw=["hate", "fast.", "falling", "love", "careful.", "grasp", "anxious", "disengagement", "whoops", "flip", "passive", "-aggressive", "personality", "traits", "loves", "careful,", "easily"],
+        emoji=[(1694.5, "skull"), (2266.3, "eyes")]),
+    "self": dict(w="self_m", hook=["EVERYONE SAYS THEY'RE", "WORKING ON THEMSELVES"], accent=[255, 200, 40], music="587.mp3",
+        pieces=[(2178.73, 2187.02),                                      # COLD OPEN: You like the idea of working on yourself. And when it's time to work on specific things, your brain says no, it's not me, it's not my problem.
+                (2156.28, 2163.51),                                      # It's very hard to design a process where both people want to work on themselves very hard.
+                (3382.32, 3386.52, {"emax": 3386.64}),                   # If the truth is I need to work on this, I need to work on this,
+                (3391.36, 3395.15),                                      # the reality is that it is true. I should work on that.
+                (3417.86, 3422.74),                                      # The better is your relationship, the easier it's gonna be to talk about these things and be open.
+                (3424.22, 3429.56)],                                     # Good relationship and intimacy helps addressing these things, which helps to face your own things
+        kw=["idea", "yourself.", "brain", "no,", "me,", "problem.", "hard", "both", "themselves", "truth", "work", "true.", "better", "easier", "open.", "intimacy", "face"],
+        emoji=[(2186.0, "joy"), (3394.0, "brain")]),
+    "trust": dict(hook=["TRUST IS JUST", "A PREDICTION"], accent=[120, 200, 255], music="587.mp3",
+        pieces=[(3671.53, 3677.34), (3679.02, 3680.06),                  # COLD OPEN: If I trust you, it means that I have the faith that you're going to do what my brain predicts. So we must be on the same page.
+                (3630.38, 3643.55),                                      # That's why communication skills are so important ... Because we're never seeing the same things.
+                (3644.13, 3647.55, {"emax": 3648.12}),                   # And this is a simple thing. Imagine an abstract thing, a concept.
+                (3659.89, 3663.35, {"emax": 3663.62}),                   # The more different you are with people, it's going to be harder to see the same things.
+                (3680.74, 3684.78, {"emax": 3685.50})],                  # The more different you are with other people, the harder it is to synchronize behavior.
+        kw=["trust", "faith", "brain", "predicts.", "same", "page.", "communication", "important", "never", "things.", "abstract", "different", "harder", "synchronize", "behavior."],
+        emoji=[(3677.0, "brain"), (3643.0, "eyes")]),
 }

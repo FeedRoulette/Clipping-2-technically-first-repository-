@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from clips9 import C, D9, H
 CK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MU = CK + "/assets/music/"
-MID = {"court", "danger", "change", "bored", "couple", "exclude", "workshop"}
+MID = {"court", "danger", "change", "bored", "couple", "exclude", "workshop", "hate", "self", "trust"}
 def kw(ws): return sorted({w + p for w in ws for p in ["", ",", ".", "?", "!"]})
 for name in sys.argv[1:]:
     c = C[name]
