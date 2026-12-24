@@ -178,7 +178,7 @@ C = {
                 (1501.55, 1510.09),                                      # So you need to be very good at excluding partners that are not good for you and to have a very precise criteria that might be good for you.
                 (1539.35, 1540.19), (1540.67, 1541.89, {"emax": 1543.10}),  # ("like" cut)                   # You need a kick to say, okay, let's forget everything else.
                 (1547.31, 1548.95, {"e": 1549.17}),                                    # That's the love. That's the falling in love.
-                (1580.18, 1587.78),                                      # We're trying to say that the love must be extended as long as possible, but it's impossible.
+                (1580.18, 1583.50, {"e": 1583.63}), (1584.72, 1587.78, {"s": 1584.64}),  # "like, you know" cut                                     # We're trying to say that the love must be extended as long as possible, but it's impossible.
                 (1589.28, 1590.90)],                                     # The love is in the initial phase.
         kw=["Selection", "exclusion", "bad", "billion", "allowed", "love", "life.", "crazy.", "excluding", "precise", "kick", "forget", "falling", "impossible.", "initial"],
         emoji=[(1499.9, "eyes"), (1587.6, "no")],
