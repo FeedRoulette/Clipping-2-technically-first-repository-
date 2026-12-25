@@ -202,7 +202,7 @@ C = {
                 (1678.27, 1679.31),                                      # but we have to be careful.
                 (1681.33, 1688.39),                                      # If you're trying to have a grasp only on this feeling, it's going to start being very anxious.
                 (1691.53, 1694.79, {"emax": 1695.30}),                   # And disengagement will happen, and whoops, it can flip to hate.
-                (2246.08, 2266.68)],                                     # There's some characteristics that predict ... this person loves you now, but be careful, this can flip easily.
+                (2246.08, 2246.47, {"e": 2247.40}), (2248.99, 2259.03, {"s": 2248.95, "e": 2259.48}), (2260.73, 2266.68, {"s": 2260.68})],  # "that, uh" stutter + "you know" cut                                     # There's some characteristics that predict ... this person loves you now, but be careful, this can flip easily.
         kw=["hate", "fast.", "falling", "love", "careful.", "grasp", "anxious", "disengagement", "whoops", "flip", "passive", "-aggressive", "personality", "traits", "loves", "careful,", "easily"],
         emoji=[(1694.5, "skull"), (2266.3, "eyes")]),
     "self": dict(w="self_m", hook=["EVERYONE SAYS THEY'RE", "WORKING ON THEMSELVES"], accent=[255, 200, 40], music="587.mp3",

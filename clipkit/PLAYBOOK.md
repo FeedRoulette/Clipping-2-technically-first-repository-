@@ -994,3 +994,7 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   it must be a clean, complete, punchy statement ("You are your own person. You're not a couple. The couple doesn't exist.").
   No "basically", "you know", "like", restarts or a list-start in the first 3 s. Fewer, longer pieces beat many small jump cuts.
   Delivered round 4: couple, exclude (b-roll 4661 over the host shots under "everyone's not allowed in my love life"), workshop.
+- Dec 24 Dulude round 5 (hate, self, trust): the per-piece large-model check passes, but the FULL-CLIP txl.py still catches
+  fillers inside long pieces ("traits that, you know, are", "that, that, uh, predict"); prompt whisper with "Um, uh, that, that."
+  to make it print disfluencies, cut on the RMS silence, and keep the first copy of a repeated word.
+  Multi-range clips: merge the range word files into w2/NAME_m.aligned.json and set w="NAME_m" in the clip.
