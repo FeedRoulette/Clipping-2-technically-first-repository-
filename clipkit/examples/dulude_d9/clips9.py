@@ -235,10 +235,11 @@ C = {
         kw=["tribes", "men", "women", "love", "DNA", "humanity", "cultures", "conceptualize", "America", "dream", "american", "ultimate", "happiness", "definitions", "obsession", "sexuality", "intimacy", "admiration"],
         emoji=[(889.5, "brain"), (921.5, "fire")]),
     "psych": dict(w="psych_m", hook=["WHAT I SAID 20 YEARS AGO", "IS NOW A PROBLEM"], accent=[255, 90, 90], music="595.mp3",
-        pieces=[(507.58, 510.85, {"s": 507.52}), (512.67, 514.77),                     # COLD OPEN: If you start to talk about differences between men and women, here in Quebec, in Canada, it's going to be very difficult
-                (515.33, 517.37), (519.63, 521.33, {"emax": 522.10}),   # because all these topics are taken as a hostage by activism.
-                (495.78, 498.26),                                        # Psychology now is not like psychology 20 years ago.
+        pieces=[(495.78, 498.26),                                        # COLD OPEN: Psychology now is not like psychology 20 years ago.
                 (499.60, 501.58), (503.62, 506.60),                     # Things that I was saying 20 years ago that didn't create a problem, now it's creating lots of problems.
+                (507.11, 508.16, {"s": 507.05, "e": 508.46}), (509.32, 510.85, {"s": 509.16}),  # For example, if you start to | talk about differences between men and women  (0.7 s pause cut)
+                (512.67, 514.77),                                        # here in Quebec, in Canada, it's going to be very difficult
+                (515.33, 517.37), (519.63, 521.33, {"emax": 522.10}),   # because all these topics are taken as a hostage by activism.
                 (534.25, 535.95, {"e": 536.36}), (537.83, 538.65), (540.05, 544.00, {"emax": 544.15}),  # "um" cut; "media position" is on the host shot   # The culture in Canada and in Quebec has put some people, some of these activists in position, in hierarchy position, power position, media position.
                 (550.11, 551.51), (554.59, 559.25)],                     # They feel that they can just (you know cut) be violent and harass people that don't agree with what they believe.
         kw=["differences", "men", "women,", "difficult", "hostage", "activism.", "Psychology", "20", "problem,", "problems.", "activists", "hierarchy", "power", "media", "violent", "harass", "agree", "believe."],
