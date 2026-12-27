@@ -29,6 +29,8 @@ H = {
     "hate": [(1647.17, 1648.67), (1654.67, 1656.67), (1689.67, 1691.17), (1695.67, 1697.17), (1707.17, 1708.67), (2240, 2244.17)],
     "self": [(2150.17, 2151.67), (2170.17, 2173.67), (2188.67, 2192), (3386.67, 3388.17), (3406.17, 3407.67)],
     "trust": [(3625, 3629.17), (3648.17, 3649.67), (3655.17, 3657.17), (3658.17, 3659.67), (3663.67, 3665.17), (3686.67, 3688)],
+    "tribes": [(876, 877.67), (890.67, 892.17), (923.17, 927.67), (941.17, 942.67), (952.67, 955.17)],
+    "psych": [(493, 494.17), (522.17, 531.17), (544.17, 545.67), (546.67, 548.17)],
 }
 G9 = None
 C = {
@@ -222,4 +224,23 @@ C = {
                 (3680.74, 3684.78, {"emax": 3685.50})],                  # The more different you are with other people, the harder it is to synchronize behavior.
         kw=["trust", "faith", "brain", "predicts.", "same", "page.", "communication", "important", "never", "things.", "abstract", "different", "harder", "synchronize", "behavior."],
         emoji=[(3677.0, "brain"), (3643.0, "eyes")]),
+    # ---- Dec 27: "quality over quantity, find more clips" (blue-set episode only)
+    "tribes": dict(hook=["I VISIT REMOTE TRIBES", "TO STUDY HOW THEY LOVE"], accent=[255, 160, 60], music="587.mp3",
+        pieces=[(879.72, 885.26, {"emax": 885.70}),                      # COLD OPEN: One of the goals why I'm going to see tribes is to see how men and women love each other.
+                (887.28, 890.04, {"emax": 890.62}),                      # I like to understand the DNA of love.
+                (901.01, 911.39, {"emax": 911.90}),                      # Different cultures have different ways to feel love, to use love, to conceptualize love, and it means different things for different people.
+                (914.15, 919.33), (919.99, 922.09, {"emax": 922.55}),    # And we are in North America ... It's like the American dream, (you know cut) love is like ultimate happiness.
+                (939.66, 940.82, {"emax": 941.10}),                      # There are different definitions of love.
+                (944.64, 951.66, {"emax": 952.55})],                     # Is it obsession? Is it sexuality? Is it a relationship? Is it intimacy? Is it self-dedication? Is it admiration?
+        kw=["tribes", "men", "women", "love", "DNA", "humanity", "cultures", "conceptualize", "America", "dream", "american", "ultimate", "happiness", "definitions", "obsession", "sexuality", "intimacy", "admiration"],
+        emoji=[(889.5, "brain"), (921.5, "fire")]),
+    "psych": dict(w="psych_m", hook=["WHAT I SAID 20 YEARS AGO", "IS NOW A PROBLEM"], accent=[255, 90, 90], music="595.mp3",
+        pieces=[(507.58, 510.85, {"s": 507.52}), (512.67, 514.77),                     # COLD OPEN: If you start to talk about differences between men and women, here in Quebec, in Canada, it's going to be very difficult
+                (515.33, 517.37), (519.63, 521.33, {"emax": 522.10}),   # because all these topics are taken as a hostage by activism.
+                (495.78, 498.26),                                        # Psychology now is not like psychology 20 years ago.
+                (499.60, 501.58), (503.62, 506.60),                     # Things that I was saying 20 years ago that didn't create a problem, now it's creating lots of problems.
+                (534.25, 535.95, {"e": 536.36}), (537.83, 538.65), (540.05, 544.00, {"emax": 544.15}),  # "um" cut; "media position" is on the host shot   # The culture in Canada and in Quebec has put some people, some of these activists in position, in hierarchy position, power position, media position.
+                (550.11, 551.51), (554.59, 559.25)],                     # They feel that they can just (you know cut) be violent and harass people that don't agree with what they believe.
+        kw=["differences", "men", "women,", "difficult", "hostage", "activism.", "Psychology", "20", "problem,", "problems.", "activists", "hierarchy", "power", "media", "violent", "harass", "agree", "believe."],
+        fixes=[], emoji=[(521.0, "eyes"), (556.5, "skull")]),
 }
