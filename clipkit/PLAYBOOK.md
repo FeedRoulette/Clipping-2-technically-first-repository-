@@ -998,3 +998,12 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   fillers inside long pieces ("traits that, you know, are", "that, that, uh, predict"); prompt whisper with "Um, uh, that, that."
   to make it print disfluencies, cut on the RMS silence, and keep the first copy of a repeated word.
   Multi-range clips: merge the range word files into w2/NAME_m.aligned.json and set w="NAME_m" in the clip.
+
+## Dec 29: Lutnick round 3 (All-In video = Drive 16BAZZ0Z..., d11/ep.mp4, 1920x1080, 104 min)
+- The user said "same podcast as the previous one, same person" but the file was the Lutnick All-In interview, not Dulude: always look at
+  a frame before assuming which campaign a new link belongs to.
+- Brief = ONLY approved moments. All-In has two (1:37:33-1:38:16 wife/move to DC, 1:38:08-1:39:12 four kids) -> one "family" clip.
+  Part 2 leftovers clipped: dinner (1:11-2:10, stop at 2:10), pivot (31:14-33:13), pick one thing (42:41-43:27). Skipped "hired 4,000"
+  (same help-from-Wall-Street theme as fid/msft). Do-not-clip sections untouched.
+- Other-source clip in mk10: symlink its words into c10/w2 (w="allin_family") and set extra={"src": ...}.
+- All-In wide 3-shots: Howard sits far right; host-only two-shots go in G for the checker.
