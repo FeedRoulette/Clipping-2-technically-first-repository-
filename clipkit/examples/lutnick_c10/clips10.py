@@ -13,6 +13,7 @@ G_SRC = {  # Gary-only camera shots in the ORIGINAL file (patched in ep_patched.
     "pct": [], "msft": [],
 }
 G = {  # Dec 29: Gary-only / All-In-host-only shots inside the new ranges (checker only; never used under Howard's words)
+    "dinner": [(66.67, 70.41), (87.43, 89.76), (101.94, 106.85), (129.74, 132.61)],
     "pivot": [(1865.43, 1871.17), (1875.11, 1876.84), (1898.73, 1907.31), (1936.94, 1945.11)],
     "family": [(5905.08, 5907.04), (5909.08, 5911.21), (5915.08, 5917.00)],
 }
@@ -96,27 +97,26 @@ C = {
         kw=["passwords,", "destroyed.", "Microsoft", "50", "free.", "plane", "Cisco?", "18-WHEELERS", "mankind", "amazing"],
         fixes=[[1159.08, "9/11,"], [1159.24, ""], [1204.78, "18-WHEELERS"], [1205.32, ""]]),
     # ---- Dec 29: round 3. Part 2 approved moments not yet clipped + the All-In approved moments (1:37:33-1:39:12)
-    "dinner": dict(hook=["HE TOOK HIS TOP 6 PEOPLE TO DINNER", "AND DOUBLED THEIR STAKE"],   # brief: Part 2 1:11-2:10, stop at 2:10
-        pieces=[(94.93, 96.83, {"s": 94.85}),                                        # COLD OPEN: I tell them I love them. I double their stake in the company from mine.
-                (67.66, 68.80, {"e": 69.55}), (71.04, 72.94, {"e": 73.30}), (74.20, 75.04, {"s": 74.14}),  # "okay" + "I'm, I'm" cut                          # It's April 2001. I decide I'm going to declare victory in life. I'm not 40 yet.
+    "dinner": dict(hook=["HE GAVE HIS TOP 6 PEOPLE", "UP TO $50 MILLION EACH"], speed=1.05,   # brief: Part 2 1:11-2:10, stop at 2:10. Gary-only shots 66.67-70.41, 87.43-89.76, 101.94-106.85, 129.74-132.61 cut around
+        pieces=[(94.93, 96.83, {"s": 94.85}),                            # COLD OPEN: I double their stake in the company from mine.
+                (71.04, 72.94, {"e": 73.30}), (74.20, 75.04, {"s": 74.14}),  # I decide I'm going to declare victory in life. I'm not 40 yet.  ("I'm, I'm" cut)
                 (77.96, 83.42),                                          # I take each of my top six executives out to dinner alone. One-on-one.
-                (83.95, 88.83),                                          # I get up from the table. I walk around the table and I kiss them. I tell them I love them.
+                (83.95, 87.31, {"emax": 87.42}),                         # I get up from the table. I walk around the table and I kiss them.
                 (91.67, 93.25),                                          # We grew up together. We built a company together.
                 (97.31, 101.41),                                         # I just give them, I don't know, 25, 50 million each. And I just give it to them.
-                (102.15, 104.63),                                        # And I say, look, I love you. I declare victory.
-                (105.95, 112.91),                                        # I got little kids. Every day my little kids are out of school, I'm out. I'm out. I'm going to go live my life with my kids.
-                (128.72, 129.40), (129.98, 130.58)],                     # You guys can run it. And I declare victory.
-        kw=["love", "double", "stake", "April", "2001.", "victory", "40", "six", "executives", "dinner", "kiss", "together.", "million", "kids.", "run"]),
+                (107.35, 112.91),                                        # Every day my little kids are out of school, I'm out. I'm out. I'm going to go live my life with my kids.
+                (121.88, 124.12, {"e": 124.35}), (125.06, 127.26, {"s": 125.03}),  # Gary's "Right" cut;                                      # But when I'm in, same crazy man I always was. But I'm going to be out a lot. And I love you guys.
+                (128.72, 129.40, {"emax": 129.70})],                     # You guys can run it.
+        kw=["double", "stake", "victory", "40", "six", "executives", "dinner", "kiss", "together.", "million", "kids.", "crazy", "love", "run"]),
     "pivot": dict(hook=["THE MOST IMPORTANT WORD", "HE EVER LEARNED"],              # brief: Part 2 31:14-33:13 (pivot + climbing the mountain)
         pieces=[(1993.64, 1996.82),                                      # COLD OPEN: I think the most important word that I learned was pivot.
                 (1881.62, 1884.40), (1885.82, 1889.06),                  # You're in your lane. You got it. You know what you're doing. But that is not going to stay with you for your life.
-                (1892.44, 1895.28, {"e": 1896.15}),  # stop before "You're just, you're declining"                                     # The pivot must happen or you're just degrading. You're declining.
                 (1953.21, 1955.47), (1960.11, 1961.41, {"emax": 1962.70}),  # I realized that when you're climbing the mountain, you don't look around at the view.
                 (1966.82, 1970.10),                                      # And then what happens is you get to the top of the hill and all of a sudden there's a view.
                 (1972.88, 1980.86),                                      # And so you got to realize that while you're in your lane, you're just staring at the rocks. If you can get your head up and look around, every once in a while you'll see a new view
                 (1981.64, 1990.54), (1991.32, 1992.78)],                 # because if you're really good at your lane, the next path will present to you, but you have to be awake enough to see it. If you're just staring at (the) the rocks, you'll never see it.
         kw=["important", "word", "pivot.", "lane.", "life.", "pivot", "declining.", "mountain,", "view.", "top", "rocks.", "head", "new", "view", "path", "awake", "never"]),
-    "pick": dict(hook=["HIS ADVICE TO EVERY", "YOUNG PERSON"], speed=1.0,         # brief: Part 2 42:41-43:27
+    "pick": dict(hook=["HIS ADVICE TO EVERY", "YOUNG PERSON"], speed=1.02,   # speed 1.0 skipped the re-encode -> 0.1 s audio gap at the outro join (tscheck FAIL)         # brief: Part 2 42:41-43:27
         pieces=[(2576.23, 2581.77),                                      # COLD OPEN: Learn to be great. Find greatness, meet greatness, learn to be great. Everything in your life should be great.
                 (2567.07, 2568.36),                                      # Be great. At something.
                 (2568.76, 2575.55),                                      # Learn to be great at something. I don't care what it is because that greatness will then help you on the next thing you do.

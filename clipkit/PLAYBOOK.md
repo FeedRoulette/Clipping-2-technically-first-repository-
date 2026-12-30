@@ -1007,3 +1007,9 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   (same help-from-Wall-Street theme as fid/msft). Do-not-clip sections untouched.
 - Other-source clip in mk10: symlink its words into c10/w2 (w="allin_family") and set extra={"src": ...}.
 - All-In wide 3-shots: Howard sits far right; host-only two-shots go in G for the checker.
+- c10/shots.txt mislabels Part 2 shots (dinner's four Gary-only shots were tagged H). Always check one frame per shot
+  (accurate output-side -ss) before trusting it.
+- Host interjections ("Right.") hide in the 0.1-0.5 s between Howard's words. The renderer (edl2.build3) re-derives piece edges
+  from the WORD file (+0.12 s post pad), so a spec "e" override is not enough when the word's aligned end runs into the
+  interjection: shorten that word's e/e_ws in the aligned json. Verify with txl.py on the RENDER, not on the raw EDL audio.
+- speed 1.0 skips render.py's final re-encode and left a 0.1 s audio packet gap at the outro join (tscheck FAIL): use >= 1.02.
