@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 from clips9 import C, D9, H
 CK = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 MU = CK + "/assets/music/"
-MID = {"court", "danger", "change", "bored", "couple", "exclude", "workshop", "hate", "self", "trust", "tribes", "psych"}
+MID = {"court", "danger", "change", "bored", "couple", "exclude", "workshop", "hate", "self", "trust", "tribes", "psych", "goal", "build"}
 def kw(ws): return sorted({w + p for w in ws for p in ["", ",", ".", "?", "!"]})
 for name in sys.argv[1:]:
     c = C[name]
@@ -33,6 +33,8 @@ for name in sys.argv[1:]:
               "bleep": [[w["s"] - 0.02, w["e"] + 0.02] for w in W if w["w"].lower().strip(",.?!").startswith("nigg")]})
     s["broll"] = [dict({"from": edl[i][0], "to": edl[j][1], "file": D9 + "/stock/" + f, "offset": off, "style": "full"},
                        **({"pad_out": 0.17} if len(b) < 5 else b[4])) for b in c.get("broll", []) for i, j, f, off in [b[:4]]]
+    if "broll_min_t" in c:   # Dec 30: a b-roll that must cover an early host cutaway
+        s["broll_min_t"] = c["broll_min_t"]
     s["segments"] = s["edl"]
     # host-only shots (from cuts.txt + frame sheets) that land in the EDL and are not under b-roll = listener cutaway -> FAIL
     cov = [(edl[b[0]][0], edl[b[1]][1]) for b in c.get("broll", [])]

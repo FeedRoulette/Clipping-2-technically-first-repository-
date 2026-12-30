@@ -30,6 +30,8 @@ H = {
     "self": [(2150.17, 2151.67), (2170.17, 2173.67), (2188.67, 2192), (3386.67, 3388.17), (3406.17, 3407.67)],
     "trust": [(3625, 3629.17), (3648.17, 3649.67), (3655.17, 3657.17), (3658.17, 3659.67), (3663.67, 3665.17), (3686.67, 3688)],
     "tribes": [(876, 877.67), (890.67, 892.17), (923.17, 927.67), (941.17, 942.67), (952.67, 955.17)],
+    "goal": [(1867.17, 1868.67), (1884.17, 1885.67), (1915, 1930.17)],          # Dec 30 (1904.17-1914.67 and 1930.17-1938.17 are splits)
+    "build": [(1607.17, 1608.67), (1633.67, 1635.17), (1647.17, 1648.67), (1654.67, 1656.67)],  # 1595.67-1607.17, 1624.67-1633.67 splits
     "psych": [(493, 494.17), (522.17, 531.17), (544.17, 545.67), (546.67, 548.17)],
 }
 G9 = None
@@ -244,4 +246,26 @@ C = {
                 (550.11, 551.51), (554.59, 559.25)],                     # They feel that they can just (you know cut) be violent and harass people that don't agree with what they believe.
         kw=["differences", "men", "women,", "difficult", "hostage", "activism.", "Psychology", "20", "problem,", "problems.", "activists", "hierarchy", "power", "media", "violent", "harass", "agree", "believe."],
         fixes=[], emoji=[(521.0, "eyes"), (556.5, "skull")]),
+    "goal": dict(hook=["THE REAL GOAL", "OF A RELATIONSHIP"], accent=[255, 120, 190], music="587.mp3",
+        pieces=[(1880.81, 1883.59, {"e": 1883.78}),                     # COLD OPEN: The goal of being a couple is to change a bit
+                (1883.81, 1885.19, {"s": 1883.78}),                     # together, through challenges,  (host shot 1884.17-1885.67 -> b-roll)
+                (1886.13, 1892.65),                                      # through suffering, through pain, through catastrophes of life, through discussions, through successes.
+                (1894.73, 1895.81), (1897.35, 1901.09),                 # The partner in the | intimate relationship is the excuse to how do I calibrate my right behavior  ("love and the love relationship" restart cut)
+                (1902.77, 1904.71),                                      # how must I tweak some things for the future.  ("and how" stutter cut)
+                (1907.47, 1911.67),                                      # It's not because your partner asked you, it's because the partnership creates
+                (1917.49, 1918.54),                                      # the need for this to change.  ("like the obvious, uh, terrain for, for this" cut; host shot -> b-roll)
+                (1930.18, 1931.96),                                      # But also, you have to have a vision of yourself.
+                (1933.60, 1935.30), (1937.00, 1937.64)],                 # People say yeah I'm gonna do that for the relationship. | You also want to be better.
+        kw=["goal", "couple", "change", "together,", "challenges", "suffering", "pain", "catastrophes", "successes", "partner", "excuse", "calibrate", "tweak", "future", "asked", "need", "vision", "better"],
+        fixes=[], broll=[(1, 1, "939.mp4", 1.0), (7, 7, "44495.mp4", 1.0)], broll_min_t=2.5),  # b-roll at 3.0 s covers the host shot
+    "build": dict(hook=["NOBODY TALKS ABOUT", "THE BUILDING PART"], accent=[255, 200, 40], music="595.mp3",
+        pieces=[(1616.57, 1621.03),                                      # COLD OPEN: We're not talking about the building part. We're talking about finding the one.
+                (1597.92, 1599.38),                                      # The building process is the relationship.
+                (1602.54, 1603.26),                                      # It's building intimacy.
+                (1607.66, 1607.98), (1608.83, 1614.73),                 # Love? No. | It's an instinctive selection process to make you choose to build.  ("it's an" stutter cut; host shot -> b-roll)
+                (1630.97, 1632.07),                                      # Building requires skills.
+                (1635.15, 1635.15, {"e": 1636.00}), (1636.09, 1642.79, {"s": 1636.00}),  # b-roll over "skills. Sacrifices," (host shot ends 1635.17, word starts 1635.08)                 # Sacrifices, communication skills, psychological skills, self-awareness, common goals, sharing values, adjusting all kinds of things.  ("and sacrifice" restart = host shot, cut)
+                (1644.43, 1646.58, {"emax": 1647.15})],                 # That's the beginning of the expedition, of the adventure.
+        kw=["building", "finding", "one.", "relationship.", "intimacy.", "Love", "instinctive", "selection", "build.", "skills.", "Sacrifices,", "communication", "psychological", "self", "goals,", "values,", "expedition,", "adventure."],
+        fixes=[], broll=[(3, 4, "4664.mp4", 1.0), (5, 6, "4624.mp4", 1.0)]),
 }

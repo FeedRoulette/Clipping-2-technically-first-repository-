@@ -1013,3 +1013,9 @@ QA: `cutframes.py` must show NO adjacent cut pairs (n, n+1) at the join frames. 
   from the WORD file (+0.12 s post pad), so a spec "e" override is not enough when the word's aligned end runs into the
   interjection: shorten that word's e/e_ws in the aligned json. Verify with txl.py on the RENDER, not on the raw EDL audio.
 - speed 1.0 skips render.py's final re-encode and left a 0.1 s audio packet gap at the outro join (tscheck FAIL): use >= 1.02.
+
+## Dec 30: Dulude round 7 (blue episode: goal, build)
+- Last unmined Guillaume monologues: 1880-1938 (goal of a couple = change together) and 1597-1647 (love = selection, the building part).
+- A b-roll inside the first 3.4 s is SKIPPED by render.py (broll_min_t) -> host shot left visible. mk9 now takes broll_min_t per clip;
+  always grep the render log for "b-roll SKIPPED".
+- When a word starts 1-2 frames inside a host shot, make that word its own piece and put it under the b-roll (pre-pad would flash the host).
